@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Card } from "@/components/ui/card";
-import { Trophy, Target, Brain, TrendingUp } from "lucide-react";
+import { Trophy, Target, Brain, TrendingUp, ArrowLeft } from "lucide-react";
+import { getProblemCount } from "@/data/problems";
 
 const olympiads = [
   {
@@ -60,6 +61,10 @@ const Dashboard = () => {
       {/* Hero Section */}
       <header className="bg-gradient-hero text-primary-foreground px-6 py-12">
         <div className="max-w-4xl mx-auto">
+          <Link to="/" className="inline-flex items-center gap-2 text-primary-foreground/90 hover:text-primary-foreground mb-4">
+            <ArrowLeft className="w-5 h-5" />
+            Back to Home
+          </Link>
           <h1 className="text-4xl md:text-5xl font-bold mb-3">OlympiadOS</h1>
           <p className="text-lg opacity-90">Master olympiad problems with AI-powered practice</p>
         </div>
@@ -104,7 +109,7 @@ const Dashboard = () => {
                       </h3>
                       <p className="text-sm text-muted-foreground mt-1">{olympiad.description}</p>
                       <div className="mt-3 text-xs text-muted-foreground">
-                        0 problems completed
+                        {getProblemCount(olympiad.id)} problems available
                       </div>
                     </div>
                   </div>

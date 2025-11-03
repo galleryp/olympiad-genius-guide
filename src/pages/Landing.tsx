@@ -1,0 +1,132 @@
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Trophy, Users, BookOpen, Sparkles, ArrowRight, TrendingUp } from "lucide-react";
+
+const Landing = () => {
+  return (
+    <div className="min-h-screen bg-gradient-subtle">
+      {/* Hero Section */}
+      <header className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-hero opacity-95" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(255,255,255,0.1),transparent_50%)]" />
+        
+        <nav className="relative z-10 max-w-7xl mx-auto px-6 py-6 flex justify-between items-center">
+          <div className="flex items-center gap-2">
+            <Trophy className="w-8 h-8 text-primary-foreground" />
+            <h1 className="text-2xl font-bold text-primary-foreground">OlympiadOS</h1>
+          </div>
+          <Link to="/auth">
+            <Button variant="secondary" className="shadow-medium">
+              Sign In
+            </Button>
+          </Link>
+        </nav>
+
+        <div className="relative z-10 max-w-7xl mx-auto px-6 py-24 md:py-32">
+          <div className="text-center">
+            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full text-primary-foreground mb-6">
+              <Sparkles className="w-4 h-4" />
+              <span className="text-sm font-medium">AI-Powered Math Olympiad Training</span>
+            </div>
+            <h1 className="text-5xl md:text-7xl font-bold text-primary-foreground mb-6">
+              Master Math Olympiads
+            </h1>
+            <p className="text-xl md:text-2xl text-primary-foreground/90 mb-10 max-w-3xl mx-auto">
+              Practice 4,000+ problems from AMC, AIME, USAMO, and more with personalized AI guidance
+            </p>
+            <Link to="/auth">
+              <Button size="lg" className="bg-white text-primary hover:bg-white/90 shadow-xl text-lg px-8 py-6 h-auto">
+                Start Learning Free
+                <ArrowRight className="ml-2 w-5 h-5" />
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      {/* Stats Section */}
+      <section className="max-w-7xl mx-auto px-6 -mt-16 relative z-20">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <Card className="p-8 text-center shadow-xl bg-card border-border">
+            <BookOpen className="w-12 h-12 text-primary mx-auto mb-4" />
+            <div className="text-4xl font-bold text-foreground mb-2">4,247</div>
+            <div className="text-muted-foreground">Practice Problems</div>
+          </Card>
+          <Card className="p-8 text-center shadow-xl bg-card border-border">
+            <Trophy className="w-12 h-12 text-accent mx-auto mb-4" />
+            <div className="text-4xl font-bold text-foreground mb-2">12,458</div>
+            <div className="text-muted-foreground">Problems Solved</div>
+          </Card>
+          <Card className="p-8 text-center shadow-xl bg-card border-border">
+            <Users className="w-12 h-12 text-success mx-auto mb-4" />
+            <div className="text-4xl font-bold text-foreground mb-2">1,234</div>
+            <div className="text-muted-foreground">Active Students</div>
+          </Card>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section className="max-w-7xl mx-auto px-6 py-24">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl font-bold text-foreground mb-4">Why OlympiadOS?</h2>
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            The most comprehensive platform for math olympiad preparation
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <Card className="p-8 bg-card border-border shadow-medium hover:shadow-glow transition-all">
+            <div className="w-14 h-14 rounded-2xl bg-gradient-hero flex items-center justify-center mb-6">
+              <BookOpen className="w-7 h-7 text-white" />
+            </div>
+            <h3 className="text-2xl font-bold text-foreground mb-3">4,000+ Problems</h3>
+            <p className="text-muted-foreground">
+              Curated collection from AMC 8/10/12, AIME, USAMO, USAJMO, and USAPhO past exams
+            </p>
+          </Card>
+
+          <Card className="p-8 bg-card border-border shadow-medium hover:shadow-glow transition-all">
+            <div className="w-14 h-14 rounded-2xl bg-gradient-accent flex items-center justify-center mb-6">
+              <Sparkles className="w-7 h-7 text-white" />
+            </div>
+            <h3 className="text-2xl font-bold text-foreground mb-3">AI Tutor</h3>
+            <p className="text-muted-foreground">
+              Get personalized hints and explanations from our AI tutor trained on olympiad problems
+            </p>
+          </Card>
+
+          <Card className="p-8 bg-card border-border shadow-medium hover:shadow-glow transition-all">
+            <div className="w-14 h-14 rounded-2xl bg-gradient-hero flex items-center justify-center mb-6">
+              <TrendingUp className="w-7 h-7 text-white" />
+            </div>
+            <h3 className="text-2xl font-bold text-foreground mb-3">Smart Tracking</h3>
+            <p className="text-muted-foreground">
+              Never repeat problems and focus on topics you struggle with using adaptive learning
+            </p>
+          </Card>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="bg-gradient-dark py-20">
+        <div className="max-w-4xl mx-auto px-6 text-center">
+          <h2 className="text-4xl md:text-5xl font-bold text-primary-foreground mb-6">
+            Ready to Excel?
+          </h2>
+          <p className="text-xl text-primary-foreground/90 mb-10">
+            Join thousands of students mastering math olympiads with OlympiadOS
+          </p>
+          <Link to="/auth">
+            <Button size="lg" className="bg-white text-primary hover:bg-white/90 shadow-xl text-lg px-8 py-6 h-auto">
+              Get Started Today
+              <ArrowRight className="ml-2 w-5 h-5" />
+            </Button>
+          </Link>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default Landing;

@@ -6,28 +6,12 @@ import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/textarea";
 import { ArrowLeft, Lightbulb, Eye, MessageCircle, Send } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-
-// Sample problem data - will be replaced with database
-const problemData: Record<string, any> = {
-  "1": {
-    id: 1,
-    title: "2023 AMC 8 Problem #1",
-    difficulty: "Easy",
-    topic: "Arithmetic",
-    problem: "What is the value of 2 + 3 × 4 - 5?",
-    hints: [
-      "Remember the order of operations: PEMDAS (Parentheses, Exponents, Multiplication and Division, Addition and Subtraction)",
-      "Multiplication comes before addition and subtraction",
-    ],
-    solution: "Following order of operations:\n1. First multiply: 3 × 4 = 12\n2. Then add: 2 + 12 = 14\n3. Finally subtract: 14 - 5 = 9\n\nAnswer: 9",
-    answer: "9",
-  },
-};
+import { getProblemById } from "@/data/problems";
 
 const ProblemDetail = () => {
   const { problemId } = useParams();
   const { toast } = useToast();
-  const problem = problemData[problemId || "1"];
+  const problem = getProblemById(problemId || "");
   
   const [showHints, setShowHints] = useState(false);
   const [showSolution, setShowSolution] = useState(false);
@@ -51,7 +35,16 @@ const ProblemDetail = () => {
   };
 
   if (!problem) {
-    return <div>Problem not found</div>;
+    return (
+      <div className="min-h-screen bg-gradient-subtle flex items-center justify-center">
+        <Card className="p-8 text-center">
+          <h2 className="text-2xl font-bold text-foreground mb-4">Problem Not Found</h2>
+          <Link to="/dashboard">
+            <Button>Back to Dashboard</Button>
+          </Link>
+        </Card>
+      </div>
+    );
   }
 
   return (
@@ -59,18 +52,20 @@ const ProblemDetail = () => {
       {/* Header */}
       <header className="bg-gradient-hero text-primary-foreground px-6 py-8">
         <div className="max-w-4xl mx-auto">
-          <Link to="/problems/amc8">
+          <Link to={`/problems/${problem.olympiadId}`}>
             <Button variant="ghost" className="mb-4 text-primary-foreground hover:bg-white/20">
               <ArrowLeft className="w-4 h-4 mr-2" />
               Back to Problems
             </Button>
           </Link>
           <div className="flex items-center gap-3 flex-wrap">
-            <h1 className="text-2xl md:text-3xl font-bold">{problem.title}</h1>
-            <Badge className="bg-success text-success-foreground">
+            <h1 className="text-2xl md:text-3xl font-bold">
+              {problem.olympiadId.toUpperCase()} {problem.year} - Problem #{problem.number}
+            </h1>
+            <Badge className="bg-white/20 text-primary-foreground border-white/30">
               {problem.difficulty}
             </Badge>
-            <Badge variant="outline" className="border-white text-white">
+            <Badge className="bg-white/20 text-primary-foreground border-white/30">
               {problem.topic}
             </Badge>
           </div>
@@ -119,7 +114,7 @@ const ProblemDetail = () => {
               Hints
             </h3>
             <ol className="space-y-2 list-decimal list-inside">
-              {problem.hints.map((hint: string, index: number) => (
+              {problem.hints.map((hint, index) => (
                 <li key={index} className="text-foreground">{hint}</li>
               ))}
             </ol>

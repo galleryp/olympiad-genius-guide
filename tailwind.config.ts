@@ -63,6 +63,7 @@ export default {
         'soft': 'var(--shadow-soft)',
         'medium': 'var(--shadow-medium)',
         'glow': 'var(--shadow-glow)',
+        'xl': 'var(--shadow-xl)',
       },
       transitionTimingFunction: {
         'smooth': 'var(--transition-smooth)',

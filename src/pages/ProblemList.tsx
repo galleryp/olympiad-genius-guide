@@ -3,38 +3,8 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, CheckCircle2, Circle } from "lucide-react";
+import { getProblemsByOlympiad } from "@/data/problems";
 
-// Sample problems - will be replaced with database
-const sampleProblems = {
-  amc8: [
-    {
-      id: 1,
-      year: 2023,
-      number: 1,
-      difficulty: "Easy",
-      topic: "Arithmetic",
-      completed: false,
-    },
-    {
-      id: 2,
-      year: 2023,
-      number: 5,
-      difficulty: "Medium",
-      topic: "Geometry",
-      completed: false,
-    },
-  ],
-  amc10: [
-    {
-      id: 3,
-      year: 2023,
-      number: 3,
-      difficulty: "Medium",
-      topic: "Algebra",
-      completed: false,
-    },
-  ],
-};
 
 const olympiadNames: Record<string, string> = {
   amc8: "AMC 8",
@@ -48,7 +18,7 @@ const olympiadNames: Record<string, string> = {
 
 const ProblemList = () => {
   const { olympiadId } = useParams();
-  const problems = sampleProblems[olympiadId as keyof typeof sampleProblems] || [];
+  const problems = getProblemsByOlympiad(olympiadId || "");
 
   const getDifficultyColor = (difficulty: string) => {
     switch (difficulty) {
@@ -89,11 +59,7 @@ const ProblemList = () => {
               <Card className="p-5 hover:shadow-medium transition-all duration-300 cursor-pointer group bg-card border-border">
                 <div className="flex items-center gap-4">
                   <div className="flex-shrink-0">
-                    {problem.completed ? (
-                      <CheckCircle2 className="w-6 h-6 text-success" />
-                    ) : (
-                      <Circle className="w-6 h-6 text-muted-foreground" />
-                    )}
+                    <Circle className="w-6 h-6 text-muted-foreground" />
                   </div>
                   <div className="flex-1">
                     <div className="flex items-center gap-2 flex-wrap">
