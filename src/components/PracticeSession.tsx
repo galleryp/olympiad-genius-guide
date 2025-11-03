@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -6,7 +6,8 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
-import { CheckCircle2, XCircle, ArrowRight, Trophy, ArrowLeft } from "lucide-react";
+import { Textarea } from "@/components/ui/textarea";
+import { CheckCircle2, XCircle, ArrowRight, Trophy, ArrowLeft, Lightbulb, MessageSquare, Send } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import type { Problem } from "@/data/problems";
@@ -23,8 +24,15 @@ const PracticeSession = ({ problems, olympiadId, olympiadName }: PracticeSession
   const [isAnswered, setIsAnswered] = useState(false);
   const [correctAnswers, setCorrectAnswers] = useState(0);
   const [showExplanation, setShowExplanation] = useState(false);
+  const [showHints, setShowHints] = useState(false);
+  const [revealedHints, setRevealedHints] = useState(0);
+  const [showAIHelper, setShowAIHelper] = useState(false);
+  const [aiMessage, setAiMessage] = useState("");
+  const [aiChat, setAiChat] = useState<Array<{ role: string; content: string }>>([]);
+  const [isAiLoading, setIsAiLoading] = useState(false);
   const { toast } = useToast();
   const navigate = useNavigate();
+  const chatEndRef = useRef<HTMLDivElement>(null);
 
   const currentProblem = problems[currentIndex];
   const progress = ((currentIndex + 1) / problems.length) * 100;
@@ -107,6 +115,11 @@ const PracticeSession = ({ problems, olympiadId, olympiadName }: PracticeSession
       setSelectedAnswer("");
       setIsAnswered(false);
       setShowExplanation(false);
+      setShowHints(false);
+      setRevealedHints(0);
+      setShowAIHelper(false);
+      setAiChat([]);
+      setAiMessage("");
     } else {
       // Session complete
       const score = Math.round((correctAnswers / problems.length) * 100);
@@ -115,6 +128,50 @@ const PracticeSession = ({ problems, olympiadId, olympiadName }: PracticeSession
         description: `You got ${correctAnswers} out of ${problems.length} correct (${score}%)`,
       });
       navigate("/dashboard");
+    }
+  };
+
+  const sendAIMessage = async () => {
+    if (!aiMessage.trim() || isAiLoading) return;
+
+    const userMessage = aiMessage;
+    setAiMessage("");
+    setAiChat(prev => [...prev, { role: "user", content: userMessage }]);
+    setIsAiLoading(true);
+
+    try {
+      const { data, error } = await supabase.functions.invoke("chat-helper", {
+        body: {
+          messages: [
+            ...aiChat,
+            { role: "user", content: userMessage }
+          ],
+          problem: currentProblem.problem,
+          hints: currentProblem.hints
+        }
+      });
+
+      if (error) throw error;
+
+      setAiChat(prev => [...prev, { role: "assistant", content: data.response }]);
+      
+      // Scroll to bottom
+      setTimeout(() => chatEndRef.current?.scrollIntoView({ behavior: "smooth" }), 100);
+    } catch (error) {
+      console.error("AI Helper error:", error);
+      toast({
+        title: "AI Helper Error",
+        description: "Failed to get response. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsAiLoading(false);
+    }
+  };
+
+  const revealNextHint = () => {
+    if (revealedHints < currentProblem.hints.length) {
+      setRevealedHints(prev => prev + 1);
     }
   };
 
@@ -214,14 +271,116 @@ const PracticeSession = ({ problems, olympiadId, olympiadName }: PracticeSession
           </RadioGroup>
         </Card>
 
+        {/* Hints */}
+        {showHints && (
+          <Card className="p-6 bg-primary/5 border-primary shadow-soft animate-in fade-in slide-in-from-bottom-4">
+            <div className="flex items-center gap-2 mb-4">
+              <Lightbulb className="w-5 h-5 text-primary" />
+              <h3 className="text-lg font-bold text-foreground">Hints</h3>
+            </div>
+            <div className="space-y-3">
+              {currentProblem.hints.slice(0, revealedHints).map((hint, idx) => (
+                <div key={idx} className="p-3 bg-background rounded-lg border border-primary/20">
+                  <p className="text-sm text-muted-foreground font-semibold mb-1">Hint {idx + 1}</p>
+                  <p className="text-foreground">{hint}</p>
+                </div>
+              ))}
+              {revealedHints < currentProblem.hints.length && (
+                <Button 
+                  onClick={revealNextHint}
+                  variant="outline"
+                  className="w-full border-primary text-primary hover:bg-primary/10"
+                  size="sm"
+                >
+                  Reveal Next Hint ({revealedHints + 1}/{currentProblem.hints.length})
+                </Button>
+              )}
+            </div>
+          </Card>
+        )}
+
+        {/* AI Helper */}
+        {showAIHelper && (
+          <Card className="p-6 bg-accent/5 border-accent shadow-soft animate-in fade-in slide-in-from-bottom-4">
+            <div className="flex items-center gap-2 mb-4">
+              <MessageSquare className="w-5 h-5 text-accent" />
+              <h3 className="text-lg font-bold text-foreground">AI Helper</h3>
+            </div>
+            <div className="space-y-4">
+              <div className="max-h-64 overflow-y-auto space-y-3 mb-4">
+                {aiChat.map((msg, idx) => (
+                  <div key={idx} className={`p-3 rounded-lg ${
+                    msg.role === "user" 
+                      ? "bg-primary/10 ml-8" 
+                      : "bg-accent/10 mr-8"
+                  }`}>
+                    <p className="text-sm font-semibold mb-1 text-muted-foreground">
+                      {msg.role === "user" ? "You" : "AI Helper"}
+                    </p>
+                    <p className="text-foreground">{msg.content}</p>
+                  </div>
+                ))}
+                <div ref={chatEndRef} />
+              </div>
+              <div className="flex gap-2">
+                <Textarea 
+                  value={aiMessage}
+                  onChange={(e) => setAiMessage(e.target.value)}
+                  placeholder="Ask for help with this problem..."
+                  className="resize-none"
+                  rows={2}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && !e.shiftKey) {
+                      e.preventDefault();
+                      sendAIMessage();
+                    }
+                  }}
+                />
+                <Button 
+                  onClick={sendAIMessage}
+                  disabled={isAiLoading || !aiMessage.trim()}
+                  className="bg-accent text-accent-foreground"
+                  size="icon"
+                >
+                  <Send className="w-4 h-4" />
+                </Button>
+              </div>
+            </div>
+          </Card>
+        )}
+
         {/* Explanation */}
         {showExplanation && (
-          <Card className="p-6 bg-accent/5 border-accent shadow-soft animate-in fade-in slide-in-from-bottom-4">
+          <Card className="p-6 bg-success/5 border-success shadow-soft animate-in fade-in slide-in-from-bottom-4">
             <h3 className="text-lg font-bold text-foreground mb-3">
               Solution Explanation
             </h3>
             <p className="text-foreground whitespace-pre-wrap">{currentProblem.solution}</p>
           </Card>
+        )}
+
+        {/* Help Buttons */}
+        {!isAnswered && (
+          <div className="grid grid-cols-2 gap-4">
+            <Button 
+              onClick={() => setShowHints(!showHints)}
+              variant="outline"
+              className="border-primary text-primary hover:bg-primary/10"
+              size="lg"
+            >
+              <Lightbulb className="w-4 h-4 mr-2" />
+              {showHints ? "Hide Hints" : "Show Hints"}
+            </Button>
+            <Button 
+              onClick={() => setShowAIHelper(!showAIHelper)}
+              variant="outline"
+              className="border-accent text-accent hover:bg-accent/10"
+              size="lg"
+            >
+              <MessageSquare className="w-4 h-4 mr-2" />
+              {showAIHelper ? "Hide AI Helper" : "AI Helper"}
+            </Button>
+          </div>
         )}
 
         {/* Action Button */}
