@@ -14,7 +14,92 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      global_stats: {
+        Row: {
+          id: string
+          stat_key: string
+          stat_value: number
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          stat_key: string
+          stat_value?: number
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          stat_key?: string
+          stat_value?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      problem_attempts: {
+        Row: {
+          attempted_at: string
+          correct: boolean
+          hints_used: number | null
+          id: string
+          olympiad_id: string
+          problem_id: string
+          time_spent_seconds: number | null
+          user_id: string
+        }
+        Insert: {
+          attempted_at?: string
+          correct?: boolean
+          hints_used?: number | null
+          id?: string
+          olympiad_id: string
+          problem_id: string
+          time_spent_seconds?: number | null
+          user_id: string
+        }
+        Update: {
+          attempted_at?: string
+          correct?: boolean
+          hints_used?: number | null
+          id?: string
+          olympiad_id?: string
+          problem_id?: string
+          time_spent_seconds?: number | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "problem_attempts_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          email: string
+          full_name: string | null
+          id: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          full_name?: string | null
+          id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          full_name?: string | null
+          id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

@@ -2,8 +2,61 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Trophy, Users, BookOpen, Sparkles, ArrowRight, TrendingUp } from "lucide-react";
+import { useEffect, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
 
 const Landing = () => {
+  const [stats, setStats] = useState({
+    total_users: 0,
+    total_problems_solved: 0,
+    total_problems: 1720,
+  });
+
+  useEffect(() => {
+    // Fetch initial stats
+    const fetchStats = async () => {
+      const { data, error } = await supabase
+        .from("global_stats")
+        .select("*");
+
+      if (data && !error) {
+        const statsObj: any = {};
+        data.forEach((stat) => {
+          statsObj[stat.stat_key] = stat.stat_value;
+        });
+        setStats(statsObj);
+      }
+    };
+
+    fetchStats();
+
+    // Subscribe to real-time updates
+    const channel = supabase
+      .channel("global-stats-changes")
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table: "global_stats",
+        },
+        (payload) => {
+          if (payload.new && typeof payload.new === 'object' && 'stat_key' in payload.new && 'stat_value' in payload.new) {
+            const newData = payload.new as { stat_key: string; stat_value: number };
+            setStats((prev) => ({
+              ...prev,
+              [newData.stat_key]: newData.stat_value,
+            }));
+          }
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, []);
+
   return (
     <div className="min-h-screen bg-gradient-subtle">
       {/* Hero Section */}
@@ -50,17 +103,17 @@ const Landing = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <Card className="p-8 text-center shadow-xl bg-card border-border">
             <BookOpen className="w-12 h-12 text-primary mx-auto mb-4" />
-            <div className="text-4xl font-bold text-foreground mb-2">4,247</div>
+            <div className="text-4xl font-bold text-foreground mb-2">{stats.total_problems.toLocaleString()}</div>
             <div className="text-muted-foreground">Practice Problems</div>
           </Card>
           <Card className="p-8 text-center shadow-xl bg-card border-border">
             <Trophy className="w-12 h-12 text-accent mx-auto mb-4" />
-            <div className="text-4xl font-bold text-foreground mb-2">12,458</div>
+            <div className="text-4xl font-bold text-foreground mb-2">{stats.total_problems_solved.toLocaleString()}</div>
             <div className="text-muted-foreground">Problems Solved</div>
           </Card>
           <Card className="p-8 text-center shadow-xl bg-card border-border">
             <Users className="w-12 h-12 text-success mx-auto mb-4" />
-            <div className="text-4xl font-bold text-foreground mb-2">1,234</div>
+            <div className="text-4xl font-bold text-foreground mb-2">{stats.total_users.toLocaleString()}</div>
             <div className="text-muted-foreground">Active Students</div>
           </Card>
         </div>
