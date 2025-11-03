@@ -29,6 +29,38 @@ const PracticeSession = ({ problems, olympiadId, olympiadName }: PracticeSession
   const currentProblem = problems[currentIndex];
   const progress = ((currentIndex + 1) / problems.length) * 100;
 
+  // Track when problem is viewed (on mount)
+  useEffect(() => {
+    const trackProblemView = async () => {
+      try {
+        const { data: { user } } = await supabase.auth.getUser();
+        if (user) {
+          // Check if problem was already viewed
+          const { data: existing } = await supabase
+            .from("problem_attempts")
+            .select("id")
+            .eq("user_id", user.id)
+            .eq("problem_id", currentProblem.id)
+            .single();
+
+          // Only insert if not already viewed
+          if (!existing) {
+            await supabase.from("problem_attempts").insert({
+              user_id: user.id,
+              problem_id: currentProblem.id,
+              olympiad_id: olympiadId,
+              correct: false, // Will be updated when answered
+            });
+          }
+        }
+      } catch (error) {
+        console.error("Error tracking problem view:", error);
+      }
+    };
+
+    trackProblemView();
+  }, [currentProblem.id, olympiadId]);
+
   const checkAnswer = async () => {
     if (!selectedAnswer) {
       toast({
@@ -46,19 +78,18 @@ const PracticeSession = ({ problems, olympiadId, olympiadName }: PracticeSession
       setCorrectAnswers(prev => prev + 1);
     }
 
-    // Track attempt in database
+    // Update attempt with answer
     try {
       const { data: { user } } = await supabase.auth.getUser();
       if (user) {
-        await supabase.from("problem_attempts").insert({
-          user_id: user.id,
-          problem_id: currentProblem.id,
-          olympiad_id: olympiadId,
-          is_correct: isCorrect,
-        });
+        await supabase
+          .from("problem_attempts")
+          .update({ correct: isCorrect })
+          .eq("user_id", user.id)
+          .eq("problem_id", currentProblem.id);
       }
     } catch (error) {
-      console.error("Error tracking attempt:", error);
+      console.error("Error updating attempt:", error);
     }
 
     toast({
