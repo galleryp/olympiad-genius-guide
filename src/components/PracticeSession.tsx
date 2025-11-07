@@ -384,15 +384,16 @@ const PracticeSession = ({ problems, olympiadId, olympiadName }: PracticeSession
           </Card>
         )}
 
-        {/* AI Helper */}
-        {showAIHelper && (
-          <Card className="p-6 bg-accent/5 border-2 border-accent/30 shadow-medium animate-in fade-in slide-in-from-bottom-4">
-            <div className="flex items-center gap-2 mb-4">
-              <MessageSquare className="w-5 h-5 text-accent" />
-              <h3 className="text-lg font-bold text-foreground">AI Helper</h3>
-            </div>
-            <div className="space-y-4">
-              <div className="max-h-64 overflow-y-auto space-y-3 mb-4">
+        {/* AI Helper - Always Visible */}
+        <Card className="p-6 bg-accent/5 border-2 border-accent/30 shadow-medium">
+          <div className="flex items-center gap-2 mb-4">
+            <MessageSquare className="w-5 h-5 text-accent" />
+            <h3 className="text-lg font-bold text-foreground">AI Helper</h3>
+            <span className="text-xs text-muted-foreground ml-auto">Always here to help!</span>
+          </div>
+          <div className="space-y-4">
+            {aiChat.length > 0 && (
+              <div className="max-h-64 overflow-y-auto space-y-3 mb-4 p-3 bg-background rounded-lg border-2 border-accent/10">
                 {aiChat.map((msg, idx) => (
                   <div key={idx} className={`p-3 rounded-lg ${
                     msg.role === "user" 
@@ -407,32 +408,32 @@ const PracticeSession = ({ problems, olympiadId, olympiadName }: PracticeSession
                 ))}
                 <div ref={chatEndRef} />
               </div>
-              <div className="flex gap-2">
-                <Textarea 
-                  value={aiMessage}
-                  onChange={(e) => setAiMessage(e.target.value)}
-                  placeholder="Ask for help with this problem..."
-                  className="resize-none"
-                  rows={2}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" && !e.shiftKey) {
-                      e.preventDefault();
-                      sendAIMessage();
-                    }
-                  }}
-                />
-                <Button 
-                  onClick={sendAIMessage}
-                  disabled={isAiLoading || !aiMessage.trim()}
-                  className="bg-accent text-accent-foreground"
-                  size="icon"
-                >
-                  <Send className="w-4 h-4" />
-                </Button>
-              </div>
+            )}
+            <div className="flex gap-2">
+              <Textarea 
+                value={aiMessage}
+                onChange={(e) => setAiMessage(e.target.value)}
+                placeholder="Ask for help with this problem..."
+                className="resize-none border-2"
+                rows={2}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && !e.shiftKey) {
+                    e.preventDefault();
+                    sendAIMessage();
+                  }
+                }}
+              />
+              <Button 
+                onClick={sendAIMessage}
+                disabled={isAiLoading || !aiMessage.trim()}
+                className="bg-accent text-accent-foreground shadow-medium"
+                size="icon"
+              >
+                <Send className="w-4 h-4" />
+              </Button>
             </div>
-          </Card>
-        )}
+          </div>
+        </Card>
 
         {/* Explanation */}
         {showExplanation && (
@@ -446,7 +447,7 @@ const PracticeSession = ({ problems, olympiadId, olympiadName }: PracticeSession
 
         {/* Help Buttons */}
         {!isAnswered && (
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4">
             <Button 
               onClick={() => setShowHints(!showHints)}
               variant="outline"
@@ -455,15 +456,6 @@ const PracticeSession = ({ problems, olympiadId, olympiadName }: PracticeSession
             >
               <Lightbulb className="w-4 h-4 mr-2" />
               {showHints ? "Hide Hints" : "Show Hints"}
-            </Button>
-            <Button 
-              onClick={() => setShowAIHelper(!showAIHelper)}
-              variant="outline"
-              className="border-2 border-accent text-accent hover:bg-accent/10 shadow-soft"
-              size="lg"
-            >
-              <MessageSquare className="w-4 h-4 mr-2" />
-              {showAIHelper ? "Hide AI Helper" : "AI Helper"}
             </Button>
           </div>
         )}

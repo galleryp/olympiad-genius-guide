@@ -5,6 +5,7 @@ import { Trophy, Target, Brain, TrendingUp, ArrowLeft, LogOut } from "lucide-rea
 import { getProblemCount } from "@/data/problems";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { useEffect, useState } from "react";
 
 const olympiads = [
   {
@@ -61,6 +62,63 @@ const olympiads = [
 const Dashboard = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
+  const [stats, setStats] = useState({
+    totalSolved: 0,
+    correctCount: 0,
+    accuracy: 0,
+    streak: 0,
+  });
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchUserStats = async () => {
+      try {
+        const { data: { user } } = await supabase.auth.getUser();
+        if (!user) return;
+
+        // Get total problems attempted and correct answers
+        const { data: attempts } = await supabase
+          .from("problem_attempts")
+          .select("correct, attempted_at")
+          .eq("user_id", user.id)
+          .order("attempted_at", { ascending: false });
+
+        if (attempts) {
+          const totalSolved = attempts.length;
+          const correctCount = attempts.filter(a => a.correct).length;
+          const accuracy = totalSolved > 0 ? Math.round((correctCount / totalSolved) * 100) : 0;
+
+          // Calculate streak (consecutive days with at least one problem)
+          const today = new Date();
+          today.setHours(0, 0, 0, 0);
+          
+          let streak = 0;
+          let currentDate = new Date(today);
+          
+          const attemptDates = new Set(
+            attempts.map(a => {
+              const date = new Date(a.attempted_at);
+              date.setHours(0, 0, 0, 0);
+              return date.getTime();
+            })
+          );
+
+          while (attemptDates.has(currentDate.getTime())) {
+            streak++;
+            currentDate.setDate(currentDate.getDate() - 1);
+          }
+
+          setStats({ totalSolved, correctCount, accuracy, streak });
+        }
+      } catch (error) {
+        console.error("Error fetching stats:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchUserStats();
+  }, []);
 
   const handleLogout = async () => {
     const { error } = await supabase.auth.signOut();
@@ -106,20 +164,26 @@ const Dashboard = () => {
       {/* Stats Section */}
       <div className="max-w-4xl mx-auto px-6 -mt-8">
         <Card className="p-6 shadow-medium bg-card">
-          <div className="grid grid-cols-3 gap-4 text-center">
-            <div>
-              <div className="text-3xl font-bold text-primary">0</div>
-              <div className="text-sm text-muted-foreground mt-1">Problems Solved</div>
+          {loading ? (
+            <div className="text-center py-4">
+              <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto"></div>
             </div>
-            <div>
-              <div className="text-3xl font-bold text-accent">0%</div>
-              <div className="text-sm text-muted-foreground mt-1">Accuracy</div>
+          ) : (
+            <div className="grid grid-cols-3 gap-4 text-center">
+              <div>
+                <div className="text-3xl font-bold text-primary">{stats.totalSolved}</div>
+                <div className="text-sm text-muted-foreground mt-1">Problems Viewed</div>
+              </div>
+              <div>
+                <div className="text-3xl font-bold text-accent">{stats.accuracy}%</div>
+                <div className="text-sm text-muted-foreground mt-1">Accuracy</div>
+              </div>
+              <div>
+                <div className="text-3xl font-bold text-success">{stats.streak}</div>
+                <div className="text-sm text-muted-foreground mt-1">Day Streak</div>
+              </div>
             </div>
-            <div>
-              <div className="text-3xl font-bold text-success">0</div>
-              <div className="text-sm text-muted-foreground mt-1">Day Streak</div>
-            </div>
-          </div>
+          )}
         </Card>
       </div>
 

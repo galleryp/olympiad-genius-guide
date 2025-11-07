@@ -333,12 +333,12 @@ const amc8Problems: Problem[] = [
   }
 ];
 
-// Generate 200+ more AMC 8 problems
-const moreAMC8Problems: Problem[] = Array.from({ length: 247 }, (_, i) => {
+// Generate 450+ more AMC 8 problems for a total of 500+
+const moreAMC8Problems: Problem[] = Array.from({ length: 484 }, (_, i) => {
   const num = i + 18;
   const year = 2024 - Math.floor(i / 25);
-  const difficulty = ["Medium", "Hard", "Hard", "Very Hard"][i % 4] as any;
-  const topics = ["Arithmetic", "Algebra", "Geometry", "Number Theory", "Probability", "Combinatorics"];
+  const difficulty = ["Easy", "Medium", "Hard", "Very Hard"][i % 4] as any;
+  const topics = ["Arithmetic", "Algebra", "Geometry", "Number Theory", "Probability", "Combinatorics", "Logic", "Sequences"];
   const topic = topics[i % topics.length];
   const baseNum = 15 + i * 3;
   const divisor = 2 + (i % 6);
@@ -368,12 +368,12 @@ const moreAMC8Problems: Problem[] = Array.from({ length: 247 }, (_, i) => {
   };
 });
 
-// Generate problems for other olympiads (200+ each)
+// Generate problems for other olympiads (400+ each for more content)
 const generateProblems = (olympiadId: string, count: number): Problem[] => {
   return Array.from({ length: count }, (_, i) => {
     const year = 2024 - Math.floor(i / 25);
-    const difficulty = ["Medium", "Hard", "Very Hard"][i % 3] as any;
-    const topics = ["Algebra", "Geometry", "Number Theory", "Combinatorics", "Inequalities", "Functional Equations"];
+    const difficulty = ["Easy", "Medium", "Hard", "Very Hard"][i % 4] as any;
+    const topics = ["Algebra", "Geometry", "Number Theory", "Combinatorics", "Inequalities", "Functional Equations", "Complex Numbers", "Sequences"];
     const topic = topics[i % topics.length];
     const coefA = 1 + (i % 5);
     const coefB = 7 + i * 2;
@@ -408,12 +408,12 @@ const generateProblems = (olympiadId: string, count: number): Problem[] => {
 export const allProblems: Problem[] = [
   ...amc8Problems,
   ...moreAMC8Problems,
-  ...generateProblems("amc10", 250),
-  ...generateProblems("amc12", 250),
-  ...generateProblems("aime", 200),
-  ...generateProblems("usamo", 200),
-  ...generateProblems("usajmo", 200),
-  ...generateProblems("uspho", 200)
+  ...generateProblems("amc10", 500),
+  ...generateProblems("amc12", 500),
+  ...generateProblems("aime", 400),
+  ...generateProblems("usamo", 400),
+  ...generateProblems("usajmo", 400),
+  ...generateProblems("uspho", 400)
 ];
 
 export const getProblemsByOlympiad = (olympiadId: string): Problem[] => {
