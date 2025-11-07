@@ -1,7 +1,10 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Card } from "@/components/ui/card";
-import { Trophy, Target, Brain, TrendingUp, ArrowLeft } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Trophy, Target, Brain, TrendingUp, ArrowLeft, LogOut } from "lucide-react";
 import { getProblemCount } from "@/data/problems";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
 
 const olympiads = [
   {
@@ -56,15 +59,45 @@ const olympiads = [
 ];
 
 const Dashboard = () => {
+  const navigate = useNavigate();
+  const { toast } = useToast();
+
+  const handleLogout = async () => {
+    const { error } = await supabase.auth.signOut();
+    if (error) {
+      toast({
+        title: "Error",
+        description: "Failed to sign out",
+        variant: "destructive",
+      });
+    } else {
+      toast({
+        title: "Signed out",
+        description: "You've been successfully signed out",
+      });
+      navigate("/");
+    }
+  };
+
   return (
     <div className="min-h-screen bg-gradient-subtle pb-20">
       {/* Hero Section */}
       <header className="bg-gradient-hero text-primary-foreground px-6 py-12">
         <div className="max-w-4xl mx-auto">
-          <Link to="/" className="inline-flex items-center gap-2 text-primary-foreground/90 hover:text-primary-foreground mb-4">
-            <ArrowLeft className="w-5 h-5" />
-            Back to Home
-          </Link>
+          <div className="flex justify-between items-start mb-4">
+            <Link to="/" className="inline-flex items-center gap-2 text-primary-foreground/90 hover:text-primary-foreground">
+              <ArrowLeft className="w-5 h-5" />
+              Back to Home
+            </Link>
+            <Button
+              variant="ghost"
+              onClick={handleLogout}
+              className="text-primary-foreground hover:bg-white/20"
+            >
+              <LogOut className="w-4 h-4 mr-2" />
+              Sign Out
+            </Button>
+          </div>
           <h1 className="text-4xl md:text-5xl font-bold mb-3">OlympiadOS</h1>
           <p className="text-lg opacity-90">Master olympiad problems with AI-powered practice</p>
         </div>
