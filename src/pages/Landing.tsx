@@ -162,16 +162,21 @@ const Landing = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="bg-gradient-dark py-20">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <h2 className="text-4xl md:text-5xl font-bold text-primary-foreground mb-6">
+      <section className="relative overflow-hidden bg-gradient-to-br from-primary via-accent to-primary py-20">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(255,255,255,0.15),transparent_50%)]" />
+        <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
+          <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full text-white mb-6 shadow-glow">
+            <Sparkles className="w-4 h-4" />
+            <span className="text-sm font-medium">Start Your Journey Today</span>
+          </div>
+          <h2 className="text-5xl md:text-6xl font-bold text-white mb-6 drop-shadow-lg">
             Ready to Excel?
           </h2>
-          <p className="text-xl text-primary-foreground/90 mb-10">
+          <p className="text-xl md:text-2xl text-white/95 mb-10 font-medium drop-shadow-md">
             Join thousands of students mastering math olympiads with OlympiadOS
           </p>
           <Link to="/auth">
-            <Button size="lg" className="bg-white text-primary hover:bg-white/90 shadow-xl text-lg px-8 py-6 h-auto">
+            <Button size="lg" className="bg-white text-primary hover:bg-white/90 shadow-xl hover:shadow-glow text-lg px-8 py-6 h-auto transition-all transform hover:scale-105">
               Get Started Today
               <ArrowRight className="ml-2 w-5 h-5" />
             </Button>
