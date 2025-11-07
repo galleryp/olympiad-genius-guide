@@ -7,7 +7,8 @@ import { Progress } from "@/components/ui/progress";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { CheckCircle2, XCircle, ArrowRight, Trophy, ArrowLeft, Lightbulb, MessageSquare, Send } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { CheckCircle2, XCircle, ArrowRight, Trophy, ArrowLeft, Lightbulb, MessageSquare, Send, Filter, Sparkles } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import type { Problem } from "@/data/problems";
@@ -30,12 +31,35 @@ const PracticeSession = ({ problems, olympiadId, olympiadName }: PracticeSession
   const [aiMessage, setAiMessage] = useState("");
   const [aiChat, setAiChat] = useState<Array<{ role: string; content: string }>>([]);
   const [isAiLoading, setIsAiLoading] = useState(false);
+  const [selectedDifficulty, setSelectedDifficulty] = useState<string>("all");
+  const [selectedTopic, setSelectedTopic] = useState<string>("all");
   const { toast } = useToast();
   const navigate = useNavigate();
   const chatEndRef = useRef<HTMLDivElement>(null);
+  
+  const difficulties = ["Easy", "Medium", "Hard", "Very Hard"];
+  const topics = [...new Set(problems.map(p => p.topic))];
+  
+  const filteredProblems = problems.filter(problem => {
+    const matchesDifficulty = selectedDifficulty === "all" || problem.difficulty === selectedDifficulty;
+    const matchesTopic = selectedTopic === "all" || problem.topic === selectedTopic;
+    return matchesDifficulty && matchesTopic;
+  });
 
-  const currentProblem = problems[currentIndex];
-  const progress = ((currentIndex + 1) / problems.length) * 100;
+  const currentProblem = filteredProblems[currentIndex];
+  const progress = ((currentIndex + 1) / filteredProblems.length) * 100;
+  
+  useEffect(() => {
+    setCurrentIndex(0);
+    setSelectedAnswer("");
+    setIsAnswered(false);
+    setShowExplanation(false);
+    setShowHints(false);
+    setRevealedHints(0);
+    setShowAIHelper(false);
+    setAiChat([]);
+    setCorrectAnswers(0);
+  }, [selectedDifficulty, selectedTopic]);
 
   // Track when problem is viewed (on mount)
   useEffect(() => {
@@ -110,7 +134,7 @@ const PracticeSession = ({ problems, olympiadId, olympiadName }: PracticeSession
   };
 
   const nextQuestion = () => {
-    if (currentIndex < problems.length - 1) {
+    if (currentIndex < filteredProblems.length - 1) {
       setCurrentIndex(prev => prev + 1);
       setSelectedAnswer("");
       setIsAnswered(false);
@@ -122,10 +146,10 @@ const PracticeSession = ({ problems, olympiadId, olympiadName }: PracticeSession
       setAiMessage("");
     } else {
       // Session complete
-      const score = Math.round((correctAnswers / problems.length) * 100);
+      const score = Math.round((correctAnswers / filteredProblems.length) * 100);
       toast({
         title: "Practice Session Complete! 🎊",
-        description: `You got ${correctAnswers} out of ${problems.length} correct (${score}%)`,
+        description: `You got ${correctAnswers} out of ${filteredProblems.length} correct (${score}%)`,
       });
       navigate("/dashboard");
     }
@@ -174,6 +198,23 @@ const PracticeSession = ({ problems, olympiadId, olympiadName }: PracticeSession
       setRevealedHints(prev => prev + 1);
     }
   };
+  
+  if (filteredProblems.length === 0) {
+    return (
+      <div className="min-h-screen bg-gradient-subtle">
+        <div className="container mx-auto px-4 py-8">
+          <div className="max-w-4xl mx-auto">
+            <Card className="p-8 text-center bg-gradient-card shadow-medium">
+              <p className="text-muted-foreground">No problems match the selected filters. Try adjusting your difficulty or topic selection.</p>
+              <Button onClick={() => { setSelectedDifficulty("all"); setSelectedTopic("all"); }} className="mt-4">
+                Reset Filters
+              </Button>
+            </Card>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gradient-subtle pb-20">
@@ -192,11 +233,14 @@ const PracticeSession = ({ problems, olympiadId, olympiadName }: PracticeSession
             <div>
               <h1 className="text-2xl md:text-3xl font-bold">{olympiadName}</h1>
               <p className="text-sm opacity-90 mt-1">
-                Question {currentIndex + 1} of {problems.length}
+                Question {currentIndex + 1} of {filteredProblems.length}
               </p>
             </div>
             <div className="text-right">
-              <div className="text-3xl font-bold">{correctAnswers}</div>
+              <div className="text-3xl font-bold flex items-center gap-2">
+                <Sparkles className="w-6 h-6" />
+                {correctAnswers}
+              </div>
               <div className="text-sm opacity-90">Correct</div>
             </div>
           </div>
@@ -205,16 +249,57 @@ const PracticeSession = ({ problems, olympiadId, olympiadName }: PracticeSession
       </header>
 
       <div className="max-w-4xl mx-auto px-6 mt-8 space-y-6">
+        {/* Filters */}
+        <Card className="p-6 bg-gradient-card shadow-soft border-2">
+          <div className="flex items-center gap-4 mb-4">
+            <Filter className="w-5 h-5 text-primary" />
+            <h3 className="font-bold text-lg">Filters</h3>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label htmlFor="difficulty-filter" className="text-sm font-medium">
+                Difficulty
+              </Label>
+              <Select value={selectedDifficulty} onValueChange={setSelectedDifficulty}>
+                <SelectTrigger id="difficulty-filter" className="bg-background border-2">
+                  <SelectValue placeholder="All Difficulties" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All Difficulties</SelectItem>
+                  {difficulties.map(diff => (
+                    <SelectItem key={diff} value={diff}>{diff}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="topic-filter" className="text-sm font-medium">
+                Topic
+              </Label>
+              <Select value={selectedTopic} onValueChange={setSelectedTopic}>
+                <SelectTrigger id="topic-filter" className="bg-background border-2">
+                  <SelectValue placeholder="All Topics" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All Topics</SelectItem>
+                  {topics.map(topic => (
+                    <SelectItem key={topic} value={topic}>{topic}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+        </Card>
         {/* Problem Card */}
-        <Card className="p-6 shadow-medium bg-card">
-          <div className="flex items-center gap-2 mb-4">
-            <Badge className="bg-primary/10 text-primary">
+        <Card className="p-6 shadow-xl bg-gradient-card border-2">
+          <div className="flex items-center gap-2 mb-4 flex-wrap">
+            <Badge className="bg-primary text-primary-foreground shadow-soft">
               {currentProblem.difficulty}
             </Badge>
-            <Badge variant="outline" className="border-primary text-primary">
+            <Badge variant="outline" className="border-2 border-accent text-accent">
               {currentProblem.topic}
             </Badge>
-            <Badge variant="outline">
+            <Badge variant="secondary">
               {currentProblem.year} #{currentProblem.number}
             </Badge>
           </div>
@@ -273,15 +358,15 @@ const PracticeSession = ({ problems, olympiadId, olympiadName }: PracticeSession
 
         {/* Hints */}
         {showHints && (
-          <Card className="p-6 bg-primary/5 border-primary shadow-soft animate-in fade-in slide-in-from-bottom-4">
+          <Card className="p-6 bg-warning/5 border-2 border-warning/30 shadow-medium animate-in fade-in slide-in-from-bottom-4">
             <div className="flex items-center gap-2 mb-4">
-              <Lightbulb className="w-5 h-5 text-primary" />
+              <Lightbulb className="w-5 h-5 text-warning" />
               <h3 className="text-lg font-bold text-foreground">Hints</h3>
             </div>
             <div className="space-y-3">
               {currentProblem.hints.slice(0, revealedHints).map((hint, idx) => (
-                <div key={idx} className="p-3 bg-background rounded-lg border border-primary/20">
-                  <p className="text-sm text-muted-foreground font-semibold mb-1">Hint {idx + 1}</p>
+                <div key={idx} className="p-3 bg-background rounded-lg border-2 border-warning/20">
+                  <p className="text-sm text-warning font-semibold mb-1">Hint {idx + 1}</p>
                   <p className="text-foreground">{hint}</p>
                 </div>
               ))}
@@ -289,7 +374,7 @@ const PracticeSession = ({ problems, olympiadId, olympiadName }: PracticeSession
                 <Button 
                   onClick={revealNextHint}
                   variant="outline"
-                  className="w-full border-primary text-primary hover:bg-primary/10"
+                  className="w-full border-2 border-warning text-warning hover:bg-warning/10"
                   size="sm"
                 >
                   Reveal Next Hint ({revealedHints + 1}/{currentProblem.hints.length})
@@ -301,7 +386,7 @@ const PracticeSession = ({ problems, olympiadId, olympiadName }: PracticeSession
 
         {/* AI Helper */}
         {showAIHelper && (
-          <Card className="p-6 bg-accent/5 border-accent shadow-soft animate-in fade-in slide-in-from-bottom-4">
+          <Card className="p-6 bg-accent/5 border-2 border-accent/30 shadow-medium animate-in fade-in slide-in-from-bottom-4">
             <div className="flex items-center gap-2 mb-4">
               <MessageSquare className="w-5 h-5 text-accent" />
               <h3 className="text-lg font-bold text-foreground">AI Helper</h3>
@@ -365,7 +450,7 @@ const PracticeSession = ({ problems, olympiadId, olympiadName }: PracticeSession
             <Button 
               onClick={() => setShowHints(!showHints)}
               variant="outline"
-              className="border-primary text-primary hover:bg-primary/10"
+              className="border-2 border-warning text-warning hover:bg-warning/10 shadow-soft"
               size="lg"
             >
               <Lightbulb className="w-4 h-4 mr-2" />
@@ -374,7 +459,7 @@ const PracticeSession = ({ problems, olympiadId, olympiadName }: PracticeSession
             <Button 
               onClick={() => setShowAIHelper(!showAIHelper)}
               variant="outline"
-              className="border-accent text-accent hover:bg-accent/10"
+              className="border-2 border-accent text-accent hover:bg-accent/10 shadow-soft"
               size="lg"
             >
               <MessageSquare className="w-4 h-4 mr-2" />
@@ -398,7 +483,7 @@ const PracticeSession = ({ problems, olympiadId, olympiadName }: PracticeSession
             className="w-full bg-gradient-accent text-accent-foreground shadow-medium hover:shadow-glow"
             size="lg"
           >
-            {currentIndex < problems.length - 1 ? (
+            {currentIndex < filteredProblems.length - 1 ? (
               <>
                 Next Question
                 <ArrowRight className="w-4 h-4 ml-2" />
