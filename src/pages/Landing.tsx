@@ -69,11 +69,18 @@ const Landing = () => {
             <Trophy className="w-8 h-8 text-primary-foreground" />
             <h1 className="text-2xl font-bold text-primary-foreground">OlympiadOS</h1>
           </div>
-          <Link to="/auth">
-            <Button variant="secondary" className="shadow-medium">
-              Sign In
-            </Button>
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link to="/auth">
+              <Button variant="ghost" className="text-primary-foreground hover:bg-white/20">
+                Sign In
+              </Button>
+            </Link>
+            <Link to="/auth">
+              <Button variant="secondary" className="shadow-medium">
+                Sign Up
+              </Button>
+            </Link>
+          </div>
         </nav>
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 py-24 md:py-32">
