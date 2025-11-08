@@ -61,33 +61,36 @@ const Landing = () => {
   return (
     <div className="min-h-screen bg-background">
       {/* Navigation */}
-      <nav className="border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <nav className="border-b border-border bg-background sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-6 py-3 flex justify-between items-center">
           <div className="flex items-center gap-8">
             <div className="flex items-center gap-2">
-              <Trophy className="w-7 h-7 text-primary" />
-              <h1 className="text-xl font-bold text-foreground">OlympiadOS</h1>
+              <Trophy className="w-6 h-6 text-primary" />
+              <span className="text-lg font-bold text-foreground">OlympiadOS</span>
             </div>
             <div className="hidden md:flex items-center gap-6">
-              <Link to="/auth" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+              <Link to="/auth" className="text-sm text-foreground hover:text-primary transition-colors">
+                Lessons
+              </Link>
+              <Link to="/auth" className="text-sm text-foreground hover:text-primary transition-colors">
                 Practice
               </Link>
-              <Link to="/auth" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                Olympiads
+              <Link to="/auth" className="text-sm text-foreground hover:text-primary transition-colors">
+                Reviews
               </Link>
-              <Link to="/auth" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+              <Link to="/auth" className="text-sm text-foreground hover:text-primary transition-colors">
                 About Us
               </Link>
             </div>
           </div>
           <div className="flex items-center gap-3">
             <Link to="/auth">
-              <Button variant="ghost" size="sm">
+              <Button variant="ghost" size="sm" className="text-foreground hover:text-primary">
                 Login
               </Button>
             </Link>
             <Link to="/auth">
-              <Button size="sm" className="rounded-lg">
+              <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90">
                 Get Started
               </Button>
             </Link>
@@ -96,26 +99,25 @@ const Landing = () => {
       </nav>
 
       {/* Hero Section */}
-      <header className="max-w-7xl mx-auto px-6 pt-20 pb-16 md:pt-32 md:pb-24">
+      <header className="max-w-7xl mx-auto px-6 pt-16 pb-12 md:pt-24 md:pb-20">
         <div className="text-center">
-          <div className="inline-flex items-center gap-2 bg-primary/10 px-4 py-2 rounded-full text-primary mb-6 border border-primary/20">
-            <Sparkles className="w-4 h-4" />
-            <span className="text-sm font-medium">#1 Free Olympiad Prep Platform</span>
+          <div className="inline-flex items-center gap-2 bg-primary/10 px-3 py-1.5 rounded-full text-primary text-sm font-medium mb-6">
+            #1 FREE OLYMPIAD PREP PLATFORM →
           </div>
-          <h1 className="text-5xl md:text-7xl font-bold mb-6">
-            <span className="text-foreground">Zero Paywalls. </span>
-            <span className="bg-clip-text text-transparent bg-gradient-hero">
-              Master Every Olympiad
+          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
+            <span className="text-foreground">Zero Paywalls. Master </span>
+            <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary to-primary-glow">
+              Every Olympiad
             </span>
           </h1>
-          <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-3xl mx-auto leading-relaxed">
-            Ace AMC, AIME, USAPhO, USABO, USNCO, Science Bowl, and Science Bee with 12,000+ practice problems, personalized mock exams, and your own AI tutor. All in one place, and all completely free.
+          <p className="text-base md:text-lg text-muted-foreground mb-8 max-w-3xl mx-auto">
+            Ace AMC, AIME, USAPhO, USABO, USNCO, Science Bowl, and Science Bee with interactive lessons, unlimited practice, flashcards, personalized mock exams, and your own AI tutor. All in one place, and all completely free.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
             <Link to="/auth">
-              <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg rounded-lg px-8 h-12">
+              <Button size="lg" className="bg-gradient-to-r from-primary to-primary-glow text-primary-foreground hover:opacity-90 rounded-lg px-6 h-11 shadow-md">
                 Start Learning
-                <ArrowRight className="ml-2 w-5 h-5" />
+                <Sparkles className="ml-2 w-4 h-4" />
               </Button>
             </Link>
           </div>
@@ -124,224 +126,248 @@ const Landing = () => {
       </header>
 
       {/* Stats Section */}
-      <section className="max-w-7xl mx-auto px-6 py-16">
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 md:gap-8">
+      <section className="max-w-7xl mx-auto px-6 py-12">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
           <div className="text-center">
-            <div className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-hero mb-2">
+            <div className="text-3xl md:text-4xl font-bold text-primary mb-1">
               #348
             </div>
-            <div className="text-xs md:text-sm text-muted-foreground uppercase tracking-wide">Student's Choice</div>
+            <div className="text-xs text-muted-foreground uppercase tracking-wider">Student's Choice</div>
           </div>
           <div className="text-center">
-            <div className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-hero mb-2">
+            <div className="text-3xl md:text-4xl font-bold text-primary mb-1">
               9+
             </div>
-            <div className="text-xs md:text-sm text-muted-foreground uppercase tracking-wide">Olympiads</div>
+            <div className="text-xs text-muted-foreground uppercase tracking-wider">Olympiads</div>
           </div>
           <div className="text-center">
-            <div className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-hero mb-2">
+            <div className="text-3xl md:text-4xl font-bold text-primary mb-1">
               100%
             </div>
-            <div className="text-xs md:text-sm text-muted-foreground uppercase tracking-wide">Free Forever</div>
+            <div className="text-xs text-muted-foreground uppercase tracking-wider">Free Forever</div>
           </div>
           <div className="text-center">
-            <div className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-hero mb-2">
+            <div className="text-3xl md:text-4xl font-bold text-primary mb-1">
               {stats.total_problems.toLocaleString()}
             </div>
-            <div className="text-xs md:text-sm text-muted-foreground uppercase tracking-wide">Practice Problems</div>
+            <div className="text-xs text-muted-foreground uppercase tracking-wider">Practice Questions</div>
           </div>
           <div className="text-center">
-            <div className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-hero mb-2">
+            <div className="text-3xl md:text-4xl font-bold text-primary mb-1">
               {stats.total_problems_solved.toLocaleString()}+
             </div>
-            <div className="text-xs md:text-sm text-muted-foreground uppercase tracking-wide">Problems Solved</div>
+            <div className="text-xs text-muted-foreground uppercase tracking-wider">Problems Solved</div>
           </div>
           <div className="text-center">
-            <div className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-hero mb-2">
+            <div className="text-3xl md:text-4xl font-bold text-primary mb-1">
               {stats.total_users.toLocaleString()}+
             </div>
-            <div className="text-xs md:text-sm text-muted-foreground uppercase tracking-wide">Happy Learners</div>
+            <div className="text-xs text-muted-foreground uppercase tracking-wider">Happy Learners</div>
           </div>
         </div>
       </section>
 
-      {/* Olympiads Section */}
-      <section className="max-w-7xl mx-auto px-6 py-16 md:py-24">
-        <div className="mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-4">Olympiads</h2>
-          <p className="text-center text-muted-foreground">
-            Looking for a different olympiad? <Link to="/auth" className="text-primary hover:underline">Contact us</Link>
-          </p>
-        </div>
+      {/* Curriculums Section */}
+      <section className="bg-muted/30 py-16 md:py-20">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="mb-10">
+            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-3">Curriculums</h2>
+            <p className="text-muted-foreground text-sm">
+              Looking for a different curriculum or course? <Link to="/auth" className="text-primary hover:underline">Contact us</Link>
+            </p>
+          </div>
 
-        <Tabs defaultValue="mathematics" className="w-full">
-          <TabsList className="grid w-full grid-cols-2 md:grid-cols-4 lg:flex lg:justify-center mb-8 h-auto gap-2">
-            <TabsTrigger value="mathematics" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
-              Mathematics
-            </TabsTrigger>
-            <TabsTrigger value="physics" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
-              Physics
-            </TabsTrigger>
-            <TabsTrigger value="biology" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
-              Biology
-            </TabsTrigger>
-            <TabsTrigger value="chemistry" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
-              Chemistry
-            </TabsTrigger>
-          </TabsList>
+          <Tabs defaultValue="mathematics" className="w-full">
+            <TabsList className="bg-transparent border-b border-border w-full justify-start rounded-none h-auto p-0 mb-6">
+              <TabsTrigger 
+                value="mathematics" 
+                className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none pb-2 text-sm"
+              >
+                Mathematics
+              </TabsTrigger>
+              <TabsTrigger 
+                value="physics"
+                className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none pb-2 text-sm"
+              >
+                Physics
+              </TabsTrigger>
+              <TabsTrigger 
+                value="biology"
+                className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none pb-2 text-sm"
+              >
+                Biology
+              </TabsTrigger>
+              <TabsTrigger 
+                value="chemistry"
+                className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none pb-2 text-sm"
+              >
+                Chemistry
+              </TabsTrigger>
+            </TabsList>
 
-          <TabsContent value="mathematics" className="mt-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              <Link to="/auth">
-                <Card className="p-6 hover:shadow-lg transition-shadow cursor-pointer border-border group">
-                  <div className="flex items-center gap-3 mb-3">
-                    <Calculator className="w-6 h-6 text-primary" />
-                    <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors">AMC 8</h3>
-                  </div>
-                  <p className="text-sm text-muted-foreground">Middle school mathematics competition with 1,350+ problems</p>
-                </Card>
-              </Link>
-              <Link to="/auth">
-                <Card className="p-6 hover:shadow-lg transition-shadow cursor-pointer border-border group">
-                  <div className="flex items-center gap-3 mb-3">
-                    <Calculator className="w-6 h-6 text-primary" />
-                    <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors">AMC 10</h3>
-                  </div>
-                  <p className="text-sm text-muted-foreground">High school math for grades 10 and below with 1,330+ problems</p>
-                </Card>
-              </Link>
-              <Link to="/auth">
-                <Card className="p-6 hover:shadow-lg transition-shadow cursor-pointer border-border group">
-                  <div className="flex items-center gap-3 mb-3">
-                    <Calculator className="w-6 h-6 text-primary" />
-                    <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors">AMC 12</h3>
-                  </div>
-                  <p className="text-sm text-muted-foreground">High school math for all grades with 1,330+ problems</p>
-                </Card>
-              </Link>
-              <Link to="/auth">
-                <Card className="p-6 hover:shadow-lg transition-shadow cursor-pointer border-border group">
-                  <div className="flex items-center gap-3 mb-3">
-                    <Brain className="w-6 h-6 text-primary" />
-                    <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors">AIME</h3>
-                  </div>
-                  <p className="text-sm text-muted-foreground">American Invitational Mathematics Examination with 1,330+ problems</p>
-                </Card>
-              </Link>
+          <TabsContent value="mathematics" className="mt-0">
+            <div className="space-y-6">
+              <div>
+                <h3 className="text-lg font-bold text-foreground mb-4">Mathematics</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                  <Link to="/auth">
+                    <Card className="p-4 hover:border-primary transition-all cursor-pointer border-border bg-card">
+                      <div className="flex items-center gap-3">
+                        <Calculator className="w-5 h-5 text-primary flex-shrink-0" />
+                        <h4 className="font-semibold text-foreground text-sm">AMC 8</h4>
+                      </div>
+                    </Card>
+                  </Link>
+                  <Link to="/auth">
+                    <Card className="p-4 hover:border-primary transition-all cursor-pointer border-border bg-card">
+                      <div className="flex items-center gap-3">
+                        <Calculator className="w-5 h-5 text-primary flex-shrink-0" />
+                        <h4 className="font-semibold text-foreground text-sm">AMC 10</h4>
+                      </div>
+                    </Card>
+                  </Link>
+                  <Link to="/auth">
+                    <Card className="p-4 hover:border-primary transition-all cursor-pointer border-border bg-card">
+                      <div className="flex items-center gap-3">
+                        <Calculator className="w-5 h-5 text-primary flex-shrink-0" />
+                        <h4 className="font-semibold text-foreground text-sm">AMC 12</h4>
+                      </div>
+                    </Card>
+                  </Link>
+                  <Link to="/auth">
+                    <Card className="p-4 hover:border-primary transition-all cursor-pointer border-border bg-card">
+                      <div className="flex items-center gap-3">
+                        <Brain className="w-5 h-5 text-primary flex-shrink-0" />
+                        <h4 className="font-semibold text-foreground text-sm">AIME</h4>
+                      </div>
+                    </Card>
+                  </Link>
+                </div>
+              </div>
             </div>
           </TabsContent>
 
-          <TabsContent value="physics" className="mt-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              <Link to="/auth">
-                <Card className="p-6 hover:shadow-lg transition-shadow cursor-pointer border-border group">
-                  <div className="flex items-center gap-3 mb-3">
-                    <Atom className="w-6 h-6 text-primary" />
-                    <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors">USAPhO</h3>
-                  </div>
-                  <p className="text-sm text-muted-foreground">USA Physics Olympiad with 1,326+ challenging problems</p>
-                </Card>
-              </Link>
-              <Link to="/auth">
-                <Card className="p-6 hover:shadow-lg transition-shadow cursor-pointer border-border group">
-                  <div className="flex items-center gap-3 mb-3">
-                    <Sparkles className="w-6 h-6 text-primary" />
-                    <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors">Science Bowl</h3>
-                  </div>
-                  <p className="text-sm text-muted-foreground">National Science Bowl competition with 1,330+ problems</p>
-                </Card>
-              </Link>
+          <TabsContent value="physics" className="mt-0">
+            <div className="space-y-6">
+              <div>
+                <h3 className="text-lg font-bold text-foreground mb-4">Physics</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                  <Link to="/auth">
+                    <Card className="p-4 hover:border-primary transition-all cursor-pointer border-border bg-card">
+                      <div className="flex items-center gap-3">
+                        <Atom className="w-5 h-5 text-primary flex-shrink-0" />
+                        <h4 className="font-semibold text-foreground text-sm">USAPhO</h4>
+                      </div>
+                    </Card>
+                  </Link>
+                  <Link to="/auth">
+                    <Card className="p-4 hover:border-primary transition-all cursor-pointer border-border bg-card">
+                      <div className="flex items-center gap-3">
+                        <Sparkles className="w-5 h-5 text-primary flex-shrink-0" />
+                        <h4 className="font-semibold text-foreground text-sm">Science Bowl</h4>
+                      </div>
+                    </Card>
+                  </Link>
+                </div>
+              </div>
             </div>
           </TabsContent>
 
-          <TabsContent value="biology" className="mt-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              <Link to="/auth">
-                <Card className="p-6 hover:shadow-lg transition-shadow cursor-pointer border-border group">
-                  <div className="flex items-center gap-3 mb-3">
-                    <Dna className="w-6 h-6 text-primary" />
-                    <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors">USABO</h3>
-                  </div>
-                  <p className="text-sm text-muted-foreground">USA Biology Olympiad with 1,330+ problems</p>
-                </Card>
-              </Link>
-              <Link to="/auth">
-                <Card className="p-6 hover:shadow-lg transition-shadow cursor-pointer border-border group">
-                  <div className="flex items-center gap-3 mb-3">
-                    <Sparkles className="w-6 h-6 text-primary" />
-                    <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors">Science Bee</h3>
-                  </div>
-                  <p className="text-sm text-muted-foreground">International Science Bee biology section with 1,330+ problems</p>
-                </Card>
-              </Link>
+          <TabsContent value="biology" className="mt-0">
+            <div className="space-y-6">
+              <div>
+                <h3 className="text-lg font-bold text-foreground mb-4">Biology</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                  <Link to="/auth">
+                    <Card className="p-4 hover:border-primary transition-all cursor-pointer border-border bg-card">
+                      <div className="flex items-center gap-3">
+                        <Dna className="w-5 h-5 text-primary flex-shrink-0" />
+                        <h4 className="font-semibold text-foreground text-sm">USABO</h4>
+                      </div>
+                    </Card>
+                  </Link>
+                  <Link to="/auth">
+                    <Card className="p-4 hover:border-primary transition-all cursor-pointer border-border bg-card">
+                      <div className="flex items-center gap-3">
+                        <Sparkles className="w-5 h-5 text-primary flex-shrink-0" />
+                        <h4 className="font-semibold text-foreground text-sm">Science Bee</h4>
+                      </div>
+                    </Card>
+                  </Link>
+                </div>
+              </div>
             </div>
           </TabsContent>
 
-          <TabsContent value="chemistry" className="mt-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              <Link to="/auth">
-                <Card className="p-6 hover:shadow-lg transition-shadow cursor-pointer border-border group">
-                  <div className="flex items-center gap-3 mb-3">
-                    <Beaker className="w-6 h-6 text-primary" />
-                    <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors">USNCO</h3>
-                  </div>
-                  <p className="text-sm text-muted-foreground">USA National Chemistry Olympiad with 1,330+ problems</p>
-                </Card>
-              </Link>
+          <TabsContent value="chemistry" className="mt-0">
+            <div className="space-y-6">
+              <div>
+                <h3 className="text-lg font-bold text-foreground mb-4">Chemistry</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                  <Link to="/auth">
+                    <Card className="p-4 hover:border-primary transition-all cursor-pointer border-border bg-card">
+                      <div className="flex items-center gap-3">
+                        <Beaker className="w-5 h-5 text-primary flex-shrink-0" />
+                        <h4 className="font-semibold text-foreground text-sm">USNCO</h4>
+                      </div>
+                    </Card>
+                  </Link>
+                </div>
+              </div>
             </div>
           </TabsContent>
         </Tabs>
+        </div>
       </section>
 
       {/* Features Section */}
-      <section className="max-w-7xl mx-auto px-6 py-16 md:py-24">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          <Card className="p-8 bg-card border-border hover:shadow-lg transition-shadow">
-            <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-6">
-              <BookOpen className="w-6 h-6 text-primary" />
+      <section className="max-w-7xl mx-auto px-6 py-16 md:py-20">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <Card className="p-6 bg-card border-border hover:border-primary transition-all">
+            <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+              <BookOpen className="w-5 h-5 text-primary" />
             </div>
-            <h3 className="text-xl font-bold text-foreground mb-3">12,000+ Problems</h3>
-            <p className="text-muted-foreground leading-relaxed">
-              Official problems from AMC 8/10/12, AIME, USAPhO, USABO, USNCO, Science Bowl, and Science Bee past exams
+            <h3 className="text-lg font-bold text-foreground mb-2">12,000+ Problems</h3>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Official problems from AMC, AIME, USAPhO, USABO, USNCO, Science Bowl, and Science Bee
             </p>
           </Card>
 
-          <Card className="p-8 bg-card border-border hover:shadow-lg transition-shadow">
-            <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-6">
-              <Sparkles className="w-6 h-6 text-accent" />
+          <Card className="p-6 bg-card border-border hover:border-primary transition-all">
+            <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+              <Sparkles className="w-5 h-5 text-primary" />
             </div>
-            <h3 className="text-xl font-bold text-foreground mb-3">AI Tutor</h3>
-            <p className="text-muted-foreground leading-relaxed">
-              Get personalized hints and explanations from our AI tutor trained on olympiad problems
+            <h3 className="text-lg font-bold text-foreground mb-2">AI Tutor</h3>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Get personalized hints and explanations from our AI tutor
             </p>
           </Card>
 
-          <Card className="p-8 bg-card border-border hover:shadow-lg transition-shadow">
-            <div className="w-12 h-12 rounded-xl bg-success/10 flex items-center justify-center mb-6">
-              <Trophy className="w-6 h-6 text-success" />
+          <Card className="p-6 bg-card border-border hover:border-primary transition-all">
+            <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+              <Trophy className="w-5 h-5 text-primary" />
             </div>
-            <h3 className="text-xl font-bold text-foreground mb-3">Smart Tracking</h3>
-            <p className="text-muted-foreground leading-relaxed">
-              Track your progress across all olympiads and identify areas for improvement
+            <h3 className="text-lg font-bold text-foreground mb-2">Smart Tracking</h3>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Track your progress and identify areas for improvement
             </p>
           </Card>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className="bg-muted/30 py-16 md:py-24">
+      <section className="bg-gradient-to-r from-primary to-primary-glow py-16 md:py-20">
         <div className="max-w-4xl mx-auto px-6 text-center">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            <span className="text-foreground">Ready to </span>
-            <span className="bg-clip-text text-transparent bg-gradient-hero">Excel?</span>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">
+            Ready to Excel?
           </h2>
-          <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto">
+          <p className="text-base md:text-lg text-white/90 mb-8 max-w-2xl mx-auto">
             Join thousands of students mastering olympiad competitions with OlympiadOS
           </p>
           <Link to="/auth">
-            <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg rounded-lg px-8 h-12">
+            <Button size="lg" className="bg-white text-primary hover:bg-white/90 rounded-lg px-8 h-11 shadow-md">
               Get Started Today
-              <ArrowRight className="ml-2 w-5 h-5" />
+              <ArrowRight className="ml-2 w-4 h-4" />
             </Button>
           </Link>
         </div>
