@@ -1,1 +1,7 @@
 project_id = "msfmyeyylulsirycoqwg"
+
+[functions.chat-helper]
+verify_jwt = false
+
+[functions.adaptive-practice]
+verify_jwt = false

@@ -10,21 +10,22 @@ export interface Problem {
   answer: string;
   hints: string[];
   solution: string;
-  source?: string; // Citation for official problems
+  source?: string;
+  conceptTags?: string[]; // For AI adaptive learning
 }
 
-// Real AMC 8 Problems with multiple choice answers
 const amc8Problems: Problem[] = [
   {
     id: "amc8-2024-1",
     olympiadId: "amc8",
     year: 2024,
     number: 1,
-    difficulty: "Hard",
+    difficulty: "Very Hard",
     topic: "Number Theory",
     problem: "The sum of two natural numbers is 17,402. One of the two numbers is divisible by 10. If the units digit of that number is erased, the result is the other number. What is the difference of these two numbers?",
     choices: ["10,272", "11,700", "13,362", "14,238", "15,426"],
     answer: "E",
+    conceptTags: ["divisibility", "place-value", "algebraic-setup"],
     hints: [
       "Let the larger number end in 0. What happens when you erase the 0?",
       "If x is the smaller number, then 10x ends in 0 and erasing gives x",

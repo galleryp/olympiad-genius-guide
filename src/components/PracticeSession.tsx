@@ -164,20 +164,59 @@ const PracticeSession = ({ problems, olympiadId, olympiadName }: PracticeSession
     setIsAiLoading(true);
 
     try {
-      const { data, error } = await supabase.functions.invoke("chat-helper", {
+      const { data, error } = await supabase.functions.invoke("adaptive-practice", {
         body: {
           messages: [
             ...aiChat,
             { role: "user", content: userMessage }
           ],
           problem: currentProblem.problem,
-          hints: currentProblem.hints
+          hints: currentProblem.hints,
+          userAnswer: selectedAnswer,
+          correctAnswer: currentProblem.answer,
+          conceptTags: currentProblem.conceptTags || [currentProblem.topic]
         }
       });
 
-      if (error) throw error;
+      if (error) {
+        if (error.message?.includes('Rate limit') || error.message?.includes('429')) {
+          toast({
+            title: "Rate Limit Reached",
+            description: "Too many requests. Please wait a moment and try again.",
+            variant: "destructive",
+          });
+        } else if (error.message?.includes('Payment') || error.message?.includes('402')) {
+          toast({
+            title: "AI Limits Reached",
+            description: "AI usage limits reached. Please contact support.",
+            variant: "destructive",
+          });
+        } else {
+          throw error;
+        }
+        return;
+      }
 
       setAiChat(prev => [...prev, { role: "assistant", content: data.response }]);
+      
+      // Track weak concepts for adaptive learning
+      if (data.weakConcepts && data.weakConcepts.length > 0) {
+        const { data: { user } } = await supabase.auth.getUser();
+        if (user) {
+          for (const concept of data.weakConcepts) {
+            await supabase.from("weak_concepts").upsert({
+              user_id: user.id,
+              olympiad_id: olympiadId,
+              concept_tag: concept,
+              incorrect_count: 1,
+              total_attempts: 1
+            }, {
+              onConflict: 'user_id,olympiad_id,concept_tag',
+              ignoreDuplicates: false
+            });
+          }
+        }
+      }
       
       // Scroll to bottom
       setTimeout(() => chatEndRef.current?.scrollIntoView({ behavior: "smooth" }), 100);

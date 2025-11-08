@@ -100,6 +100,39 @@ export type Database = {
         }
         Relationships: []
       }
+      weak_concepts: {
+        Row: {
+          concept_tag: string
+          created_at: string
+          id: string
+          incorrect_count: number
+          last_attempted: string
+          olympiad_id: string
+          total_attempts: number
+          user_id: string
+        }
+        Insert: {
+          concept_tag: string
+          created_at?: string
+          id?: string
+          incorrect_count?: number
+          last_attempted?: string
+          olympiad_id: string
+          total_attempts?: number
+          user_id: string
+        }
+        Update: {
+          concept_tag?: string
+          created_at?: string
+          id?: string
+          incorrect_count?: number
+          last_attempted?: string
+          olympiad_id?: string
+          total_attempts?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
