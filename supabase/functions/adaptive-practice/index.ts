@@ -12,7 +12,7 @@ serve(async (req) => {
   }
 
   try {
-    const { messages, problem, hints, userAnswer, correctAnswer, conceptTags } = await req.json();
+    const { messages, problem, hints, userAnswer, correctAnswer, conceptTags, generateNewProblem, olympiadId } = await req.json();
     const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
     
     if (!LOVABLE_API_KEY) {
@@ -21,6 +21,70 @@ serve(async (req) => {
 
     const isCorrect = userAnswer === correctAnswer;
     
+    // If requested to generate a new problem based on mistakes
+    if (generateNewProblem && !isCorrect) {
+      const problemGenPrompt = `You are an expert olympiad problem creator. The student just got this problem wrong:
+
+${problem}
+
+They struggled with these concepts: ${conceptTags?.join(', ')}
+
+Generate a NEW, SIMILAR problem that tests the SAME concepts but with different numbers/scenarios. The problem should be at the same difficulty level.
+
+Return ONLY a JSON object with this EXACT structure (no markdown, no code blocks):
+{
+  "problem": "The problem statement",
+  "choices": ["Choice A", "Choice B", "Choice C", "Choice D", "Choice E"],
+  "answer": "A",
+  "hints": ["Hint 1", "Hint 2", "Hint 3"],
+  "solution": "Step-by-step solution",
+  "topic": "Topic name"
+}`;
+
+      const genResponse = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${LOVABLE_API_KEY}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          model: 'google/gemini-2.5-flash',
+          messages: [
+            { role: 'user', content: problemGenPrompt }
+          ],
+        }),
+      });
+
+      if (!genResponse.ok) {
+        console.error('Problem generation error:', genResponse.status);
+        throw new Error('Failed to generate new problem');
+      }
+
+      const genData = await genResponse.json();
+      let generatedContent = genData.choices[0].message.content;
+      
+      // Clean up JSON response
+      generatedContent = generatedContent.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
+      const newProblem = JSON.parse(generatedContent);
+
+      return new Response(
+        JSON.stringify({ 
+          newProblem: {
+            ...newProblem,
+            id: `ai-${olympiadId}-${Date.now()}`,
+            olympiadId,
+            year: new Date().getFullYear(),
+            number: 999,
+            difficulty: "Very Hard",
+            conceptTags,
+            source: "AI Generated - Adaptive Practice"
+          }
+        }),
+        { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+    
+    // Regular chat helper logic
     const systemPrompt = `You are an adaptive AI tutor specializing in olympiad-level problem solving. The student is working on this problem:
 
 ${problem}

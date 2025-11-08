@@ -20,6 +20,7 @@ interface PracticeSessionProps {
 }
 
 const PracticeSession = ({ problems, olympiadId, olympiadName }: PracticeSessionProps) => {
+  const [allProblems, setAllProblems] = useState<Problem[]>(problems);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<string>("");
   const [isAnswered, setIsAnswered] = useState(false);
@@ -33,14 +34,15 @@ const PracticeSession = ({ problems, olympiadId, olympiadName }: PracticeSession
   const [isAiLoading, setIsAiLoading] = useState(false);
   const [selectedDifficulty, setSelectedDifficulty] = useState<string>("all");
   const [selectedTopic, setSelectedTopic] = useState<string>("all");
+  const [isGeneratingProblem, setIsGeneratingProblem] = useState(false);
   const { toast } = useToast();
   const navigate = useNavigate();
   const chatEndRef = useRef<HTMLDivElement>(null);
   
   const difficulties = ["Easy", "Medium", "Hard", "Very Hard"];
-  const topics = [...new Set(problems.map(p => p.topic))];
+  const topics = [...new Set(allProblems.map(p => p.topic))];
   
-  const filteredProblems = problems.filter(problem => {
+  const filteredProblems = allProblems.filter(problem => {
     const matchesDifficulty = selectedDifficulty === "all" || problem.difficulty === selectedDifficulty;
     const matchesTopic = selectedTopic === "all" || problem.topic === selectedTopic;
     return matchesDifficulty && matchesTopic;
@@ -48,6 +50,10 @@ const PracticeSession = ({ problems, olympiadId, olympiadName }: PracticeSession
 
   const currentProblem = filteredProblems[currentIndex];
   const progress = ((currentIndex + 1) / filteredProblems.length) * 100;
+  
+  useEffect(() => {
+    setAllProblems(problems);
+  }, [problems]);
   
   useEffect(() => {
     setCurrentIndex(0);
@@ -125,12 +131,55 @@ const PracticeSession = ({ problems, olympiadId, olympiadName }: PracticeSession
     }
 
     toast({
-      title: isCorrect ? "Correct! 🎉" : "Incorrect",
+      title: isCorrect ? "Correct! 🎉" : "Incorrect - Let's practice more!",
       description: isCorrect 
         ? "Great job! Keep it up!" 
-        : "Don't worry, learning from mistakes is part of the process!",
+        : "Don't worry! The AI will generate a similar problem for you to practice.",
       variant: isCorrect ? "default" : "destructive",
     });
+
+    // Auto-generate new problem if incorrect
+    if (!isCorrect) {
+      setTimeout(() => generateSimilarProblem(), 1500);
+    }
+  };
+
+  const generateSimilarProblem = async () => {
+    setIsGeneratingProblem(true);
+    
+    try {
+      const { data, error } = await supabase.functions.invoke("adaptive-practice", {
+        body: {
+          generateNewProblem: true,
+          problem: currentProblem.problem,
+          userAnswer: selectedAnswer,
+          correctAnswer: currentProblem.answer,
+          conceptTags: currentProblem.conceptTags || [currentProblem.topic],
+          olympiadId
+        }
+      });
+
+      if (error) throw error;
+
+      if (data.newProblem) {
+        // Add new AI-generated problem to the list
+        setAllProblems(prev => [...prev, data.newProblem]);
+        
+        toast({
+          title: "New Practice Problem Generated! ✨",
+          description: "The AI created a similar problem for you to practice. It's been added to your queue!",
+        });
+      }
+    } catch (error) {
+      console.error("Problem generation error:", error);
+      toast({
+        title: "Generation Error",
+        description: "Couldn't generate new problem. Try the AI helper instead!",
+        variant: "destructive",
+      });
+    } finally {
+      setIsGeneratingProblem(false);
+    }
   };
 
   const nextQuestion = () => {
@@ -344,6 +393,12 @@ const PracticeSession = ({ problems, olympiadId, olympiadName }: PracticeSession
             {currentProblem.source && (
               <Badge variant="outline" className="border-2 border-muted text-muted-foreground">
                 {currentProblem.source}
+              </Badge>
+            )}
+            {isGeneratingProblem && (
+              <Badge className="bg-accent text-accent-foreground animate-pulse">
+                <Sparkles className="w-3 h-3 mr-1" />
+                Generating similar problem...
               </Badge>
             )}
           </div>
