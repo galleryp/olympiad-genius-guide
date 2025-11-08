@@ -20,7 +20,7 @@ const amc8Problems: Problem[] = [
     olympiadId: "amc8",
     year: 2024,
     number: 1,
-    difficulty: "Medium",
+    difficulty: "Hard",
     topic: "Number Theory",
     problem: "The sum of two natural numbers is 17,402. One of the two numbers is divisible by 10. If the units digit of that number is erased, the result is the other number. What is the difference of these two numbers?",
     choices: ["10,272", "11,700", "13,362", "14,238", "15,426"],
@@ -38,7 +38,7 @@ const amc8Problems: Problem[] = [
     olympiadId: "amc8",
     year: 2024,
     number: 2,
-    difficulty: "Hard",
+    difficulty: "Very Hard",
     topic: "Geometry",
     problem: "A square with side length 2 is rotated about one of its vertices by an angle of 45°. What is the area of the region swept by the interior of the square?",
     choices: ["π", "2π", "3π/2", "4π", "5π/2"],
@@ -777,6 +777,47 @@ const usncoProblems: Problem[] = [
   }
 ];
 
+// AP Course Problems
+const apBiologyProblems: Problem[] = [
+  {
+    id: "apbio-2024-1",
+    olympiadId: "apbiology",
+    year: 2024,
+    number: 1,
+    difficulty: "Hard",
+    topic: "Cell Biology",
+    problem: "A researcher observes that a cell culture's mitochondrial membrane potential decreases when exposed to a specific toxin. Which of the following would most likely be impaired as a direct result?",
+    choices: [
+      "DNA replication in the nucleus",
+      "ATP synthesis via oxidative phosphorylation",
+      "Protein synthesis in the rough ER",
+      "Lipid synthesis in the smooth ER",
+      "mRNA processing"
+    ],
+    answer: "B",
+    hints: ["What is the primary function of mitochondrial membrane potential?", "Consider the electron transport chain"],
+    solution: "The mitochondrial membrane potential drives ATP synthesis through chemiosmosis. A decrease in membrane potential directly impairs oxidative phosphorylation and ATP production. The answer is (B).",
+    source: "AP Biology Practice Exam 2024"
+  }
+];
+
+const apChemistryProblems: Problem[] = [
+  {
+    id: "apchem-2024-1",
+    olympiadId: "apchemistry",
+    year: 2024,
+    number: 1,
+    difficulty: "Very Hard",
+    topic: "Chemical Equilibrium",
+    problem: "For the reaction N₂(g) + 3H₂(g) ⇌ 2NH₃(g), Kp = 4.3 × 10⁻⁴ at 450°C. If the partial pressures at equilibrium are P(N₂) = 0.432 atm and P(NH₃) = 0.928 atm, what is the partial pressure of H₂?",
+    choices: ["0.156 atm", "0.312 atm", "0.468 atm", "0.624 atm", "0.780 atm"],
+    answer: "A",
+    hints: ["Use the equilibrium expression Kp = P(NH₃)²/[P(N₂)×P(H₂)³]", "Solve for P(H₂)"],
+    solution: "Kp = P(NH₃)²/[P(N₂)×P(H₂)³]. Substituting: 4.3×10⁻⁴ = (0.928)²/[0.432×P(H₂)³]. Solving: P(H₂)³ = 0.861/(4.3×10⁻⁴×0.432) ≈ 4.63. Therefore P(H₂) ≈ 0.156 atm. The answer is (A).",
+    source: "AP Chemistry Practice Exam 2024"
+  }
+];
+
 export const allProblems: Problem[] = [
   ...amc8Problems,
   ...moreAMC8Problems,
@@ -795,7 +836,11 @@ export const allProblems: Problem[] = [
   ...usaboProblems,
   ...generateProblems("usabo", 3, 1330, ["Molecular Biology", "Cell Biology", "Genetics", "Ecology", "Evolution", "Biochemistry"]),
   ...usncoProblems,
-  ...generateProblems("usnco", 3, 1330, ["Stoichiometry", "Thermochemistry", "Chemical Bonding", "Kinetics", "Equilibrium", "Organic Chemistry"])
+  ...generateProblems("usnco", 3, 1330, ["Stoichiometry", "Thermochemistry", "Chemical Bonding", "Kinetics", "Equilibrium", "Organic Chemistry"]),
+  ...apBiologyProblems,
+  ...generateProblems("apbiology", 2, 1331, ["Cell Biology", "Genetics", "Evolution", "Ecology", "Molecular Biology"]),
+  ...apChemistryProblems,
+  ...generateProblems("apchemistry", 2, 1331, ["Atomic Structure", "Bonding", "Thermodynamics", "Kinetics", "Equilibrium", "Electrochemistry"])
 ];
 
 export const getProblemsByOlympiad = (olympiadId: string): Problem[] => {

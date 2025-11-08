@@ -43,13 +43,24 @@ const Auth = () => {
         },
       });
 
-      if (error) throw error;
+      if (error) {
+        if (error.message.includes('provider is not enabled')) {
+          toast({
+            title: "Google Sign-In Not Configured",
+            description: "Please configure Google authentication in your backend settings to use this feature.",
+            variant: "destructive",
+          });
+        } else {
+          throw error;
+        }
+      }
     } catch (error: any) {
       toast({
         title: "Error",
         description: error.message,
         variant: "destructive",
       });
+    } finally {
       setLoading(false);
     }
   };
@@ -124,6 +135,7 @@ const Auth = () => {
             variant="outline"
             className="w-full mb-6 h-11"
             disabled={loading}
+            title="Configure Google authentication in backend settings to enable this feature"
           >
             <svg className="w-5 h-5 mr-2" viewBox="0 0 24 24">
               <path

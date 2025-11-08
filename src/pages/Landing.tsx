@@ -101,8 +101,9 @@ const Landing = () => {
       {/* Hero Section */}
       <header className="max-w-7xl mx-auto px-6 pt-16 pb-12 md:pt-24 md:pb-20">
         <div className="text-center">
-          <div className="inline-flex items-center gap-2 bg-primary/10 px-3 py-1.5 rounded-full text-primary text-sm font-medium mb-6">
-            #1 FREE OLYMPIAD PREP PLATFORM →
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full border border-primary/20 mb-6">
+            <Sparkles className="w-4 h-4 text-primary" />
+            <span className="text-sm font-medium text-primary">Students' #1 Choice</span>
           </div>
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
             <span className="text-foreground">Zero Paywalls. Master </span>
@@ -130,9 +131,9 @@ const Landing = () => {
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
           <div className="text-center">
             <div className="text-3xl md:text-4xl font-bold text-primary mb-1">
-              #348
+              #1
             </div>
-            <div className="text-xs text-muted-foreground uppercase tracking-wider">Student's Choice</div>
+            <div className="text-xs text-muted-foreground uppercase tracking-wider">Students' Choice</div>
           </div>
           <div className="text-center">
             <div className="text-3xl md:text-4xl font-bold text-primary mb-1">
@@ -286,6 +287,66 @@ const Landing = () => {
                       </div>
                     </Card>
                   </Link>
+                  <Link to="/contest/apbiology">
+                    <Card className="p-4 hover:border-primary transition-all cursor-pointer border-border bg-card">
+                      <div className="flex items-center gap-3">
+                        <Dna className="w-5 h-5 text-primary flex-shrink-0" />
+                        <h4 className="font-semibold text-foreground text-sm">AP Biology</h4>
+                      </div>
+                    </Card>
+                  </Link>
+                  <Link to="/contest/sciencebee">
+                    <Card className="p-4 hover:border-primary transition-all cursor-pointer border-border bg-card">
+                      <div className="flex items-center gap-3">
+                        <Sparkles className="w-5 h-5 text-primary flex-shrink-0" />
+                        <h4 className="font-semibold text-foreground text-sm">Science Bee</h4>
+                      </div>
+                    </Card>
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="chemistry" className="mt-0">
+            <div className="space-y-6">
+              <div>
+                <h3 className="text-lg font-bold text-foreground mb-4">Chemistry</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                  <Link to="/contest/usnco">
+                    <Card className="p-4 hover:border-primary transition-all cursor-pointer border-border bg-card">
+                      <div className="flex items-center gap-3">
+                        <Beaker className="w-5 h-5 text-primary flex-shrink-0" />
+                        <h4 className="font-semibold text-foreground text-sm">USNCO</h4>
+                      </div>
+                    </Card>
+                  </Link>
+                  <Link to="/contest/apchemistry">
+                    <Card className="p-4 hover:border-primary transition-all cursor-pointer border-border bg-card">
+                      <div className="flex items-center gap-3">
+                        <Beaker className="w-5 h-5 text-primary flex-shrink-0" />
+                        <h4 className="font-semibold text-foreground text-sm">AP Chemistry</h4>
+                      </div>
+                    </Card>
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="biology" className="mt-0">
+            <div className="space-y-6">
+              <div>
+                <h3 className="text-lg font-bold text-foreground mb-4">Biology</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                  <Link to="/contest/usabo">
+                    <Card className="p-4 hover:border-primary transition-all cursor-pointer border-border bg-card">
+                      <div className="flex items-center gap-3">
+                        <Dna className="w-5 h-5 text-primary flex-shrink-0" />
+                        <h4 className="font-semibold text-foreground text-sm">USABO</h4>
+                      </div>
+                    </Card>
+                  </Link>
                   <Link to="/contest/sciencebee">
                     <Card className="p-4 hover:border-primary transition-all cursor-pointer border-border bg-card">
                       <div className="flex items-center gap-3">
@@ -337,9 +398,9 @@ const Landing = () => {
             <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
               <Sparkles className="w-5 h-5 text-primary" />
             </div>
-            <h3 className="text-lg font-bold text-foreground mb-2">AI Tutor</h3>
+            <h3 className="text-lg font-bold text-foreground mb-2">AI-Powered Assistant</h3>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Get personalized hints and explanations from our AI tutor
+              Get personalized hints and step-by-step guidance from our advanced AI tutor - always there to help you understand tough concepts
             </p>
           </Card>
 
