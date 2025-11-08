@@ -58,132 +58,146 @@ const Landing = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-subtle">
-      {/* Hero Section */}
-      <header className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-hero opacity-95" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(255,255,255,0.1),transparent_50%)]" />
-        
-        <nav className="relative z-10 max-w-7xl mx-auto px-6 py-6 flex justify-between items-center">
+    <div className="min-h-screen bg-background">
+      {/* Navigation */}
+      <nav className="border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
           <div className="flex items-center gap-2">
-            <Trophy className="w-8 h-8 text-primary-foreground" />
-            <h1 className="text-2xl font-bold text-primary-foreground">OlympiadOS</h1>
+            <Trophy className="w-7 h-7 text-primary" />
+            <h1 className="text-xl font-bold text-foreground">OlympiadOS</h1>
           </div>
           <div className="flex items-center gap-3">
             <Link to="/auth">
-              <Button variant="ghost" className="text-primary-foreground hover:bg-white/20">
-                Sign In
+              <Button variant="ghost" size="sm">
+                Login
               </Button>
             </Link>
             <Link to="/auth">
-              <Button variant="secondary" className="shadow-medium">
-                Sign Up
+              <Button size="sm" className="rounded-lg">
+                Get Started
               </Button>
             </Link>
           </div>
-        </nav>
+        </div>
+      </nav>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-6 py-24 md:py-32">
-          <div className="text-center">
-            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full text-primary-foreground mb-6">
-              <Sparkles className="w-4 h-4" />
-              <span className="text-sm font-medium">AI-Powered Olympiad Training</span>
-            </div>
-            <h1 className="text-5xl md:text-7xl font-bold text-primary-foreground mb-6">
-              Master Olympiads
-            </h1>
-            <p className="text-xl md:text-2xl text-primary-foreground/90 mb-10 max-w-3xl mx-auto">
-              Practice 12,000+ problems from AMC, AIME, USAPhO, USABO, USNCO, Science Bowl, and more with personalized AI guidance
-            </p>
+      {/* Hero Section */}
+      <header className="max-w-7xl mx-auto px-6 pt-20 pb-16 md:pt-32 md:pb-24">
+        <div className="text-center">
+          <div className="inline-flex items-center gap-2 bg-primary/10 px-4 py-2 rounded-full text-primary mb-6 border border-primary/20">
+            <Sparkles className="w-4 h-4" />
+            <span className="text-sm font-medium">#1 Free Olympiad Prep Platform</span>
+          </div>
+          <h1 className="text-5xl md:text-7xl font-bold mb-6">
+            <span className="text-foreground">Zero Paywalls. </span>
+            <span className="bg-clip-text text-transparent bg-gradient-hero">
+              Master Every Olympiad
+            </span>
+          </h1>
+          <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-3xl mx-auto leading-relaxed">
+            Ace AMC, AIME, USAPhO, USABO, USNCO, Science Bowl, and Science Bee with 12,000+ practice problems, personalized mock exams, and your own AI tutor. All in one place, and all completely free.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Link to="/auth">
-              <Button size="lg" className="bg-white text-primary hover:bg-white/90 shadow-xl text-lg px-8 py-6 h-auto">
-                Start Learning Free
+              <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg rounded-lg px-8 h-12">
+                Start Learning
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
             </Link>
           </div>
+          <p className="text-sm text-muted-foreground mt-4">Free Forever. Zero Paywalls.</p>
         </div>
       </header>
 
       {/* Stats Section */}
-      <section className="max-w-7xl mx-auto px-6 -mt-16 relative z-20">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <Card className="p-8 text-center shadow-xl bg-card border-border">
-            <BookOpen className="w-12 h-12 text-primary mx-auto mb-4" />
-            <div className="text-4xl font-bold text-foreground mb-2">{stats.total_problems.toLocaleString()}</div>
-            <div className="text-muted-foreground">Practice Problems</div>
-          </Card>
-          <Card className="p-8 text-center shadow-xl bg-card border-border">
-            <Trophy className="w-12 h-12 text-accent mx-auto mb-4" />
-            <div className="text-4xl font-bold text-foreground mb-2">{stats.total_problems_solved.toLocaleString()}</div>
-            <div className="text-muted-foreground">Problems Solved</div>
-          </Card>
-          <Card className="p-8 text-center shadow-xl bg-card border-border">
-            <Users className="w-12 h-12 text-success mx-auto mb-4" />
-            <div className="text-4xl font-bold text-foreground mb-2">{stats.total_users.toLocaleString()}</div>
-            <div className="text-muted-foreground">Active Students</div>
-          </Card>
+      <section className="max-w-7xl mx-auto px-6 py-16">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 md:gap-8">
+          <div className="text-center">
+            <div className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-hero mb-2">
+              #348
+            </div>
+            <div className="text-xs md:text-sm text-muted-foreground uppercase tracking-wide">Student's Choice</div>
+          </div>
+          <div className="text-center">
+            <div className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-hero mb-2">
+              9+
+            </div>
+            <div className="text-xs md:text-sm text-muted-foreground uppercase tracking-wide">Olympiads</div>
+          </div>
+          <div className="text-center">
+            <div className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-hero mb-2">
+              100%
+            </div>
+            <div className="text-xs md:text-sm text-muted-foreground uppercase tracking-wide">Free Forever</div>
+          </div>
+          <div className="text-center">
+            <div className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-hero mb-2">
+              {stats.total_problems.toLocaleString()}
+            </div>
+            <div className="text-xs md:text-sm text-muted-foreground uppercase tracking-wide">Practice Problems</div>
+          </div>
+          <div className="text-center">
+            <div className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-hero mb-2">
+              {stats.total_problems_solved.toLocaleString()}+
+            </div>
+            <div className="text-xs md:text-sm text-muted-foreground uppercase tracking-wide">Problems Solved</div>
+          </div>
+          <div className="text-center">
+            <div className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-hero mb-2">
+              {stats.total_users.toLocaleString()}+
+            </div>
+            <div className="text-xs md:text-sm text-muted-foreground uppercase tracking-wide">Happy Learners</div>
+          </div>
         </div>
       </section>
 
       {/* Features Section */}
-      <section className="max-w-7xl mx-auto px-6 py-24">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-foreground mb-4">Why OlympiadOS?</h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            The most comprehensive platform for math and science olympiad preparation
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <Card className="p-8 bg-card border-border shadow-medium hover:shadow-glow transition-all">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-hero flex items-center justify-center mb-6">
-              <BookOpen className="w-7 h-7 text-white" />
+      <section className="max-w-7xl mx-auto px-6 py-16 md:py-24">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+          <Card className="p-8 bg-card border-border hover:shadow-lg transition-shadow">
+            <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-6">
+              <BookOpen className="w-6 h-6 text-primary" />
             </div>
-            <h3 className="text-2xl font-bold text-foreground mb-3">12,000+ Problems</h3>
-            <p className="text-muted-foreground">
+            <h3 className="text-xl font-bold text-foreground mb-3">12,000+ Problems</h3>
+            <p className="text-muted-foreground leading-relaxed">
               Official problems from AMC 8/10/12, AIME, USAPhO, USABO, USNCO, Science Bowl, and Science Bee past exams
             </p>
           </Card>
 
-          <Card className="p-8 bg-card border-border shadow-medium hover:shadow-glow transition-all">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-accent flex items-center justify-center mb-6">
-              <Sparkles className="w-7 h-7 text-white" />
+          <Card className="p-8 bg-card border-border hover:shadow-lg transition-shadow">
+            <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-6">
+              <Sparkles className="w-6 h-6 text-accent" />
             </div>
-            <h3 className="text-2xl font-bold text-foreground mb-3">AI Tutor</h3>
-            <p className="text-muted-foreground">
+            <h3 className="text-xl font-bold text-foreground mb-3">AI Tutor</h3>
+            <p className="text-muted-foreground leading-relaxed">
               Get personalized hints and explanations from our AI tutor trained on olympiad problems
             </p>
           </Card>
 
-          <Card className="p-8 bg-card border-border shadow-medium hover:shadow-glow transition-all">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-hero flex items-center justify-center mb-6">
-              <TrendingUp className="w-7 h-7 text-white" />
+          <Card className="p-8 bg-card border-border hover:shadow-lg transition-shadow">
+            <div className="w-12 h-12 rounded-xl bg-success/10 flex items-center justify-center mb-6">
+              <TrendingUp className="w-6 h-6 text-success" />
             </div>
-            <h3 className="text-2xl font-bold text-foreground mb-3">Smart Tracking</h3>
-            <p className="text-muted-foreground">
-              Never repeat problems and focus on topics you struggle with using adaptive learning
+            <h3 className="text-xl font-bold text-foreground mb-3">Smart Tracking</h3>
+            <p className="text-muted-foreground leading-relaxed">
+              Track your progress across all olympiads and identify areas for improvement
             </p>
           </Card>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-primary via-accent to-primary py-20">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(255,255,255,0.15),transparent_50%)]" />
-        <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
-          <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full text-white mb-6 shadow-glow">
-            <Sparkles className="w-4 h-4" />
-            <span className="text-sm font-medium">Start Your Journey Today</span>
-          </div>
-          <h2 className="text-5xl md:text-6xl font-bold text-white mb-6 drop-shadow-lg">
-            Ready to Excel?
+      <section className="bg-muted/30 py-16 md:py-24">
+        <div className="max-w-4xl mx-auto px-6 text-center">
+          <h2 className="text-4xl md:text-5xl font-bold mb-6">
+            <span className="text-foreground">Ready to </span>
+            <span className="bg-clip-text text-transparent bg-gradient-hero">Excel?</span>
           </h2>
-          <p className="text-xl md:text-2xl text-white/95 mb-10 font-medium drop-shadow-md">
+          <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto">
             Join thousands of students mastering olympiad competitions with OlympiadOS
           </p>
           <Link to="/auth">
-            <Button size="lg" className="bg-white text-primary hover:bg-white/90 shadow-xl hover:shadow-glow text-lg px-8 py-6 h-auto transition-all transform hover:scale-105">
+            <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg rounded-lg px-8 h-12">
               Get Started Today
               <ArrowRight className="ml-2 w-5 h-5" />
             </Button>

@@ -8,7 +8,7 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 220 25% 97%;
+    --background: 0 0% 100%;
     --foreground: 222 47% 11%;
 
     --card: 0 0% 100%;
@@ -17,19 +17,19 @@ All colors MUST be HSL.
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 11%;
 
-    --primary: 217 91% 60%;
+    --primary: 240 100% 66%;
     --primary-foreground: 0 0% 100%;
-    --primary-glow: 217 95% 70%;
+    --primary-glow: 250 100% 75%;
 
-    --secondary: 210 40% 96%;
+    --secondary: 220 14% 96%;
     --secondary-foreground: 222 47% 11%;
 
-    --muted: 210 40% 96%;
+    --muted: 220 14% 96%;
     --muted-foreground: 215 16% 47%;
 
-    --accent: 142 76% 45%;
+    --accent: 250 100% 75%;
     --accent-foreground: 0 0% 100%;
-    --accent-glow: 142 85% 55%;
+    --accent-glow: 260 100% 80%;
 
     --success: 142 76% 45%;
     --success-foreground: 0 0% 100%;
@@ -40,21 +40,21 @@ All colors MUST be HSL.
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 217 91% 60%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 240 100% 66%;
 
     --radius: 0.75rem;
 
-    --gradient-hero: linear-gradient(135deg, hsl(217 91% 60%), hsl(142 76% 45%));
-    --gradient-accent: linear-gradient(135deg, hsl(142 76% 45%), hsl(217 95% 70%));
-    --gradient-subtle: linear-gradient(180deg, hsl(0 0% 100%), hsl(220 25% 97%));
-    --gradient-card: linear-gradient(135deg, hsl(0 0% 100%), hsl(217 91% 98%));
+    --gradient-hero: linear-gradient(135deg, hsl(240 100% 66%), hsl(280 100% 70%));
+    --gradient-accent: linear-gradient(135deg, hsl(250 100% 75%), hsl(240 100% 66%));
+    --gradient-subtle: linear-gradient(180deg, hsl(0 0% 100%), hsl(220 25% 99%));
+    --gradient-card: linear-gradient(135deg, hsl(0 0% 100%), hsl(240 100% 99%));
     
-    --shadow-soft: 0 2px 16px -4px hsl(217 91% 60% / 0.08);
-    --shadow-medium: 0 8px 32px -8px hsl(217 91% 60% / 0.12);
-    --shadow-glow: 0 0 40px hsl(217 91% 60% / 0.25);
-    --shadow-xl: 0 20px 60px -12px hsl(217 91% 60% / 0.2);
+    --shadow-soft: 0 2px 16px -4px hsl(240 100% 66% / 0.08);
+    --shadow-medium: 0 8px 32px -8px hsl(240 100% 66% / 0.12);
+    --shadow-glow: 0 0 40px hsl(240 100% 66% / 0.25);
+    --shadow-xl: 0 20px 60px -12px hsl(240 100% 66% / 0.2);
     
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
@@ -69,9 +69,9 @@ All colors MUST be HSL.
     --popover: 217 33% 17%;
     --popover-foreground: 210 40% 98%;
 
-    --primary: 217 91% 60%;
+    --primary: 240 100% 66%;
     --primary-foreground: 0 0% 100%;
-    --primary-glow: 217 95% 70%;
+    --primary-glow: 250 100% 75%;
 
     --secondary: 217 33% 20%;
     --secondary-foreground: 210 40% 98%;
@@ -79,9 +79,9 @@ All colors MUST be HSL.
     --muted: 217 33% 17%;
     --muted-foreground: 215 20% 65%;
 
-    --accent: 142 76% 45%;
+    --accent: 250 100% 75%;
     --accent-foreground: 0 0% 100%;
-    --accent-glow: 142 85% 55%;
+    --accent-glow: 260 100% 80%;
 
     --success: 142 76% 45%;
     --success-foreground: 0 0% 100%;
@@ -94,17 +94,17 @@ All colors MUST be HSL.
 
     --border: 217 33% 23%;
     --input: 217 33% 23%;
-    --ring: 217 91% 60%;
+    --ring: 240 100% 66%;
 
-    --gradient-hero: linear-gradient(135deg, hsl(217 91% 60%), hsl(142 76% 45%));
-    --gradient-accent: linear-gradient(135deg, hsl(142 76% 45%), hsl(217 95% 70%));
+    --gradient-hero: linear-gradient(135deg, hsl(240 100% 66%), hsl(280 100% 70%));
+    --gradient-accent: linear-gradient(135deg, hsl(250 100% 75%), hsl(240 100% 66%));
     --gradient-subtle: linear-gradient(180deg, hsl(217 33% 17%), hsl(222 47% 11%));
     --gradient-card: linear-gradient(135deg, hsl(217 33% 17%), hsl(217 40% 20%));
     
     --shadow-soft: 0 2px 16px -4px hsl(0 0% 0% / 0.4);
     --shadow-medium: 0 8px 32px -8px hsl(0 0% 0% / 0.5);
-    --shadow-glow: 0 0 40px hsl(217 91% 60% / 0.4);
-    --shadow-xl: 0 20px 60px -12px hsl(217 91% 60% / 0.35);
+    --shadow-glow: 0 0 40px hsl(240 100% 66% / 0.4);
+    --shadow-xl: 0 20px 60px -12px hsl(240 100% 66% / 0.35);
   }
 }
 
