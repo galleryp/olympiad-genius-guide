@@ -174,7 +174,7 @@ const Landing = () => {
           <div className="mb-10">
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-3">Curriculums</h2>
             <p className="text-muted-foreground text-sm">
-              Looking for a different curriculum or course? <Link to="/auth" className="text-primary hover:underline">Contact us</Link>
+              Looking for a different curriculum or course? <a href="mailto:gowripaliwal@gmail.com" className="text-primary hover:underline">Contact us</a>
             </p>
           </div>
 
