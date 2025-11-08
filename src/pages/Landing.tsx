@@ -87,13 +87,13 @@ const Landing = () => {
           <div className="text-center">
             <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full text-primary-foreground mb-6">
               <Sparkles className="w-4 h-4" />
-              <span className="text-sm font-medium">AI-Powered Math Olympiad Training</span>
+              <span className="text-sm font-medium">AI-Powered Olympiad Training</span>
             </div>
             <h1 className="text-5xl md:text-7xl font-bold text-primary-foreground mb-6">
-              Master Math Olympiads
+              Master Olympiads
             </h1>
             <p className="text-xl md:text-2xl text-primary-foreground/90 mb-10 max-w-3xl mx-auto">
-              Practice 4,000+ problems from AMC, AIME, USAMO, and more with personalized AI guidance
+              Practice 4,000+ problems from AMC, AIME, USAMO, USAPhO, and more with personalized AI guidance
             </p>
             <Link to="/auth">
               <Button size="lg" className="bg-white text-primary hover:bg-white/90 shadow-xl text-lg px-8 py-6 h-auto">
@@ -131,7 +131,7 @@ const Landing = () => {
         <div className="text-center mb-16">
           <h2 className="text-4xl font-bold text-foreground mb-4">Why OlympiadOS?</h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            The most comprehensive platform for math olympiad preparation
+            The most comprehensive platform for math and science olympiad preparation
           </p>
         </div>
 
@@ -180,7 +180,7 @@ const Landing = () => {
             Ready to Excel?
           </h2>
           <p className="text-xl md:text-2xl text-white/95 mb-10 font-medium drop-shadow-md">
-            Join thousands of students mastering math olympiads with OlympiadOS
+            Join thousands of students mastering olympiad competitions with OlympiadOS
           </p>
           <Link to="/auth">
             <Button size="lg" className="bg-white text-primary hover:bg-white/90 shadow-xl hover:shadow-glow text-lg px-8 py-6 h-auto transition-all transform hover:scale-105">
