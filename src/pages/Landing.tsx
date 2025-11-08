@@ -75,10 +75,10 @@ const Landing = () => {
               <Link to="/auth" className="text-sm text-foreground hover:text-primary transition-colors">
                 Practice
               </Link>
-              <Link to="/auth" className="text-sm text-foreground hover:text-primary transition-colors">
+              <Link to="/reviews" className="text-sm text-foreground hover:text-primary transition-colors">
                 Reviews
               </Link>
-              <Link to="/auth" className="text-sm text-foreground hover:text-primary transition-colors">
+              <Link to="/about" className="text-sm text-foreground hover:text-primary transition-colors">
                 About Us
               </Link>
             </div>
@@ -148,7 +148,7 @@ const Landing = () => {
           </div>
           <div className="text-center">
             <div className="text-3xl md:text-4xl font-bold text-primary mb-1">
-              {stats.total_problems.toLocaleString()}
+              12,000+
             </div>
             <div className="text-xs text-muted-foreground uppercase tracking-wider">Practice Questions</div>
           </div>
@@ -210,7 +210,7 @@ const Landing = () => {
               <div>
                 <h3 className="text-lg font-bold text-foreground mb-4">Mathematics</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                  <Link to="/auth">
+                  <Link to="/contest/amc8">
                     <Card className="p-4 hover:border-primary transition-all cursor-pointer border-border bg-card">
                       <div className="flex items-center gap-3">
                         <Calculator className="w-5 h-5 text-primary flex-shrink-0" />
@@ -218,7 +218,7 @@ const Landing = () => {
                       </div>
                     </Card>
                   </Link>
-                  <Link to="/auth">
+                  <Link to="/contest/amc10">
                     <Card className="p-4 hover:border-primary transition-all cursor-pointer border-border bg-card">
                       <div className="flex items-center gap-3">
                         <Calculator className="w-5 h-5 text-primary flex-shrink-0" />
@@ -226,7 +226,7 @@ const Landing = () => {
                       </div>
                     </Card>
                   </Link>
-                  <Link to="/auth">
+                  <Link to="/contest/amc12">
                     <Card className="p-4 hover:border-primary transition-all cursor-pointer border-border bg-card">
                       <div className="flex items-center gap-3">
                         <Calculator className="w-5 h-5 text-primary flex-shrink-0" />
@@ -234,7 +234,7 @@ const Landing = () => {
                       </div>
                     </Card>
                   </Link>
-                  <Link to="/auth">
+                  <Link to="/contest/aime">
                     <Card className="p-4 hover:border-primary transition-all cursor-pointer border-border bg-card">
                       <div className="flex items-center gap-3">
                         <Brain className="w-5 h-5 text-primary flex-shrink-0" />
@@ -252,7 +252,7 @@ const Landing = () => {
               <div>
                 <h3 className="text-lg font-bold text-foreground mb-4">Physics</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                  <Link to="/auth">
+                  <Link to="/contest/uspho">
                     <Card className="p-4 hover:border-primary transition-all cursor-pointer border-border bg-card">
                       <div className="flex items-center gap-3">
                         <Atom className="w-5 h-5 text-primary flex-shrink-0" />
@@ -260,7 +260,7 @@ const Landing = () => {
                       </div>
                     </Card>
                   </Link>
-                  <Link to="/auth">
+                  <Link to="/contest/sciencebowl">
                     <Card className="p-4 hover:border-primary transition-all cursor-pointer border-border bg-card">
                       <div className="flex items-center gap-3">
                         <Sparkles className="w-5 h-5 text-primary flex-shrink-0" />
@@ -278,7 +278,7 @@ const Landing = () => {
               <div>
                 <h3 className="text-lg font-bold text-foreground mb-4">Biology</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                  <Link to="/auth">
+                  <Link to="/contest/usabo">
                     <Card className="p-4 hover:border-primary transition-all cursor-pointer border-border bg-card">
                       <div className="flex items-center gap-3">
                         <Dna className="w-5 h-5 text-primary flex-shrink-0" />
@@ -286,7 +286,7 @@ const Landing = () => {
                       </div>
                     </Card>
                   </Link>
-                  <Link to="/auth">
+                  <Link to="/contest/sciencebee">
                     <Card className="p-4 hover:border-primary transition-all cursor-pointer border-border bg-card">
                       <div className="flex items-center gap-3">
                         <Sparkles className="w-5 h-5 text-primary flex-shrink-0" />
@@ -304,7 +304,7 @@ const Landing = () => {
               <div>
                 <h3 className="text-lg font-bold text-foreground mb-4">Chemistry</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                  <Link to="/auth">
+                  <Link to="/contest/usnco">
                     <Card className="p-4 hover:border-primary transition-all cursor-pointer border-border bg-card">
                       <div className="flex items-center gap-3">
                         <Beaker className="w-5 h-5 text-primary flex-shrink-0" />

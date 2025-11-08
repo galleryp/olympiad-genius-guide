@@ -10,6 +10,9 @@ import Dashboard from "./pages/Dashboard";
 import ProblemList from "./pages/ProblemList";
 import ProblemDetail from "./pages/ProblemDetail";
 import NotFound from "./pages/NotFound";
+import AboutUs from "./pages/AboutUs";
+import Reviews from "./pages/Reviews";
+import ContestSetup from "./pages/ContestSetup";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 const queryClient = new QueryClient();
@@ -23,6 +26,9 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="/auth" element={<Auth />} />
+          <Route path="/about" element={<AboutUs />} />
+          <Route path="/reviews" element={<Reviews />} />
+          <Route path="/contest/:olympiadId" element={<ContestSetup />} />
           <Route
             path="/dashboard"
             element={
