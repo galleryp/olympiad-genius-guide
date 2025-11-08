@@ -287,14 +287,6 @@ const Landing = () => {
                       </div>
                     </Card>
                   </Link>
-                  <Link to="/contest/apbiology">
-                    <Card className="p-4 hover:border-primary transition-all cursor-pointer border-border bg-card">
-                      <div className="flex items-center gap-3">
-                        <Dna className="w-5 h-5 text-primary flex-shrink-0" />
-                        <h4 className="font-semibold text-foreground text-sm">AP Biology</h4>
-                      </div>
-                    </Card>
-                  </Link>
                   <Link to="/contest/sciencebee">
                     <Card className="p-4 hover:border-primary transition-all cursor-pointer border-border bg-card">
                       <div className="flex items-center gap-3">
@@ -318,14 +310,6 @@ const Landing = () => {
                       <div className="flex items-center gap-3">
                         <Beaker className="w-5 h-5 text-primary flex-shrink-0" />
                         <h4 className="font-semibold text-foreground text-sm">USNCO</h4>
-                      </div>
-                    </Card>
-                  </Link>
-                  <Link to="/contest/apchemistry">
-                    <Card className="p-4 hover:border-primary transition-all cursor-pointer border-border bg-card">
-                      <div className="flex items-center gap-3">
-                        <Beaker className="w-5 h-5 text-primary flex-shrink-0" />
-                        <h4 className="font-semibold text-foreground text-sm">AP Chemistry</h4>
                       </div>
                     </Card>
                   </Link>
