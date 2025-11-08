@@ -7,9 +7,11 @@ const olympiadNames: Record<string, string> = {
   amc10: "AMC 10",
   amc12: "AMC 12",
   aime: "AIME",
-  usamo: "USAMO",
-  usajmo: "USAJMO",
   uspho: "USAPhO",
+  sciencebowl: "Science Bowl",
+  sciencebee: "Science Bee",
+  usabo: "USABO",
+  usnco: "USNCO",
 };
 
 const ProblemList = () => {

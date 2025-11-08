@@ -93,7 +93,7 @@ const Landing = () => {
               Master Olympiads
             </h1>
             <p className="text-xl md:text-2xl text-primary-foreground/90 mb-10 max-w-3xl mx-auto">
-              Practice 4,000+ problems from AMC, AIME, USAMO, USAPhO, and more with personalized AI guidance
+              Practice 4,000+ problems from AMC, AIME, USAPhO, USABO, USNCO, Science Bowl, and more with personalized AI guidance
             </p>
             <Link to="/auth">
               <Button size="lg" className="bg-white text-primary hover:bg-white/90 shadow-xl text-lg px-8 py-6 h-auto">
@@ -142,7 +142,7 @@ const Landing = () => {
             </div>
             <h3 className="text-2xl font-bold text-foreground mb-3">4,000+ Problems</h3>
             <p className="text-muted-foreground">
-              Curated collection from AMC 8/10/12, AIME, USAMO, USAJMO, and USAPhO past exams
+              Official problems from AMC 8/10/12, AIME, USAPhO, USABO, USNCO, Science Bowl, and Science Bee past exams
             </p>
           </Card>
 

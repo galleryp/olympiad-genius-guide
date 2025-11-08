@@ -302,6 +302,11 @@ const PracticeSession = ({ problems, olympiadId, olympiadName }: PracticeSession
             <Badge variant="secondary">
               {currentProblem.year} #{currentProblem.number}
             </Badge>
+            {currentProblem.source && (
+              <Badge variant="outline" className="border-2 border-muted text-muted-foreground">
+                {currentProblem.source}
+              </Badge>
+            )}
           </div>
           <h2 className="text-xl font-bold text-foreground mb-4">Problem</h2>
           <p className="text-lg text-foreground leading-relaxed mb-6">
