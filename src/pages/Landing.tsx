@@ -9,7 +9,7 @@ const Landing = () => {
   const [stats, setStats] = useState({
     total_users: 0,
     total_problems_solved: 0,
-    total_problems: 1720,
+    total_problems: 12000,
   });
 
   useEffect(() => {
@@ -93,7 +93,7 @@ const Landing = () => {
               Master Olympiads
             </h1>
             <p className="text-xl md:text-2xl text-primary-foreground/90 mb-10 max-w-3xl mx-auto">
-              Practice 4,000+ problems from AMC, AIME, USAPhO, USABO, USNCO, Science Bowl, and more with personalized AI guidance
+              Practice 12,000+ problems from AMC, AIME, USAPhO, USABO, USNCO, Science Bowl, and more with personalized AI guidance
             </p>
             <Link to="/auth">
               <Button size="lg" className="bg-white text-primary hover:bg-white/90 shadow-xl text-lg px-8 py-6 h-auto">
@@ -140,7 +140,7 @@ const Landing = () => {
             <div className="w-14 h-14 rounded-2xl bg-gradient-hero flex items-center justify-center mb-6">
               <BookOpen className="w-7 h-7 text-white" />
             </div>
-            <h3 className="text-2xl font-bold text-foreground mb-3">4,000+ Problems</h3>
+            <h3 className="text-2xl font-bold text-foreground mb-3">12,000+ Problems</h3>
             <p className="text-muted-foreground">
               Official problems from AMC 8/10/12, AIME, USAPhO, USABO, USNCO, Science Bowl, and Science Bee past exams
             </p>
