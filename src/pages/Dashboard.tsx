@@ -208,7 +208,7 @@ const Dashboard = () => {
           {olympiads.map((olympiad) => {
             const Icon = olympiad.icon;
             return (
-              <Link key={olympiad.id} to={`/problems/${olympiad.id}`}>
+              <Link key={olympiad.id} to={`/contest/${olympiad.id}`}>
                 <Card className="p-6 hover:shadow-glow transition-all duration-300 cursor-pointer group bg-card border-border">
                   <div className="flex items-start gap-4">
                     <div className={`p-3 rounded-xl bg-gradient-to-br ${olympiad.color} shadow-soft`}>
