@@ -28,7 +28,7 @@ const ContestSetup = () => {
   const [mode, setMode] = useState("practice");
 
   const handleStartPractice = () => {
-    navigate(`/problems/${olympiadId}`);
+    navigate(`/problems/${olympiadId}?mode=${mode}`);
   };
 
   return (
