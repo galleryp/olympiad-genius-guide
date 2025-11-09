@@ -57,20 +57,20 @@ const ContestSetup = () => {
                 <h3 className="text-lg font-semibold text-foreground">Practice Mode</h3>
               </div>
               <RadioGroup value={mode} onValueChange={setMode}>
-                <div className="flex items-center space-x-2 p-3 rounded-lg border border-border hover:border-primary transition-colors">
+                <Label htmlFor="practice" className="flex items-center space-x-2 p-3 rounded-lg border border-border hover:border-primary transition-colors cursor-pointer">
                   <RadioGroupItem value="practice" id="practice" />
-                  <Label htmlFor="practice" className="flex-1 cursor-pointer">
+                  <div className="flex-1">
                     <div className="font-medium text-foreground">Practice Mode</div>
                     <div className="text-sm text-muted-foreground">Unlimited time, hints available</div>
-                  </Label>
-                </div>
-                <div className="flex items-center space-x-2 p-3 rounded-lg border border-border hover:border-primary transition-colors mt-2">
+                  </div>
+                </Label>
+                <Label htmlFor="timed" className="flex items-center space-x-2 p-3 rounded-lg border border-border hover:border-primary transition-colors mt-2 cursor-pointer">
                   <RadioGroupItem value="timed" id="timed" />
-                  <Label htmlFor="timed" className="flex-1 cursor-pointer">
+                  <div className="flex-1">
                     <div className="font-medium text-foreground">Timed Mode</div>
                     <div className="text-sm text-muted-foreground">Realistic exam conditions</div>
-                  </Label>
-                </div>
+                  </div>
+                </Label>
               </RadioGroup>
             </div>
 
@@ -81,34 +81,34 @@ const ContestSetup = () => {
                 <h3 className="text-lg font-semibold text-foreground">Difficulty Level</h3>
               </div>
               <RadioGroup value={difficulty} onValueChange={setDifficulty}>
-                <div className="flex items-center space-x-2 p-3 rounded-lg border border-border hover:border-primary transition-colors">
+                <Label htmlFor="easy" className="flex items-center space-x-2 p-3 rounded-lg border border-border hover:border-primary transition-colors cursor-pointer">
                   <RadioGroupItem value="easy" id="easy" />
-                  <Label htmlFor="easy" className="flex-1 cursor-pointer">
+                  <div className="flex-1">
                     <div className="font-medium text-foreground">Easy</div>
                     <div className="text-sm text-muted-foreground">Perfect for beginners</div>
-                  </Label>
-                </div>
-                <div className="flex items-center space-x-2 p-3 rounded-lg border border-border hover:border-primary transition-colors mt-2">
+                  </div>
+                </Label>
+                <Label htmlFor="medium" className="flex items-center space-x-2 p-3 rounded-lg border border-border hover:border-primary transition-colors mt-2 cursor-pointer">
                   <RadioGroupItem value="medium" id="medium" />
-                  <Label htmlFor="medium" className="flex-1 cursor-pointer">
+                  <div className="flex-1">
                     <div className="font-medium text-foreground">Medium</div>
                     <div className="text-sm text-muted-foreground">Intermediate challenges</div>
-                  </Label>
-                </div>
-                <div className="flex items-center space-x-2 p-3 rounded-lg border border-border hover:border-primary transition-colors mt-2">
+                  </div>
+                </Label>
+                <Label htmlFor="hard" className="flex items-center space-x-2 p-3 rounded-lg border border-border hover:border-primary transition-colors mt-2 cursor-pointer">
                   <RadioGroupItem value="hard" id="hard" />
-                  <Label htmlFor="hard" className="flex-1 cursor-pointer">
+                  <div className="flex-1">
                     <div className="font-medium text-foreground">Hard</div>
                     <div className="text-sm text-muted-foreground">Advanced problem solving</div>
-                  </Label>
-                </div>
-                <div className="flex items-center space-x-2 p-3 rounded-lg border border-border hover:border-primary transition-colors mt-2">
+                  </div>
+                </Label>
+                <Label htmlFor="mixed" className="flex items-center space-x-2 p-3 rounded-lg border border-border hover:border-primary transition-colors mt-2 cursor-pointer">
                   <RadioGroupItem value="mixed" id="mixed" />
-                  <Label htmlFor="mixed" className="flex-1 cursor-pointer">
+                  <div className="flex-1">
                     <div className="font-medium text-foreground">Mixed</div>
                     <div className="text-sm text-muted-foreground">All difficulty levels</div>
-                  </Label>
-                </div>
+                  </div>
+                </Label>
               </RadioGroup>
             </div>
 
@@ -120,22 +120,22 @@ const ContestSetup = () => {
               </div>
               <RadioGroup value={problemCount} onValueChange={setProblemCount}>
                 <div className="grid grid-cols-2 gap-2">
-                  <div className="flex items-center space-x-2 p-3 rounded-lg border border-border hover:border-primary transition-colors">
+                  <Label htmlFor="10" className="flex items-center space-x-2 p-3 rounded-lg border border-border hover:border-primary transition-colors cursor-pointer">
                     <RadioGroupItem value="10" id="10" />
-                    <Label htmlFor="10" className="flex-1 cursor-pointer font-medium text-foreground">10 problems</Label>
-                  </div>
-                  <div className="flex items-center space-x-2 p-3 rounded-lg border border-border hover:border-primary transition-colors">
+                    <div className="flex-1 font-medium text-foreground">10 problems</div>
+                  </Label>
+                  <Label htmlFor="25" className="flex items-center space-x-2 p-3 rounded-lg border border-border hover:border-primary transition-colors cursor-pointer">
                     <RadioGroupItem value="25" id="25" />
-                    <Label htmlFor="25" className="flex-1 cursor-pointer font-medium text-foreground">25 problems</Label>
-                  </div>
-                  <div className="flex items-center space-x-2 p-3 rounded-lg border border-border hover:border-primary transition-colors">
+                    <div className="flex-1 font-medium text-foreground">25 problems</div>
+                  </Label>
+                  <Label htmlFor="50" className="flex items-center space-x-2 p-3 rounded-lg border border-border hover:border-primary transition-colors cursor-pointer">
                     <RadioGroupItem value="50" id="50" />
-                    <Label htmlFor="50" className="flex-1 cursor-pointer font-medium text-foreground">50 problems</Label>
-                  </div>
-                  <div className="flex items-center space-x-2 p-3 rounded-lg border border-border hover:border-primary transition-colors">
+                    <div className="flex-1 font-medium text-foreground">50 problems</div>
+                  </Label>
+                  <Label htmlFor="all" className="flex items-center space-x-2 p-3 rounded-lg border border-border hover:border-primary transition-colors cursor-pointer">
                     <RadioGroupItem value="all" id="all" />
-                    <Label htmlFor="all" className="flex-1 cursor-pointer font-medium text-foreground">All problems</Label>
-                  </div>
+                    <div className="flex-1 font-medium text-foreground">All problems</div>
+                  </Label>
                 </div>
               </RadioGroup>
             </div>
