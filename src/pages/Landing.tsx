@@ -317,50 +317,6 @@ const Landing = () => {
               </div>
             </div>
           </TabsContent>
-
-          <TabsContent value="biology" className="mt-0">
-            <div className="space-y-6">
-              <div>
-                <h3 className="text-lg font-bold text-foreground mb-4">Biology</h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                  <Link to="/contest/usabo">
-                    <Card className="p-4 hover:border-primary transition-all cursor-pointer border-border bg-card">
-                      <div className="flex items-center gap-3">
-                        <Dna className="w-5 h-5 text-primary flex-shrink-0" />
-                        <h4 className="font-semibold text-foreground text-sm">USABO</h4>
-                      </div>
-                    </Card>
-                  </Link>
-                  <Link to="/contest/sciencebee">
-                    <Card className="p-4 hover:border-primary transition-all cursor-pointer border-border bg-card">
-                      <div className="flex items-center gap-3">
-                        <Sparkles className="w-5 h-5 text-primary flex-shrink-0" />
-                        <h4 className="font-semibold text-foreground text-sm">Science Bee</h4>
-                      </div>
-                    </Card>
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </TabsContent>
-
-          <TabsContent value="chemistry" className="mt-0">
-            <div className="space-y-6">
-              <div>
-                <h3 className="text-lg font-bold text-foreground mb-4">Chemistry</h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                  <Link to="/contest/usnco">
-                    <Card className="p-4 hover:border-primary transition-all cursor-pointer border-border bg-card">
-                      <div className="flex items-center gap-3">
-                        <Beaker className="w-5 h-5 text-primary flex-shrink-0" />
-                        <h4 className="font-semibold text-foreground text-sm">USNCO</h4>
-                      </div>
-                    </Card>
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </TabsContent>
         </Tabs>
         </div>
       </section>

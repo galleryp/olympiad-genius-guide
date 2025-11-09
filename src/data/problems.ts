@@ -374,6 +374,11 @@ const moreAMC8Problems: Problem[] = Array.from({ length: 1314 }, (_, i) => {
 // Generate problems for other olympiads (1300+ each for more content)
 const generateProblems = (olympiadId: string, startNum: number, count: number, customTopics?: string[]): Problem[] => {
   const isPhysics = olympiadId === "uspho";
+  const isChemistry = olympiadId === "usnco";
+  const isBiology = olympiadId === "usabo";
+  const isScienceBowl = olympiadId === "sciencebowl";
+  const isScienceBee = olympiadId === "sciencebee";
+  
   const defaultTopics = isPhysics 
     ? ["mechanics", "electricity", "waves", "thermodynamics", "modern", "optics", "quantum", "relativity"]
     : ["Algebra", "Geometry", "Number Theory", "Combinatorics", "Inequalities", "Functional Equations", "Complex Numbers", "Sequences"];
@@ -422,6 +427,97 @@ const generateProblems = (olympiadId: string, startNum: number, count: number, c
       };
     }
     
+    if (isChemistry) {
+      // Generate chemistry problems based on topic
+      const chemistryProblems: Record<string, { problem: string; choices: string[]; answer: string }> = {
+        "Stoichiometry": {
+          problem: `How many moles of H₂O are produced when ${coefA} moles of CH₄ react with excess O₂? CH₄ + 2O₂ → CO₂ + 2H₂O`,
+          choices: [`${coefA}`, `${coefA * 2}`, `${coefA * 3}`, `${coefA / 2}`, `${coefA * 4}`],
+          answer: "B"
+        },
+        "Thermochemistry": {
+          problem: `A reaction has ΔH = ${-50 - i * 10} kJ/mol. If ${coefA} moles react, how much heat is released?`,
+          choices: [`${coefA * (50 + i * 10)} kJ`, `${coefA * (60 + i * 10)} kJ`, `${coefA * (40 + i * 10)} kJ`, `${coefA * (70 + i * 10)} kJ`, `${coefA * (30 + i * 10)} kJ`],
+          answer: "A"
+        },
+        "Chemical Bonding": {
+          problem: `Which compound has the highest ionic character? Consider electronegativity differences.`,
+          choices: ["NaCl", "HCl", "Cl₂", "CH₄", "NH₃"],
+          answer: "A"
+        },
+        "Kinetics": {
+          problem: `A reaction is first order with rate constant k = ${0.01 * coefA} s⁻¹. What is the half-life?`,
+          choices: [`${(69.3 / (0.01 * coefA)).toFixed(1)} s`, `${(50 / (0.01 * coefA)).toFixed(1)} s`, `${(80 / (0.01 * coefA)).toFixed(1)} s`, `${(100 / (0.01 * coefA)).toFixed(1)} s`, `${(30 / (0.01 * coefA)).toFixed(1)} s`],
+          answer: "A"
+        },
+        "Equilibrium": {
+          problem: `For the reaction A + B ⇌ C, if [A] = ${coefA} M, [B] = ${coefA + 1} M, and [C] = ${coefA * 2} M, what is Kc?`,
+          choices: [`${(coefA * 2 / (coefA * (coefA + 1))).toFixed(2)}`, `${(coefA * 3 / (coefA * (coefA + 1))).toFixed(2)}`, `${(coefA / (coefA + 1)).toFixed(2)}`, `${coefA}`, `${coefA * 2}`],
+          answer: "A"
+        },
+        "Organic Chemistry": {
+          problem: `How many structural isomers does C${3 + (i % 3)}H${2 * (3 + (i % 3)) + 2} have?`,
+          choices: [`${1 + (i % 4)}`, `${2 + (i % 4)}`, `${3 + (i % 4)}`, `${4 + (i % 4)}`, `${5 + (i % 4)}`],
+          answer: "A"
+        }
+      };
+      
+      const template = chemistryProblems[topic] || chemistryProblems["Stoichiometry"];
+      
+      return {
+        id: `${olympiadId}-${year}-${i + startNum}`,
+        olympiadId,
+        year,
+        number: ((i + startNum) % 25) + 1,
+        difficulty,
+        topic,
+        problem: template.problem,
+        choices: template.choices,
+        answer: template.answer,
+        hints: [
+          `Use ${topic} principles`,
+          "Check the units and balanced equations",
+          "Apply the appropriate formula"
+        ],
+        solution: `Using ${topic} concepts, we solve systematically to get the answer.`
+      };
+    }
+    
+    if (isBiology) {
+      // Generate biology problems
+      const biologyProblems: Record<string, { problem: string; choices: string[] }> = {
+        "Molecular Biology": {
+          problem: `Which enzyme is responsible for ${["DNA replication", "transcription", "translation", "DNA repair"][i % 4]}?`,
+          choices: ["DNA polymerase", "RNA polymerase", "Helicase", "Ligase", "Primase"]
+        },
+        "Cell Biology": {
+          problem: `In which organelle does ${["glycolysis", "Krebs cycle", "electron transport", "photosynthesis"][i % 4]} occur?`,
+          choices: ["Cytoplasm", "Mitochondrial matrix", "Inner mitochondrial membrane", "Chloroplast", "Nucleus"]
+        },
+        "Genetics": {
+          problem: `If a diploid organism has ${2 * (coefA + 5)} chromosomes, how many chromosomes are in its gametes?`,
+          choices: [`${coefA + 5}`, `${2 * (coefA + 5)}`, `${4 * (coefA + 5)}`, `${(coefA + 5) / 2}`, `${3 * (coefA + 5)}`]
+        }
+      };
+      
+      const template = biologyProblems[topic] || biologyProblems["Molecular Biology"];
+      
+      return {
+        id: `${olympiadId}-${year}-${i + startNum}`,
+        olympiadId,
+        year,
+        number: ((i + startNum) % 25) + 1,
+        difficulty,
+        topic,
+        problem: template.problem,
+        choices: template.choices,
+        answer: "A",
+        hints: [`Use ${topic} concepts`, "Consider the biological pathways", "Review the fundamentals"],
+        solution: `Using ${topic} principles, we identify the correct answer.`
+      };
+    }
+    
+    // For Science Bowl, Science Bee, and Math olympiads
     return {
       id: `${olympiadId}-${year}-${i + startNum}`,
       olympiadId,
