@@ -12,6 +12,7 @@ import { CheckCircle2, XCircle, ArrowRight, Trophy, ArrowLeft, Lightbulb, Messag
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import type { Problem } from "@/data/problems";
+import LatexRenderer from "./LatexRenderer";
 
 interface PracticeSessionProps {
   problems: Problem[];
@@ -557,12 +558,16 @@ const PracticeSession = ({ problems, olympiadId, olympiadName, mode = "practice"
                 }
 
                 return (
-                  <div key={index} className={cardClass}>
+                  <div 
+                    key={index} 
+                    className={cardClass}
+                    onClick={() => !isAnswered && setSelectedAnswer(optionLetter)}
+                  >
                     <div className="flex items-center gap-3">
-                      <RadioGroupItem value={optionLetter} id={`option-${index}`} />
+                      <RadioGroupItem value={optionLetter} id={`option-${index}`} className="pointer-events-none" />
                       <Label 
                         htmlFor={`option-${index}`} 
-                        className="flex-1 cursor-pointer text-base"
+                        className="flex-1 cursor-pointer text-base pointer-events-none"
                       >
                         <span className="font-semibold mr-2">{optionLetter}.</span>
                         {choice}
@@ -629,7 +634,11 @@ const PracticeSession = ({ problems, olympiadId, olympiadName, mode = "practice"
                     <p className="text-sm font-semibold mb-1 text-muted-foreground">
                       {msg.role === "user" ? "You" : "AI Helper"}
                     </p>
-                    <p className="text-foreground">{msg.content}</p>
+                    {msg.role === "user" ? (
+                      <p className="text-foreground">{msg.content}</p>
+                    ) : (
+                      <LatexRenderer content={msg.content} className="text-foreground" />
+                    )}
                   </div>
                 ))}
                 <div ref={chatEndRef} />
@@ -652,10 +661,15 @@ const PracticeSession = ({ problems, olympiadId, olympiadName, mode = "practice"
               <Button 
                 onClick={sendAIMessage}
                 disabled={isAiLoading || !aiMessage.trim()}
-                className="bg-accent text-accent-foreground shadow-medium"
+                className="bg-accent text-accent-foreground shadow-medium hover:bg-accent/90"
                 size="icon"
+                type="button"
               >
-                <Send className="w-4 h-4" />
+                {isAiLoading ? (
+                  <div className="w-4 h-4 border-2 border-accent-foreground border-t-transparent rounded-full animate-spin" />
+                ) : (
+                  <Send className="w-4 h-4" />
+                )}
               </Button>
             </div>
           </div>
@@ -668,7 +682,7 @@ const PracticeSession = ({ problems, olympiadId, olympiadName, mode = "practice"
             <h3 className="text-lg font-bold text-foreground mb-3">
               Solution Explanation
             </h3>
-            <p className="text-foreground whitespace-pre-wrap">{currentProblem.solution}</p>
+            <LatexRenderer content={currentProblem.solution} className="text-foreground" />
           </Card>
         )}
 

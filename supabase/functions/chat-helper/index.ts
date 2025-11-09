@@ -31,7 +31,12 @@ Guidelines:
 - Provide encouragement and validate their thinking
 - Only give hints progressively, don't reveal everything at once
 - If they're stuck, reference the available hints above
-- Be encouraging and supportive`;
+- Be encouraging and supportive
+- Use LaTeX notation for all mathematical expressions (wrap inline math in $ $ and display math in $$ $$)
+- Keep responses clean and professional - avoid excessive markdown formatting like ** for bold
+- Format solutions step-by-step using LaTeX when showing work
+- Example: Use $x^2 + 5x + 6 = 0$ instead of x^2 + 5x + 6 = 0
+- Example: Use $$\\frac{a}{b}$$ for fractions instead of a/b`;
 
     const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
       method: 'POST',
