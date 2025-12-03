@@ -112,6 +112,18 @@ const AboutUs = () => {
           </Link>
         </div>
       </section>
+
+      {/* Creator Credit */}
+      <footer className="bg-background border-t border-border py-8">
+        <div className="max-w-4xl mx-auto px-6 text-center">
+          <p className="text-muted-foreground text-sm">
+            Created with ❤️ by <span className="font-semibold text-foreground">Gowri Paliwal</span>
+          </p>
+          <p className="text-muted-foreground text-xs mt-2">
+            © {new Date().getFullYear()} OlympiadOS. All rights reserved.
+          </p>
+        </div>
+      </footer>
     </div>
   );
 };
