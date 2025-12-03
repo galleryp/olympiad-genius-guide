@@ -1,7 +1,7 @@
 import { Link, useNavigate } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Trophy, Target, Brain, TrendingUp, ArrowLeft, LogOut } from "lucide-react";
+import { Trophy, Target, Brain, TrendingUp, ArrowLeft, LogOut, FileText, Calendar, Layers, BarChart3 } from "lucide-react";
 import { getProblemCount } from "@/data/problems";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
@@ -172,6 +172,30 @@ const Dashboard = () => {
           </div>
           <h1 className="text-4xl md:text-5xl font-bold mb-3">OlympiadOS</h1>
           <p className="text-lg opacity-90">Master olympiad problems with AI-powered practice</p>
+          
+          {/* Quick Links */}
+          <div className="flex flex-wrap gap-2 mt-4">
+            <Link to="/formulas">
+              <Button size="sm" variant="secondary" className="bg-white/20 hover:bg-white/30 text-white border-0">
+                <FileText className="w-4 h-4 mr-1" /> Formulas
+              </Button>
+            </Link>
+            <Link to="/study-plan">
+              <Button size="sm" variant="secondary" className="bg-white/20 hover:bg-white/30 text-white border-0">
+                <Calendar className="w-4 h-4 mr-1" /> Study Plan
+              </Button>
+            </Link>
+            <Link to="/flashcards">
+              <Button size="sm" variant="secondary" className="bg-white/20 hover:bg-white/30 text-white border-0">
+                <Layers className="w-4 h-4 mr-1" /> Flashcards
+              </Button>
+            </Link>
+            <Link to="/analytics">
+              <Button size="sm" variant="secondary" className="bg-white/20 hover:bg-white/30 text-white border-0">
+                <BarChart3 className="w-4 h-4 mr-1" /> Analytics
+              </Button>
+            </Link>
+          </div>
         </div>
       </header>
 

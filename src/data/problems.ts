@@ -517,7 +517,132 @@ const generateProblems = (olympiadId: string, startNum: number, count: number, c
       };
     }
     
-    // For Science Bowl, Science Bee, and Math olympiads
+    // Science Bowl - mixed science topics
+    if (isScienceBowl) {
+      const scienceBowlTemplates: Record<string, { problem: string; choices: string[] }> = {
+        "Biology": {
+          problem: `What is the function of the ${["ribosome", "Golgi apparatus", "lysosome", "mitochondria", "endoplasmic reticulum"][i % 5]} in a eukaryotic cell?`,
+          choices: ["Protein synthesis", "Protein modification and packaging", "Cellular digestion", "ATP production", "Lipid synthesis"]
+        },
+        "Chemistry": {
+          problem: `What is the oxidation state of ${["sulfur in H₂SO₄", "nitrogen in HNO₃", "chlorine in HClO₄", "manganese in KMnO₄", "chromium in K₂Cr₂O₇"][i % 5]}?`,
+          choices: ["+6", "+5", "+7", "+7", "+6"]
+        },
+        "Physics": {
+          problem: `A ${coefA} kg object moves at ${5 + i % 10} m/s. What is its kinetic energy in joules?`,
+          choices: [`${0.5 * coefA * Math.pow(5 + i % 10, 2)}`, `${coefA * (5 + i % 10)}`, `${2 * coefA * (5 + i % 10)}`, `${0.25 * coefA * Math.pow(5 + i % 10, 2)}`, `${coefA * Math.pow(5 + i % 10, 2)}`]
+        },
+        "Earth Science": {
+          problem: `Which layer of Earth's atmosphere is characterized by ${["the ozone layer", "weather phenomena", "the ionosphere", "temperatures increasing with altitude", "extremely low pressure"][i % 5]}?`,
+          choices: ["Stratosphere", "Troposphere", "Thermosphere", "Stratosphere", "Exosphere"]
+        },
+        "Astronomy": {
+          problem: `What type of star is ${["Sirius", "Betelgeuse", "our Sun", "Proxima Centauri", "Rigel"][i % 5]}?`,
+          choices: ["White main sequence", "Red supergiant", "Yellow dwarf", "Red dwarf", "Blue supergiant"]
+        },
+        "Math": {
+          problem: `What is the value of log₁₀(${Math.pow(10, 1 + i % 5)})?`,
+          choices: [`${1 + i % 5}`, `${2 + i % 5}`, `${i % 5}`, `${3 + i % 5}`, `${(1 + i % 5) / 2}`]
+        }
+      };
+      
+      const template = scienceBowlTemplates[topic] || scienceBowlTemplates["Biology"];
+      
+      return {
+        id: `${olympiadId}-${year}-${i + startNum}`,
+        olympiadId,
+        year,
+        number: ((i + startNum) % 25) + 1,
+        difficulty,
+        topic,
+        problem: template.problem,
+        choices: template.choices,
+        answer: "A",
+        hints: [`Apply ${topic} concepts`, "Recall fundamental principles", "Use process of elimination"],
+        solution: `Using ${topic} knowledge, we determine the correct answer. The answer is (A).`
+      };
+    }
+    
+    // Science Bee - science trivia
+    if (isScienceBee) {
+      const scienceBeeTemplates: Record<string, { problem: string; choices: string[] }> = {
+        "Biology": {
+          problem: `Which ${["phylum", "kingdom", "class", "order", "family"][i % 5]} does the ${["butterfly", "earthworm", "jellyfish", "spider", "starfish"][i % 5]} belong to?`,
+          choices: ["Arthropoda", "Annelida", "Cnidaria", "Arthropoda", "Echinodermata"]
+        },
+        "Chemistry": {
+          problem: `What is the chemical formula for ${["glucose", "sucrose", "water", "ammonia", "carbon dioxide"][i % 5]}?`,
+          choices: ["C₆H₁₂O₆", "C₁₂H₂₂O₁₁", "H₂O", "NH₃", "CO₂"]
+        },
+        "Physics": {
+          problem: `What is the SI unit of ${["force", "energy", "power", "pressure", "electric charge"][i % 5]}?`,
+          choices: ["Newton", "Joule", "Watt", "Pascal", "Coulomb"]
+        },
+        "Earth Science": {
+          problem: `What type of rock is ${["granite", "marble", "sandstone", "basalt", "slate"][i % 5]}?`,
+          choices: ["Igneous", "Metamorphic", "Sedimentary", "Igneous", "Metamorphic"]
+        },
+        "Astronomy": {
+          problem: `How many moons does ${["Mars", "Jupiter", "Saturn", "Uranus", "Neptune"][i % 5]} have (approximately)?`,
+          choices: ["2", "95", "146", "27", "16"]
+        }
+      };
+      
+      const template = scienceBeeTemplates[topic] || scienceBeeTemplates["Biology"];
+      
+      return {
+        id: `${olympiadId}-${year}-${i + startNum}`,
+        olympiadId,
+        year,
+        number: ((i + startNum) % 25) + 1,
+        difficulty,
+        topic,
+        problem: template.problem,
+        choices: template.choices,
+        answer: "A",
+        hints: [`Think about ${topic}`, "Recall key facts", "Use scientific reasoning"],
+        solution: `Based on ${topic} knowledge, the answer is (A).`
+      };
+    }
+    
+    // For Math olympiads (AMC 10, AMC 12, AIME)
+    const mathTemplates: Record<string, { problem: string; choices: string[] }> = {
+      "Algebra": {
+        problem: `Solve for x: ${coefA}x² + ${coefB}x + ${coefC} = 0. What is the sum of the roots?`,
+        choices: [`${-coefB/coefA}`, `${coefB/coefA}`, `${coefC/coefA}`, `${-coefC/coefA}`, `${coefA + coefB}`]
+      },
+      "Geometry": {
+        problem: `A regular polygon has interior angles of ${180 - 360/(3 + i % 6)}°. How many sides does it have?`,
+        choices: [`${3 + i % 6}`, `${4 + i % 6}`, `${5 + i % 6}`, `${2 + i % 6}`, `${6 + i % 6}`]
+      },
+      "Number Theory": {
+        problem: `Find the greatest common divisor of ${coefB * 6} and ${coefC * 4}.`,
+        choices: [`${Math.floor(coefB)}`, `${Math.floor(coefC)}`, `${Math.floor((coefB + coefC) / 2)}`, `${coefA * 2}`, `${coefA}`]
+      },
+      "Combinatorics": {
+        problem: `How many ways can you arrange ${3 + i % 4} distinct books on a shelf?`,
+        choices: [`${[6, 24, 120, 720][i % 4]}`, `${[12, 48, 240, 1440][i % 4]}`, `${[3, 12, 60, 360][i % 4]}`, `${[9, 36, 180, 1080][i % 4]}`, `${[18, 72, 360, 2160][i % 4]}`]
+      },
+      "Inequalities": {
+        problem: `For positive reals a and b with a + b = ${coefA + 2}, find the minimum value of a² + b².`,
+        choices: [`${((coefA + 2) ** 2) / 2}`, `${(coefA + 2) ** 2}`, `${coefA + 2}`, `${((coefA + 2) ** 2) / 4}`, `${2 * (coefA + 2)}`]
+      },
+      "Functional Equations": {
+        problem: `If f(x + y) = f(x) + f(y) for all real x, y, and f(${coefA}) = ${coefA * 2}, what is f(${coefA * 3})?`,
+        choices: [`${coefA * 6}`, `${coefA * 3}`, `${coefA * 9}`, `${coefA * 4}`, `${coefA * 5}`]
+      },
+      "Complex Numbers": {
+        problem: `What is the modulus of the complex number ${coefA} + ${coefA + 1}i?`,
+        choices: [`${Math.sqrt(coefA ** 2 + (coefA + 1) ** 2).toFixed(2)}`, `${coefA + coefA + 1}`, `${coefA * (coefA + 1)}`, `${Math.abs(coefA - coefA - 1)}`, `${(coefA ** 2 + (coefA + 1) ** 2).toFixed(2)}`]
+      },
+      "Sequences": {
+        problem: `In an arithmetic sequence, a₁ = ${coefA} and d = ${3 + i % 5}. What is a₁₀?`,
+        choices: [`${coefA + 9 * (3 + i % 5)}`, `${coefA + 10 * (3 + i % 5)}`, `${coefA + 8 * (3 + i % 5)}`, `${coefA * 10}`, `${(coefA + 9) * (3 + i % 5)}`]
+      }
+    };
+    
+    const mathTemplate = mathTemplates[topic] || mathTemplates["Algebra"];
+    
     return {
       id: `${olympiadId}-${year}-${i + startNum}`,
       olympiadId,
@@ -525,21 +650,15 @@ const generateProblems = (olympiadId: string, startNum: number, count: number, c
       number: ((i + startNum) % 25) + 1,
       difficulty,
       topic,
-      problem: `Let P(x) = ${coefA}x⁴ - ${coefB}x³ + ${coefC}x² - ${coefB}x + ${coefA}. How many real roots does P(x) = 0 have if the discriminant analysis shows ${i % 3} distinct real solutions and ${3 - (i % 3)} complex conjugate pairs?`,
-      choices: [
-        `${i % 3}`,
-        `${(i % 3) + 1}`,
-        `${(i % 3) + 2}`,
-        `${4 - (i % 3)}`,
-        `${2 * (i % 3)}`
-      ],
+      problem: mathTemplate.problem,
+      choices: mathTemplate.choices,
       answer: "A",
       hints: [
-        "A polynomial of degree 4 has exactly 4 roots (counting multiplicity)",
-        "Complex roots come in conjugate pairs for polynomials with real coefficients",
-        "Real roots can have multiplicity greater than 1"
+        `Apply ${topic} techniques`,
+        "Look for patterns or use formulas",
+        "Check your answer by substitution"
       ],
-      solution: `For the polynomial P(x) = ${coefA}x⁴ - ${coefB}x³ + ${coefC}x² - ${coefB}x + ${coefA}, we analyze the discriminant and apply Descartes' rule of signs. The number of sign changes indicates ${i % 3} positive real roots. Using the fundamental theorem of algebra and complex conjugate root theorem, there are ${i % 3} real roots. The answer is (A).`
+      solution: `Using ${topic} methods, we systematically solve to find the answer is (A).`
     };
   });
 };

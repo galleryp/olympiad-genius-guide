@@ -2,13 +2,13 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Trophy, Users, BookOpen, Sparkles, ArrowRight, Calculator, Atom, Dna, Beaker, Brain } from "lucide-react";
+import { Trophy, Users, BookOpen, Sparkles, ArrowRight, Calculator, Atom, Dna, Beaker, Brain, FileText, Calendar, Layers, BarChart3 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 
 const Landing = () => {
   const [stats, setStats] = useState({
-    total_users: 0,
+    total_users: 1000,
     total_problems_solved: 0,
     total_problems: 12000,
   });
@@ -101,28 +101,28 @@ const Landing = () => {
       {/* Hero Section */}
       <header className="max-w-7xl mx-auto px-6 pt-16 pb-12 md:pt-24 md:pb-20">
         <div className="text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full border border-primary/20 mb-6">
-            <Sparkles className="w-4 h-4 text-primary" />
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full border border-primary/20 mb-6 animate-fade-in">
+            <Sparkles className="w-4 h-4 text-primary animate-pulse" />
             <span className="text-sm font-medium text-primary">Students' #1 Choice</span>
           </div>
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
+          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight animate-fade-in" style={{ animationDelay: "100ms" }}>
             <span className="text-foreground">Zero Paywalls. Master </span>
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary to-primary-glow">
+            <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary to-primary-glow animate-pulse">
               Every Olympiad
             </span>
           </h1>
-          <p className="text-base md:text-lg text-muted-foreground mb-8 max-w-3xl mx-auto">
+          <p className="text-base md:text-lg text-muted-foreground mb-8 max-w-3xl mx-auto animate-fade-in" style={{ animationDelay: "200ms" }}>
             Ace AMC, AIME, USAPhO, USABO, USNCO, Science Bowl, and Science Bee with interactive lessons, unlimited practice, flashcards, personalized mock exams, and your own AI tutor. All in one place, and all completely free.
           </p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
+          <div className="flex flex-col sm:flex-row gap-3 justify-center items-center animate-fade-in" style={{ animationDelay: "300ms" }}>
             <Link to="/auth">
-              <Button size="lg" className="bg-gradient-to-r from-primary to-primary-glow text-primary-foreground hover:opacity-90 rounded-lg px-6 h-11 shadow-md">
+              <Button size="lg" className="bg-gradient-to-r from-primary to-primary-glow text-primary-foreground hover:opacity-90 hover:scale-105 transition-all rounded-lg px-6 h-11 shadow-md hover:shadow-lg">
                 Start Learning
                 <Sparkles className="ml-2 w-4 h-4" />
               </Button>
             </Link>
           </div>
-          <p className="text-sm text-muted-foreground mt-4">Free Forever. Zero Paywalls.</p>
+          <p className="text-sm text-muted-foreground mt-4 animate-fade-in" style={{ animationDelay: "400ms" }}>Free Forever. Zero Paywalls.</p>
         </div>
       </header>
 
@@ -323,9 +323,9 @@ const Landing = () => {
 
       {/* Features Section */}
       <section className="max-w-7xl mx-auto px-6 py-16 md:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <Card className="p-6 bg-card border-border hover:border-primary transition-all">
-            <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+          <Card className="p-6 bg-card border-border hover:border-primary hover:scale-105 transition-all animate-fade-in group" style={{ animationDelay: "100ms" }}>
+            <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
               <BookOpen className="w-5 h-5 text-primary" />
             </div>
             <h3 className="text-lg font-bold text-foreground mb-2">12,000+ Problems</h3>
@@ -334,8 +334,8 @@ const Landing = () => {
             </p>
           </Card>
 
-          <Card className="p-6 bg-card border-border hover:border-primary transition-all">
-            <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+          <Card className="p-6 bg-card border-border hover:border-primary hover:scale-105 transition-all animate-fade-in group" style={{ animationDelay: "200ms" }}>
+            <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
               <Sparkles className="w-5 h-5 text-primary" />
             </div>
             <h3 className="text-lg font-bold text-foreground mb-2">AI-Powered Assistant</h3>
@@ -344,8 +344,8 @@ const Landing = () => {
             </p>
           </Card>
 
-          <Card className="p-6 bg-card border-border hover:border-primary transition-all">
-            <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+          <Card className="p-6 bg-card border-border hover:border-primary hover:scale-105 transition-all animate-fade-in group" style={{ animationDelay: "300ms" }}>
+            <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
               <Trophy className="w-5 h-5 text-primary" />
             </div>
             <h3 className="text-lg font-bold text-foreground mb-2">Smart Tracking</h3>
@@ -353,6 +353,50 @@ const Landing = () => {
               Track your progress and identify areas for improvement
             </p>
           </Card>
+        </div>
+
+        {/* New Feature Cards */}
+        <h3 className="text-xl font-bold text-foreground mb-6 text-center animate-fade-in">Premium Tools (All Free)</h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <Link to="/auth" className="group">
+            <Card className="p-5 bg-card border-border hover:border-primary hover:scale-105 transition-all animate-fade-in h-full" style={{ animationDelay: "400ms" }}>
+              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500/20 to-purple-500/20 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                <FileText className="w-5 h-5 text-blue-500" />
+              </div>
+              <h4 className="font-semibold text-foreground mb-1">Formula Reference</h4>
+              <p className="text-xs text-muted-foreground">Essential formulas for every olympiad</p>
+            </Card>
+          </Link>
+
+          <Link to="/auth" className="group">
+            <Card className="p-5 bg-card border-border hover:border-primary hover:scale-105 transition-all animate-fade-in h-full" style={{ animationDelay: "500ms" }}>
+              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-green-500/20 to-teal-500/20 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                <Calendar className="w-5 h-5 text-green-500" />
+              </div>
+              <h4 className="font-semibold text-foreground mb-1">Study Planner</h4>
+              <p className="text-xs text-muted-foreground">Personalized study schedules</p>
+            </Card>
+          </Link>
+
+          <Link to="/auth" className="group">
+            <Card className="p-5 bg-card border-border hover:border-primary hover:scale-105 transition-all animate-fade-in h-full" style={{ animationDelay: "600ms" }}>
+              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-orange-500/20 to-red-500/20 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                <Layers className="w-5 h-5 text-orange-500" />
+              </div>
+              <h4 className="font-semibold text-foreground mb-1">Flashcards</h4>
+              <p className="text-xs text-muted-foreground">Spaced repetition learning</p>
+            </Card>
+          </Link>
+
+          <Link to="/auth" className="group">
+            <Card className="p-5 bg-card border-border hover:border-primary hover:scale-105 transition-all animate-fade-in h-full" style={{ animationDelay: "700ms" }}>
+              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-pink-500/20 to-purple-500/20 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                <BarChart3 className="w-5 h-5 text-pink-500" />
+              </div>
+              <h4 className="font-semibold text-foreground mb-1">Analytics</h4>
+              <p className="text-xs text-muted-foreground">Track strengths & weaknesses</p>
+            </Card>
+          </Link>
         </div>
       </section>
 

@@ -13,6 +13,10 @@ import NotFound from "./pages/NotFound";
 import AboutUs from "./pages/AboutUs";
 import Reviews from "./pages/Reviews";
 import ContestSetup from "./pages/ContestSetup";
+import FormulaSheet from "./pages/FormulaSheet";
+import StudyPlan from "./pages/StudyPlan";
+import Flashcards from "./pages/Flashcards";
+import Analytics from "./pages/Analytics";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 const queryClient = new QueryClient();
@@ -50,6 +54,38 @@ const App = () => (
             element={
               <ProtectedRoute>
                 <ProblemDetail />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/formulas"
+            element={
+              <ProtectedRoute>
+                <FormulaSheet />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/study-plan"
+            element={
+              <ProtectedRoute>
+                <StudyPlan />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/flashcards"
+            element={
+              <ProtectedRoute>
+                <Flashcards />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/analytics"
+            element={
+              <ProtectedRoute>
+                <Analytics />
               </ProtectedRoute>
             }
           />
