@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Trophy, ArrowLeft, RotateCcw, ChevronLeft, ChevronRight, Shuffle, Check, X } from "lucide-react";
+import { Trophy, ArrowLeft, RotateCcw, ChevronLeft, ChevronRight, Shuffle, Check, X, Sparkles, Flame, Target } from "lucide-react";
 import LatexRenderer from "@/components/LatexRenderer";
+import { Progress } from "@/components/ui/progress";
 
 interface Flashcard {
   id: string;
@@ -13,7 +14,7 @@ interface Flashcard {
 }
 
 const flashcardData: Flashcard[] = [
-  // Math
+  // Math - 25 cards
   { id: "m1", front: "What is the Quadratic Formula?", back: "$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$", category: "Math" },
   { id: "m2", front: "Sum of first n natural numbers", back: "$\\frac{n(n+1)}{2}$", category: "Math" },
   { id: "m3", front: "What is Euler's identity?", back: "$e^{i\\pi} + 1 = 0$", category: "Math" },
@@ -22,17 +23,53 @@ const flashcardData: Flashcard[] = [
   { id: "m6", front: "Number of diagonals in n-gon", back: "$\\frac{n(n-3)}{2}$", category: "Math" },
   { id: "m7", front: "Sum of interior angles of n-gon", back: "$(n-2) \\times 180°$", category: "Math" },
   { id: "m8", front: "Fibonacci sequence formula", back: "$F_n = F_{n-1} + F_{n-2}$, with $F_1 = F_2 = 1$", category: "Math" },
-  // Physics
-  { id: "p1", front: "Newton's Second Law", back: "$F = ma$", category: "Physics" },
+  { id: "m9", front: "Sum of geometric series", back: "$S_n = a\\frac{1-r^n}{1-r}$ for $r \\neq 1$", category: "Math" },
+  { id: "m10", front: "Binomial coefficient formula", back: "$\\binom{n}{k} = \\frac{n!}{k!(n-k)!}$", category: "Math" },
+  { id: "m11", front: "Distance formula in 2D", back: "$d = \\sqrt{(x_2-x_1)^2 + (y_2-y_1)^2}$", category: "Math" },
+  { id: "m12", front: "Pythagorean theorem", back: "$a^2 + b^2 = c^2$", category: "Math" },
+  { id: "m13", front: "Heron's formula for triangle area", back: "$A = \\sqrt{s(s-a)(s-b)(s-c)}$ where $s = \\frac{a+b+c}{2}$", category: "Math" },
+  { id: "m14", front: "Vieta's formulas for quadratic", back: "$x_1 + x_2 = -\\frac{b}{a}$, $x_1 x_2 = \\frac{c}{a}$", category: "Math" },
+  { id: "m15", front: "Euler's totient function property", back: "$a^{\\phi(n)} \\equiv 1 \\pmod{n}$ for $\\gcd(a,n) = 1$", category: "Math" },
+  { id: "m16", front: "Law of Sines", back: "$\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C}$", category: "Math" },
+  { id: "m17", front: "Circle area formula", back: "$A = \\pi r^2$", category: "Math" },
+  { id: "m18", front: "Sphere volume formula", back: "$V = \\frac{4}{3}\\pi r^3$", category: "Math" },
+  { id: "m19", front: "Derivative of $\\sin(x)$", back: "$\\cos(x)$", category: "Math" },
+  { id: "m20", front: "Derivative of $e^x$", back: "$e^x$", category: "Math" },
+  { id: "m21", front: "Integration of $\\frac{1}{x}$", back: "$\\ln|x| + C$", category: "Math" },
+  { id: "m22", front: "Cauchy-Schwarz Inequality", back: "$(\\sum a_i b_i)^2 \\leq (\\sum a_i^2)(\\sum b_i^2)$", category: "Math" },
+  { id: "m23", front: "Stars and bars formula", back: "$\\binom{n+k-1}{k-1}$ ways to put n balls in k bins", category: "Math" },
+  { id: "m24", front: "Sum of cubes formula", back: "$1^3 + 2^3 + ... + n^3 = \\left(\\frac{n(n+1)}{2}\\right)^2$", category: "Math" },
+  { id: "m25", front: "Change of base formula for logs", back: "$\\log_a b = \\frac{\\log_c b}{\\log_c a}$", category: "Math" },
+  
+  // Physics - 25 cards
+  { id: "p1", front: "Newton's Second Law", back: "$\\vec{F} = m\\vec{a}$", category: "Physics" },
   { id: "p2", front: "Kinetic Energy formula", back: "$KE = \\frac{1}{2}mv^2$", category: "Physics" },
   { id: "p3", front: "Coulomb's Law", back: "$F = k\\frac{q_1 q_2}{r^2}$", category: "Physics" },
   { id: "p4", front: "Period of simple pendulum", back: "$T = 2\\pi\\sqrt{\\frac{L}{g}}$", category: "Physics" },
   { id: "p5", front: "Ohm's Law", back: "$V = IR$", category: "Physics" },
   { id: "p6", front: "Speed of light", back: "$c \\approx 3 \\times 10^8$ m/s", category: "Physics" },
-  { id: "p7", front: "Gravitational acceleration on Earth", back: "$g \\approx 9.8$ m/s²", category: "Physics" },
+  { id: "p7", front: "Gravitational acceleration on Earth", back: "$g \\approx 9.8$ m/s² or $\\approx 10$ m/s²", category: "Physics" },
   { id: "p8", front: "Photon energy", back: "$E = hf = \\frac{hc}{\\lambda}$", category: "Physics" },
-  // Chemistry
-  { id: "c1", front: "Ideal Gas Law", back: "$PV = nRT$", category: "Chemistry" },
+  { id: "p9", front: "Universal gravitation", back: "$F = G\\frac{m_1 m_2}{r^2}$", category: "Physics" },
+  { id: "p10", front: "Work formula", back: "$W = Fd\\cos\\theta$", category: "Physics" },
+  { id: "p11", front: "Power formula", back: "$P = \\frac{W}{t} = Fv$", category: "Physics" },
+  { id: "p12", front: "Momentum formula", back: "$\\vec{p} = m\\vec{v}$", category: "Physics" },
+  { id: "p13", front: "Impulse-momentum theorem", back: "$\\vec{J} = \\Delta\\vec{p} = \\vec{F}\\Delta t$", category: "Physics" },
+  { id: "p14", front: "Wave speed equation", back: "$v = f\\lambda$", category: "Physics" },
+  { id: "p15", front: "Ideal gas law", back: "$PV = nRT$", category: "Physics" },
+  { id: "p16", front: "Snell's Law", back: "$n_1\\sin\\theta_1 = n_2\\sin\\theta_2$", category: "Physics" },
+  { id: "p17", front: "Centripetal force", back: "$F_c = \\frac{mv^2}{r}$", category: "Physics" },
+  { id: "p18", front: "Electric field from point charge", back: "$E = k\\frac{q}{r^2}$", category: "Physics" },
+  { id: "p19", front: "Capacitance definition", back: "$C = \\frac{Q}{V}$", category: "Physics" },
+  { id: "p20", front: "Resistors in series", back: "$R_{eq} = R_1 + R_2 + R_3 + ...$", category: "Physics" },
+  { id: "p21", front: "Resistors in parallel", back: "$\\frac{1}{R_{eq}} = \\frac{1}{R_1} + \\frac{1}{R_2} + ...$", category: "Physics" },
+  { id: "p22", front: "de Broglie wavelength", back: "$\\lambda = \\frac{h}{p} = \\frac{h}{mv}$", category: "Physics" },
+  { id: "p23", front: "Einstein's mass-energy equivalence", back: "$E = mc^2$", category: "Physics" },
+  { id: "p24", front: "First law of thermodynamics", back: "$\\Delta U = Q - W$", category: "Physics" },
+  { id: "p25", front: "Lens equation", back: "$\\frac{1}{f} = \\frac{1}{d_o} + \\frac{1}{d_i}$", category: "Physics" },
+  
+  // Chemistry - 25 cards
+  { id: "c1", front: "Ideal Gas Law", back: "$PV = nRT$, where $R = 8.314$ J/(mol·K)", category: "Chemistry" },
   { id: "c2", front: "pH definition", back: "$pH = -\\log[H^+]$", category: "Chemistry" },
   { id: "c3", front: "Avogadro's number", back: "$6.022 \\times 10^{23}$ mol⁻¹", category: "Chemistry" },
   { id: "c4", front: "Molar mass of water", back: "18.015 g/mol", category: "Chemistry" },
@@ -40,8 +77,26 @@ const flashcardData: Flashcard[] = [
   { id: "c6", front: "What makes a reaction spontaneous?", back: "$\\Delta G < 0$", category: "Chemistry" },
   { id: "c7", front: "Henderson-Hasselbalch equation", back: "$pH = pK_a + \\log\\frac{[A^-]}{[HA]}$", category: "Chemistry" },
   { id: "c8", front: "First-order half-life", back: "$t_{1/2} = \\frac{0.693}{k}$", category: "Chemistry" },
-  // Biology
-  { id: "b1", front: "Hardy-Weinberg Equation", back: "$p^2 + 2pq + q^2 = 1$", category: "Biology" },
+  { id: "c9", front: "Molarity formula", back: "$M = \\frac{\\text{moles of solute}}{\\text{liters of solution}}$", category: "Chemistry" },
+  { id: "c10", front: "Dilution equation", back: "$M_1V_1 = M_2V_2$", category: "Chemistry" },
+  { id: "c11", front: "Hess's Law states", back: "Enthalpy change is independent of path", category: "Chemistry" },
+  { id: "c12", front: "Rate law general form", back: "$\\text{rate} = k[A]^m[B]^n$", category: "Chemistry" },
+  { id: "c13", front: "Nernst equation (simplified)", back: "$E = E° - \\frac{0.0592}{n}\\log Q$ at 25°C", category: "Chemistry" },
+  { id: "c14", front: "Oxidation number of O in most compounds", back: "-2 (except in peroxides: -1)", category: "Chemistry" },
+  { id: "c15", front: "Electron configuration of Fe", back: "[Ar] 3d⁶ 4s²", category: "Chemistry" },
+  { id: "c16", front: "pH + pOH equals", back: "14 (at 25°C)", category: "Chemistry" },
+  { id: "c17", front: "Standard temperature and pressure (STP)", back: "273.15 K (0°C) and 1 atm", category: "Chemistry" },
+  { id: "c18", front: "Molar volume at STP", back: "22.4 L/mol", category: "Chemistry" },
+  { id: "c19", front: "Arrhenius equation", back: "$k = Ae^{-E_a/RT}$", category: "Chemistry" },
+  { id: "c20", front: "Le Chatelier's Principle", back: "System shifts to counteract applied stress", category: "Chemistry" },
+  { id: "c21", front: "Faraday's constant", back: "$96,485$ C/mol", category: "Chemistry" },
+  { id: "c22", front: "Cell potential equation", back: "$E°_{cell} = E°_{cathode} - E°_{anode}$", category: "Chemistry" },
+  { id: "c23", front: "Boiling point elevation", back: "$\\Delta T_b = K_b m$", category: "Chemistry" },
+  { id: "c24", front: "Freezing point depression", back: "$\\Delta T_f = K_f m$", category: "Chemistry" },
+  { id: "c25", front: "Rydberg equation", back: "$\\frac{1}{\\lambda} = R_H(\\frac{1}{n_1^2} - \\frac{1}{n_2^2})$", category: "Chemistry" },
+  
+  // Biology - 25 cards
+  { id: "b1", front: "Hardy-Weinberg Equation (genotypes)", back: "$p^2 + 2pq + q^2 = 1$", category: "Biology" },
   { id: "b2", front: "Function of mitochondria", back: "Cellular respiration / ATP production", category: "Biology" },
   { id: "b3", front: "Central Dogma of Biology", back: "DNA → RNA → Protein", category: "Biology" },
   { id: "b4", front: "What enzyme unwinds DNA?", back: "Helicase", category: "Biology" },
@@ -49,6 +104,23 @@ const flashcardData: Flashcard[] = [
   { id: "b6", front: "Krebs cycle location", back: "Mitochondrial matrix", category: "Biology" },
   { id: "b7", front: "Photosynthesis equation", back: "$6CO_2 + 6H_2O \\xrightarrow{light} C_6H_{12}O_6 + 6O_2$", category: "Biology" },
   { id: "b8", front: "Meiosis produces how many cells?", back: "4 haploid cells", category: "Biology" },
+  { id: "b9", front: "Mitosis produces how many cells?", back: "2 diploid cells", category: "Biology" },
+  { id: "b10", front: "What are the four DNA bases?", back: "Adenine, Thymine, Guanine, Cytosine", category: "Biology" },
+  { id: "b11", front: "Base pairing rules in DNA", back: "A-T (2 H-bonds), G-C (3 H-bonds)", category: "Biology" },
+  { id: "b12", front: "What does RNA polymerase do?", back: "Transcribes DNA to RNA", category: "Biology" },
+  { id: "b13", front: "Where does translation occur?", back: "Ribosomes (in cytoplasm)", category: "Biology" },
+  { id: "b14", front: "Michaelis-Menten equation", back: "$v = \\frac{V_{max}[S]}{K_m + [S]}$", category: "Biology" },
+  { id: "b15", front: "What is Km?", back: "Substrate concentration at half Vmax", category: "Biology" },
+  { id: "b16", front: "Logistic growth equation", back: "$\\frac{dN}{dt} = rN(1 - \\frac{N}{K})$", category: "Biology" },
+  { id: "b17", front: "What is carrying capacity (K)?", back: "Maximum population an environment can sustain", category: "Biology" },
+  { id: "b18", front: "Chi-square test formula", back: "$\\chi^2 = \\sum\\frac{(O-E)^2}{E}$", category: "Biology" },
+  { id: "b19", front: "Simpson's Diversity Index", back: "$D = 1 - \\sum(p_i)^2$", category: "Biology" },
+  { id: "b20", front: "Net Primary Productivity formula", back: "$NPP = GPP - R_a$", category: "Biology" },
+  { id: "b21", front: "Water potential equation", back: "$\\Psi = \\Psi_s + \\Psi_p$", category: "Biology" },
+  { id: "b22", front: "What causes genetic drift?", back: "Random changes in allele frequency (sampling error)", category: "Biology" },
+  { id: "b23", front: "Endosymbiotic theory explains", back: "Origin of mitochondria and chloroplasts", category: "Biology" },
+  { id: "b24", front: "ATP production per glucose (max)", back: "36-38 ATP molecules", category: "Biology" },
+  { id: "b25", front: "Trophic level efficiency", back: "~10% energy transfer between levels", category: "Biology" },
 ];
 
 const Flashcards = () => {
@@ -57,23 +129,33 @@ const Flashcards = () => {
   const [isFlipped, setIsFlipped] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [score, setScore] = useState({ correct: 0, incorrect: 0 });
+  const [streak, setStreak] = useState(0);
+  const [bestStreak, setBestStreak] = useState(0);
+  const [showConfetti, setShowConfetti] = useState(false);
+  const [masteredCards, setMasteredCards] = useState<string[]>([]);
 
   const categories = ["All", "Math", "Physics", "Chemistry", "Biology"];
 
   const filteredCards = selectedCategory === "All" 
-    ? cards 
-    : cards.filter(c => c.category === selectedCategory);
+    ? cards.filter(c => !masteredCards.includes(c.id))
+    : cards.filter(c => c.category === selectedCategory && !masteredCards.includes(c.id));
 
   const currentCard = filteredCards[currentIndex];
+  const totalAttempts = score.correct + score.incorrect;
+  const accuracy = totalAttempts > 0 ? Math.round((score.correct / totalAttempts) * 100) : 0;
 
   const handleNext = () => {
     setIsFlipped(false);
-    setCurrentIndex((prev) => (prev + 1) % filteredCards.length);
+    setTimeout(() => {
+      setCurrentIndex((prev) => (prev + 1) % Math.max(filteredCards.length, 1));
+    }, 150);
   };
 
   const handlePrev = () => {
     setIsFlipped(false);
-    setCurrentIndex((prev) => (prev - 1 + filteredCards.length) % filteredCards.length);
+    setTimeout(() => {
+      setCurrentIndex((prev) => (prev - 1 + filteredCards.length) % Math.max(filteredCards.length, 1));
+    }, 150);
   };
 
   const handleShuffle = () => {
@@ -83,11 +165,26 @@ const Flashcards = () => {
   };
 
   const handleKnow = () => {
+    const newStreak = streak + 1;
+    setStreak(newStreak);
+    if (newStreak > bestStreak) {
+      setBestStreak(newStreak);
+    }
+    if (newStreak > 0 && newStreak % 5 === 0) {
+      setShowConfetti(true);
+      setTimeout(() => setShowConfetti(false), 2000);
+    }
     setScore(prev => ({ ...prev, correct: prev.correct + 1 }));
+    
+    // Mark card as mastered after getting it right
+    if (currentCard) {
+      setMasteredCards(prev => [...prev, currentCard.id]);
+    }
     handleNext();
   };
 
   const handleDontKnow = () => {
+    setStreak(0);
     setScore(prev => ({ ...prev, incorrect: prev.incorrect + 1 }));
     handleNext();
   };
@@ -96,13 +193,35 @@ const Flashcards = () => {
     setScore({ correct: 0, incorrect: 0 });
     setCurrentIndex(0);
     setIsFlipped(false);
+    setStreak(0);
+    setMasteredCards([]);
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <nav className="border-b border-border bg-background sticky top-0 z-50">
+    <div className="min-h-screen bg-background overflow-hidden">
+      {/* Confetti Effect */}
+      {showConfetti && (
+        <div className="fixed inset-0 pointer-events-none z-50">
+          {Array.from({ length: 50 }).map((_, i) => (
+            <div
+              key={i}
+              className="absolute animate-bounce"
+              style={{
+                left: `${Math.random() * 100}%`,
+                top: `-10%`,
+                animationDelay: `${Math.random() * 0.5}s`,
+                animationDuration: `${1 + Math.random()}s`,
+              }}
+            >
+              <Sparkles className={`w-4 h-4 ${['text-yellow-500', 'text-primary', 'text-green-500', 'text-pink-500'][i % 4]}`} />
+            </div>
+          ))}
+        </div>
+      )}
+
+      <nav className="border-b border-border bg-background/80 backdrop-blur-lg sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-6 py-3 flex justify-between items-center">
-          <Link to="/dashboard" className="flex items-center gap-2">
+          <Link to="/dashboard" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
             <ArrowLeft className="w-5 h-5" />
             <Trophy className="w-6 h-6 text-primary" />
             <span className="text-lg font-bold text-foreground">OlympiadOS</span>
@@ -112,8 +231,42 @@ const Flashcards = () => {
 
       <div className="max-w-4xl mx-auto px-6 py-8">
         <div className="mb-8 animate-fade-in">
-          <h1 className="text-3xl font-bold text-foreground mb-2">Flashcards</h1>
-          <p className="text-muted-foreground">Master key concepts with spaced repetition</p>
+          <h1 className="text-4xl font-bold text-foreground mb-2 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+            Flashcards
+          </h1>
+          <p className="text-muted-foreground">100 key concepts across 4 subjects</p>
+        </div>
+
+        {/* Stats Bar */}
+        <div className="grid grid-cols-4 gap-4 mb-6 animate-fade-in">
+          <Card className="p-4 text-center hover:scale-105 transition-transform">
+            <div className="flex items-center justify-center gap-2 text-green-500 mb-1">
+              <Check className="w-4 h-4" />
+              <span className="font-bold text-xl">{score.correct}</span>
+            </div>
+            <p className="text-xs text-muted-foreground">Correct</p>
+          </Card>
+          <Card className="p-4 text-center hover:scale-105 transition-transform">
+            <div className="flex items-center justify-center gap-2 text-red-500 mb-1">
+              <X className="w-4 h-4" />
+              <span className="font-bold text-xl">{score.incorrect}</span>
+            </div>
+            <p className="text-xs text-muted-foreground">Review</p>
+          </Card>
+          <Card className="p-4 text-center hover:scale-105 transition-transform">
+            <div className="flex items-center justify-center gap-2 text-orange-500 mb-1">
+              <Flame className="w-4 h-4" />
+              <span className="font-bold text-xl">{streak}</span>
+            </div>
+            <p className="text-xs text-muted-foreground">Streak</p>
+          </Card>
+          <Card className="p-4 text-center hover:scale-105 transition-transform">
+            <div className="flex items-center justify-center gap-2 text-primary mb-1">
+              <Target className="w-4 h-4" />
+              <span className="font-bold text-xl">{accuracy}%</span>
+            </div>
+            <p className="text-xs text-muted-foreground">Accuracy</p>
+          </Card>
         </div>
 
         {/* Category selector */}
@@ -122,30 +275,26 @@ const Flashcards = () => {
             <button
               key={cat}
               onClick={() => { setSelectedCategory(cat); setCurrentIndex(0); setIsFlipped(false); }}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
+              className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 hover:scale-105 ${
                 selectedCategory === cat 
-                  ? "bg-primary text-primary-foreground" 
+                  ? "bg-primary text-primary-foreground shadow-lg shadow-primary/30" 
                   : "bg-muted text-muted-foreground hover:bg-muted/80"
               }`}
             >
-              {cat}
+              {cat} ({cat === "All" 
+                ? cards.filter(c => !masteredCards.includes(c.id)).length 
+                : cards.filter(c => c.category === cat && !masteredCards.includes(c.id)).length})
             </button>
           ))}
         </div>
 
-        {/* Score display */}
-        <div className="flex items-center justify-between mb-6 animate-fade-in">
-          <div className="flex items-center gap-4">
-            <span className="flex items-center gap-1 text-green-500">
-              <Check className="w-4 h-4" /> {score.correct}
-            </span>
-            <span className="flex items-center gap-1 text-red-500">
-              <X className="w-4 h-4" /> {score.incorrect}
-            </span>
+        {/* Progress Bar */}
+        <div className="mb-6 animate-fade-in">
+          <div className="flex justify-between text-xs text-muted-foreground mb-1">
+            <span>Progress</span>
+            <span>{masteredCards.length} / {cards.length} mastered</span>
           </div>
-          <Button variant="ghost" size="sm" onClick={resetScore}>
-            <RotateCcw className="w-4 h-4 mr-1" /> Reset
-          </Button>
+          <Progress value={(masteredCards.length / cards.length) * 100} className="h-2" />
         </div>
 
         {/* Flashcard */}
@@ -156,16 +305,37 @@ const Flashcards = () => {
               className="cursor-pointer perspective-1000"
             >
               <Card 
-                className={`p-8 min-h-[300px] flex items-center justify-center text-center transition-all duration-500 transform-style-3d ${
-                  isFlipped ? "rotate-y-180" : ""
-                } hover:shadow-lg animate-scale-in`}
+                className={`p-8 min-h-[350px] flex items-center justify-center text-center transition-all duration-500 transform hover:shadow-2xl hover:shadow-primary/20 ${
+                  isFlipped ? "bg-gradient-to-br from-primary/5 to-accent/5" : ""
+                }`}
+                style={{
+                  transform: isFlipped ? 'rotateY(180deg)' : 'rotateY(0)',
+                  transformStyle: 'preserve-3d',
+                }}
               >
-                <div className="text-xl">
-                  <p className="text-xs text-muted-foreground mb-4 uppercase tracking-wider">
-                    {isFlipped ? "Answer" : "Question"} • {currentCard.category}
-                  </p>
-                  <LatexRenderer content={isFlipped ? currentCard.back : currentCard.front} />
-                  <p className="text-xs text-muted-foreground mt-6">
+                <div 
+                  className="text-xl w-full"
+                  style={{
+                    transform: isFlipped ? 'rotateY(180deg)' : 'rotateY(0)',
+                  }}
+                >
+                  <div className="flex items-center justify-center gap-2 mb-4">
+                    <span className={`text-xs px-3 py-1 rounded-full ${
+                      currentCard.category === "Math" ? "bg-blue-500/20 text-blue-500" :
+                      currentCard.category === "Physics" ? "bg-orange-500/20 text-orange-500" :
+                      currentCard.category === "Chemistry" ? "bg-cyan-500/20 text-cyan-500" :
+                      "bg-green-500/20 text-green-500"
+                    }`}>
+                      {currentCard.category}
+                    </span>
+                    <span className="text-xs text-muted-foreground uppercase tracking-wider">
+                      {isFlipped ? "Answer" : "Question"}
+                    </span>
+                  </div>
+                  <div className="min-h-[150px] flex items-center justify-center">
+                    <LatexRenderer content={isFlipped ? currentCard.back : currentCard.front} />
+                  </div>
+                  <p className="text-xs text-muted-foreground mt-6 animate-pulse">
                     Click to {isFlipped ? "see question" : "reveal answer"}
                   </p>
                 </div>
@@ -179,30 +349,51 @@ const Flashcards = () => {
 
             {/* Controls */}
             <div className="flex items-center justify-center gap-4 mt-6">
-              <Button variant="outline" size="icon" onClick={handlePrev}>
+              <Button variant="outline" size="icon" onClick={handlePrev} className="hover:scale-110 transition-transform">
                 <ChevronLeft className="w-5 h-5" />
               </Button>
-              <Button variant="outline" onClick={handleShuffle}>
+              <Button variant="outline" onClick={handleShuffle} className="hover:scale-105 transition-transform">
                 <Shuffle className="w-4 h-4 mr-2" /> Shuffle
               </Button>
-              <Button variant="outline" size="icon" onClick={handleNext}>
+              <Button variant="outline" size="icon" onClick={handleNext} className="hover:scale-110 transition-transform">
                 <ChevronRight className="w-5 h-5" />
               </Button>
             </div>
 
             {/* Know/Don't Know buttons */}
             <div className="flex items-center justify-center gap-4 mt-4">
-              <Button variant="outline" className="text-red-500 border-red-500/50 hover:bg-red-500/10" onClick={handleDontKnow}>
-                <X className="w-4 h-4 mr-2" /> Don't Know
+              <Button 
+                variant="outline" 
+                className="text-red-500 border-red-500/50 hover:bg-red-500/10 hover:scale-105 transition-all" 
+                onClick={handleDontKnow}
+              >
+                <X className="w-4 h-4 mr-2" /> Need Review
               </Button>
-              <Button variant="outline" className="text-green-500 border-green-500/50 hover:bg-green-500/10" onClick={handleKnow}>
-                <Check className="w-4 h-4 mr-2" /> Know It
+              <Button 
+                variant="outline" 
+                className="text-green-500 border-green-500/50 hover:bg-green-500/10 hover:scale-105 transition-all" 
+                onClick={handleKnow}
+              >
+                <Check className="w-4 h-4 mr-2" /> Got It!
+              </Button>
+            </div>
+
+            <div className="text-center mt-4">
+              <Button variant="ghost" size="sm" onClick={resetScore} className="text-muted-foreground hover:text-foreground">
+                <RotateCcw className="w-4 h-4 mr-1" /> Reset Progress
               </Button>
             </div>
           </div>
         ) : (
-          <Card className="p-12 text-center">
-            <p className="text-muted-foreground">No flashcards in this category</p>
+          <Card className="p-12 text-center animate-fade-in">
+            <Sparkles className="w-16 h-16 text-primary mx-auto mb-4 animate-bounce" />
+            <h3 className="text-xl font-bold text-foreground mb-2">All Cards Mastered!</h3>
+            <p className="text-muted-foreground mb-4">
+              You've completed all {selectedCategory === "All" ? "" : selectedCategory + " "}flashcards!
+            </p>
+            <Button onClick={resetScore}>
+              <RotateCcw className="w-4 h-4 mr-2" /> Start Over
+            </Button>
           </Card>
         )}
       </div>
