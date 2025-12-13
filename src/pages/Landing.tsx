@@ -129,38 +129,38 @@ const Landing = () => {
       {/* Stats Section */}
       <section className="max-w-7xl mx-auto px-6 py-12">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
-          <div className="text-center">
-            <div className="text-3xl md:text-4xl font-bold text-primary mb-1">
+          <div className="text-center float-animation" style={{ animationDelay: "0s" }}>
+            <div className="text-3xl md:text-4xl font-bold text-primary mb-1 stat-glow">
               #1
             </div>
             <div className="text-xs text-muted-foreground uppercase tracking-wider">Students' Choice</div>
           </div>
-          <div className="text-center">
-            <div className="text-3xl md:text-4xl font-bold text-primary mb-1">
+          <div className="text-center float-animation" style={{ animationDelay: "0.2s" }}>
+            <div className="text-3xl md:text-4xl font-bold text-primary mb-1 stat-glow">
               9+
             </div>
             <div className="text-xs text-muted-foreground uppercase tracking-wider">Olympiads</div>
           </div>
-          <div className="text-center">
-            <div className="text-3xl md:text-4xl font-bold text-primary mb-1">
+          <div className="text-center float-animation" style={{ animationDelay: "0.4s" }}>
+            <div className="text-3xl md:text-4xl font-bold text-primary mb-1 stat-glow">
               100%
             </div>
             <div className="text-xs text-muted-foreground uppercase tracking-wider">Free Forever</div>
           </div>
-          <div className="text-center">
-            <div className="text-3xl md:text-4xl font-bold text-primary mb-1">
+          <div className="text-center float-animation" style={{ animationDelay: "0.6s" }}>
+            <div className="text-3xl md:text-4xl font-bold text-primary mb-1 stat-glow">
               12,000+
             </div>
             <div className="text-xs text-muted-foreground uppercase tracking-wider">Practice Questions</div>
           </div>
-          <div className="text-center">
-            <div className="text-3xl md:text-4xl font-bold text-primary mb-1">
+          <div className="text-center float-animation" style={{ animationDelay: "0.8s" }}>
+            <div className="text-3xl md:text-4xl font-bold text-primary mb-1 stat-glow">
               {stats.total_problems_solved.toLocaleString()}+
             </div>
             <div className="text-xs text-muted-foreground uppercase tracking-wider">Problems Solved</div>
           </div>
-          <div className="text-center">
-            <div className="text-3xl md:text-4xl font-bold text-primary mb-1">
+          <div className="text-center float-animation" style={{ animationDelay: "1s" }}>
+            <div className="text-3xl md:text-4xl font-bold text-primary mb-1 stat-glow">
               {stats.total_users.toLocaleString()}+
             </div>
             <div className="text-xs text-muted-foreground uppercase tracking-wider">Happy Learners</div>
@@ -212,33 +212,37 @@ const Landing = () => {
                 <h3 className="text-lg font-bold text-foreground mb-4">Mathematics</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                   <Link to="/contest/amc8">
-                    <Card className="p-4 hover:border-primary transition-all cursor-pointer border-border bg-card">
-                      <div className="flex items-center gap-3">
-                        <Calculator className="w-5 h-5 text-primary flex-shrink-0" />
+                    <Card className="olympiad-card p-4 cursor-pointer border-border bg-card relative overflow-hidden">
+                      <div className="shimmer-bg absolute inset-0" />
+                      <div className="flex items-center gap-3 relative z-10">
+                        <Calculator className="w-5 h-5 text-primary flex-shrink-0 glow-icon" />
                         <h4 className="font-semibold text-foreground text-sm">AMC 8</h4>
                       </div>
                     </Card>
                   </Link>
                   <Link to="/contest/amc10">
-                    <Card className="p-4 hover:border-primary transition-all cursor-pointer border-border bg-card">
-                      <div className="flex items-center gap-3">
-                        <Calculator className="w-5 h-5 text-primary flex-shrink-0" />
+                    <Card className="olympiad-card p-4 cursor-pointer border-border bg-card relative overflow-hidden" style={{ animationDelay: "0.5s" }}>
+                      <div className="shimmer-bg absolute inset-0" />
+                      <div className="flex items-center gap-3 relative z-10">
+                        <Calculator className="w-5 h-5 text-primary flex-shrink-0 glow-icon" />
                         <h4 className="font-semibold text-foreground text-sm">AMC 10</h4>
                       </div>
                     </Card>
                   </Link>
                   <Link to="/contest/amc12">
-                    <Card className="p-4 hover:border-primary transition-all cursor-pointer border-border bg-card">
-                      <div className="flex items-center gap-3">
-                        <Calculator className="w-5 h-5 text-primary flex-shrink-0" />
+                    <Card className="olympiad-card p-4 cursor-pointer border-border bg-card relative overflow-hidden" style={{ animationDelay: "1s" }}>
+                      <div className="shimmer-bg absolute inset-0" />
+                      <div className="flex items-center gap-3 relative z-10">
+                        <Calculator className="w-5 h-5 text-primary flex-shrink-0 glow-icon" />
                         <h4 className="font-semibold text-foreground text-sm">AMC 12</h4>
                       </div>
                     </Card>
                   </Link>
                   <Link to="/contest/aime">
-                    <Card className="p-4 hover:border-primary transition-all cursor-pointer border-border bg-card">
-                      <div className="flex items-center gap-3">
-                        <Brain className="w-5 h-5 text-primary flex-shrink-0" />
+                    <Card className="olympiad-card p-4 cursor-pointer border-border bg-card relative overflow-hidden" style={{ animationDelay: "1.5s" }}>
+                      <div className="shimmer-bg absolute inset-0" />
+                      <div className="flex items-center gap-3 relative z-10">
+                        <Brain className="w-5 h-5 text-primary flex-shrink-0 glow-icon" />
                         <h4 className="font-semibold text-foreground text-sm">AIME</h4>
                       </div>
                     </Card>
@@ -254,17 +258,19 @@ const Landing = () => {
                 <h3 className="text-lg font-bold text-foreground mb-4">Physics</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                   <Link to="/contest/uspho">
-                    <Card className="p-4 hover:border-primary transition-all cursor-pointer border-border bg-card">
-                      <div className="flex items-center gap-3">
-                        <Atom className="w-5 h-5 text-primary flex-shrink-0" />
+                    <Card className="olympiad-card p-4 cursor-pointer border-border bg-card relative overflow-hidden">
+                      <div className="shimmer-bg absolute inset-0" />
+                      <div className="flex items-center gap-3 relative z-10">
+                        <Atom className="w-5 h-5 text-primary flex-shrink-0 glow-icon" />
                         <h4 className="font-semibold text-foreground text-sm">USAPhO</h4>
                       </div>
                     </Card>
                   </Link>
                   <Link to="/contest/sciencebowl">
-                    <Card className="p-4 hover:border-primary transition-all cursor-pointer border-border bg-card">
-                      <div className="flex items-center gap-3">
-                        <Sparkles className="w-5 h-5 text-primary flex-shrink-0" />
+                    <Card className="olympiad-card p-4 cursor-pointer border-border bg-card relative overflow-hidden" style={{ animationDelay: "0.5s" }}>
+                      <div className="shimmer-bg absolute inset-0" />
+                      <div className="flex items-center gap-3 relative z-10">
+                        <Sparkles className="w-5 h-5 text-primary flex-shrink-0 glow-icon" />
                         <h4 className="font-semibold text-foreground text-sm">Science Bowl</h4>
                       </div>
                     </Card>
@@ -280,17 +286,19 @@ const Landing = () => {
                 <h3 className="text-lg font-bold text-foreground mb-4">Biology</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                   <Link to="/contest/usabo">
-                    <Card className="p-4 hover:border-primary transition-all cursor-pointer border-border bg-card">
-                      <div className="flex items-center gap-3">
-                        <Dna className="w-5 h-5 text-primary flex-shrink-0" />
+                    <Card className="olympiad-card p-4 cursor-pointer border-border bg-card relative overflow-hidden">
+                      <div className="shimmer-bg absolute inset-0" />
+                      <div className="flex items-center gap-3 relative z-10">
+                        <Dna className="w-5 h-5 text-primary flex-shrink-0 glow-icon" />
                         <h4 className="font-semibold text-foreground text-sm">USABO</h4>
                       </div>
                     </Card>
                   </Link>
                   <Link to="/contest/sciencebee">
-                    <Card className="p-4 hover:border-primary transition-all cursor-pointer border-border bg-card">
-                      <div className="flex items-center gap-3">
-                        <Sparkles className="w-5 h-5 text-primary flex-shrink-0" />
+                    <Card className="olympiad-card p-4 cursor-pointer border-border bg-card relative overflow-hidden" style={{ animationDelay: "0.5s" }}>
+                      <div className="shimmer-bg absolute inset-0" />
+                      <div className="flex items-center gap-3 relative z-10">
+                        <Sparkles className="w-5 h-5 text-primary flex-shrink-0 glow-icon" />
                         <h4 className="font-semibold text-foreground text-sm">Science Bee</h4>
                       </div>
                     </Card>
@@ -306,9 +314,10 @@ const Landing = () => {
                 <h3 className="text-lg font-bold text-foreground mb-4">Chemistry</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                   <Link to="/contest/usnco">
-                    <Card className="p-4 hover:border-primary transition-all cursor-pointer border-border bg-card">
-                      <div className="flex items-center gap-3">
-                        <Beaker className="w-5 h-5 text-primary flex-shrink-0" />
+                    <Card className="olympiad-card p-4 cursor-pointer border-border bg-card relative overflow-hidden">
+                      <div className="shimmer-bg absolute inset-0" />
+                      <div className="flex items-center gap-3 relative z-10">
+                        <Beaker className="w-5 h-5 text-primary flex-shrink-0 glow-icon" />
                         <h4 className="font-semibold text-foreground text-sm">USNCO</h4>
                       </div>
                     </Card>

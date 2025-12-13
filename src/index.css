@@ -54,6 +54,7 @@ All colors MUST be HSL.
     --shadow-medium: 0 4px 6px -1px hsl(0 0% 0% / 0.1);
     --shadow-glow: 0 0 20px hsl(245 94% 64% / 0.2);
     --shadow-xl: 0 20px 25px -5px hsl(0 0% 0% / 0.1);
+    --shadow-flicker: 0 0 15px hsl(245 94% 64% / 0.4), 0 0 30px hsl(253 94% 74% / 0.2);
     
     --transition-smooth: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   }
@@ -103,6 +104,7 @@ All colors MUST be HSL.
     --shadow-medium: 0 4px 6px -1px hsl(0 0% 0% / 0.3);
     --shadow-glow: 0 0 20px hsl(245 94% 64% / 0.3);
     --shadow-xl: 0 20px 25px -5px hsl(0 0% 0% / 0.3);
+    --shadow-flicker: 0 0 15px hsl(245 94% 64% / 0.5), 0 0 30px hsl(253 94% 74% / 0.3);
   }
 }
 
@@ -118,4 +120,88 @@ All colors MUST be HSL.
   #lovable-badge {
     display: none !important;
   }
+}
+
+/* Flicker animation for olympiad cards */
+@keyframes flicker {
+  0%, 100% {
+    box-shadow: 0 0 5px hsl(245 94% 64% / 0.3), 0 0 10px hsl(253 94% 74% / 0.2);
+    border-color: hsl(245 94% 64% / 0.3);
+  }
+  25% {
+    box-shadow: 0 0 15px hsl(245 94% 64% / 0.5), 0 0 25px hsl(253 94% 74% / 0.3);
+    border-color: hsl(245 94% 64% / 0.6);
+  }
+  50% {
+    box-shadow: 0 0 8px hsl(245 94% 64% / 0.4), 0 0 15px hsl(253 94% 74% / 0.25);
+    border-color: hsl(245 94% 64% / 0.4);
+  }
+  75% {
+    box-shadow: 0 0 20px hsl(245 94% 64% / 0.6), 0 0 35px hsl(253 94% 74% / 0.4);
+    border-color: hsl(245 94% 64% / 0.7);
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.olympiad-card {
+  animation: flicker 3s ease-in-out infinite;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.olympiad-card:hover {
+  animation: none;
+  box-shadow: 0 0 25px hsl(245 94% 64% / 0.6), 0 0 50px hsl(253 94% 74% / 0.4);
+  border-color: hsl(245 94% 64%);
+  transform: translateY(-2px) scale(1.02);
+}
+
+.glow-icon {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+.shimmer-bg {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    hsl(245 94% 64% / 0.1),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+}
+
+.float-animation {
+  animation: float 3s ease-in-out infinite;
+}
+
+.stat-glow {
+  text-shadow: 0 0 10px hsl(245 94% 64% / 0.5);
 }
