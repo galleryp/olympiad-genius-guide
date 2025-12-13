@@ -1,7 +1,10 @@
 import { Link, useNavigate } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Trophy, Target, Brain, TrendingUp, ArrowLeft, LogOut, FileText, Calendar, Layers, BarChart3 } from "lucide-react";
+import { 
+  Trophy, Target, Brain, TrendingUp, ArrowLeft, LogOut, FileText, Calendar, Layers, BarChart3,
+  Calculator, Award, Zap, Atom, Beaker, Microscope, FlaskConical, Rocket, Star
+} from "lucide-react";
 import { getProblemCount } from "@/data/problems";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
@@ -12,64 +15,73 @@ const olympiads = [
     id: "amc8",
     name: "AMC 8",
     description: "Middle school mathematics competition",
-    icon: Trophy,
-    color: "from-primary to-primary-glow",
+    icon: Calculator,
+    color: "from-blue-500 to-blue-400",
+    bgColor: "bg-blue-500",
   },
   {
     id: "amc10",
     name: "AMC 10",
     description: "High school mathematics (grades 10 and below)",
-    icon: Target,
-    color: "from-accent to-accent-glow",
+    icon: Award,
+    color: "from-purple-500 to-purple-400",
+    bgColor: "bg-purple-500",
   },
   {
     id: "amc12",
     name: "AMC 12",
     description: "High school mathematics (all grades)",
-    icon: Brain,
-    color: "from-primary to-primary-glow",
+    icon: Trophy,
+    color: "from-amber-500 to-amber-400",
+    bgColor: "bg-amber-500",
   },
   {
     id: "aime",
     name: "AIME",
     description: "American Invitational Mathematics Examination",
-    icon: TrendingUp,
-    color: "from-accent to-accent-glow",
+    icon: Star,
+    color: "from-red-500 to-red-400",
+    bgColor: "bg-red-500",
   },
   {
     id: "uspho",
     name: "USAPhO",
     description: "USA Physics Olympiad",
-    icon: Brain,
-    color: "from-primary to-primary-glow",
+    icon: Rocket,
+    color: "from-cyan-500 to-cyan-400",
+    bgColor: "bg-cyan-500",
   },
   {
     id: "sciencebowl",
     name: "Science Bowl",
     description: "National Science Bowl competition",
-    icon: Trophy,
-    color: "from-accent to-accent-glow",
+    icon: Zap,
+    color: "from-green-500 to-green-400",
+    bgColor: "bg-green-500",
   },
   {
     id: "sciencebee",
     name: "Science Bee",
     description: "International Science Bee competition",
     icon: Target,
-    color: "from-primary to-primary-glow",
+    color: "from-orange-500 to-orange-400",
+    bgColor: "bg-orange-500",
   },
   {
     id: "usabo",
     name: "USABO",
     description: "USA Biology Olympiad",
-    icon: Brain,
-    color: "from-accent to-accent-glow",
+    icon: Microscope,
+    color: "from-emerald-500 to-emerald-400",
+    bgColor: "bg-emerald-500",
   },
   {
     id: "usnco",
     name: "USNCO",
     description: "USA National Chemistry Olympiad",
-    icon: TrendingUp,
-    color: "from-primary to-primary-glow",
+    icon: FlaskConical,
+    color: "from-pink-500 to-pink-400",
+    bgColor: "bg-pink-500",
   },
 ];
 
@@ -228,15 +240,24 @@ const Dashboard = () => {
       {/* Olympiads Grid */}
       <div className="max-w-4xl mx-auto px-6 mt-8">
         <h2 className="text-2xl font-bold text-foreground mb-4">Choose Your Olympiad</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {olympiads.map((olympiad) => {
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {olympiads.map((olympiad, index) => {
             const Icon = olympiad.icon;
             return (
               <Link key={olympiad.id} to={`/contest/${olympiad.id}`}>
-                <Card className="p-6 hover:shadow-glow transition-all duration-300 cursor-pointer group bg-card border-border">
-                  <div className="flex items-start gap-4">
-                    <div className={`p-3 rounded-xl bg-gradient-to-br ${olympiad.color} shadow-soft`}>
-                      <Icon className="w-6 h-6 text-white" />
+                <Card 
+                  className="p-6 hover:shadow-glow transition-all duration-300 cursor-pointer group bg-card border-border animate-fade-in relative overflow-hidden"
+                  style={{ animationDelay: `${index * 100}ms` }}
+                >
+                  {/* Flicker overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent animate-shimmer pointer-events-none" />
+                  
+                  <div className="flex items-start gap-4 relative z-10">
+                    <div 
+                      className={`p-3 rounded-xl bg-gradient-to-br ${olympiad.color} shadow-lg animate-flicker`}
+                      style={{ animationDelay: `${index * 200}ms` }}
+                    >
+                      <Icon className="w-6 h-6 text-white drop-shadow-lg" />
                     </div>
                     <div className="flex-1">
                       <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">
