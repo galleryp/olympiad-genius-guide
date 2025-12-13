@@ -3,10 +3,9 @@ import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
-import { Trophy, Mail, Lock, User, ArrowRight, Sparkles } from "lucide-react";
+import { Trophy } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
-import { LoadingSpinner } from "@/components/ui/loading-spinner";
 
 const Auth = () => {
   const [isLogin, setIsLogin] = useState(true);
@@ -14,16 +13,15 @@ const Auth = () => {
   const [password, setPassword] = useState("");
   const [fullName, setFullName] = useState("");
   const [loading, setLoading] = useState(false);
-  const [checkingSession, setCheckingSession] = useState(true);
   const { toast } = useToast();
   const navigate = useNavigate();
 
   useEffect(() => {
+    // Check if user is already logged in
     supabase.auth.getSession().then(({ data: { session } }) => {
       if (session) {
         navigate("/dashboard");
       }
-      setCheckingSession(false);
     });
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
@@ -34,6 +32,7 @@ const Auth = () => {
 
     return () => subscription.unsubscribe();
   }, [navigate]);
+
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -49,7 +48,7 @@ const Auth = () => {
         if (error) throw error;
 
         toast({
-          title: "Welcome back! 🎉",
+          title: "Welcome back!",
           description: "You've successfully signed in.",
         });
       } else {
@@ -67,7 +66,7 @@ const Auth = () => {
         if (error) throw error;
 
         toast({
-          title: "Account created! 🚀",
+          title: "Account created!",
           description: "Welcome to OlympiadOS!",
         });
       }
@@ -82,124 +81,80 @@ const Auth = () => {
     }
   };
 
-  if (checkingSession) {
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <LoadingSpinner size="lg" />
-      </div>
-    );
-  }
-
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-6 relative overflow-hidden">
-      {/* Background Effects */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl animate-pulse-slow" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent/10 rounded-full blur-3xl animate-pulse-slow" style={{ animationDelay: "1s" }} />
-      </div>
-
+    <div className="min-h-screen bg-background flex items-center justify-center p-6">
       <div className="w-full max-w-md">
-        <Link to="/" className="flex items-center justify-center gap-3 mb-10 group">
-          <div className="p-3 rounded-2xl bg-gradient-to-br from-primary to-primary-glow group-hover:shadow-glow transition-all duration-300">
-            <Trophy className="w-7 h-7 text-primary-foreground" />
-          </div>
+        <Link to="/" className="flex items-center justify-center gap-2 mb-8">
+          <Trophy className="w-10 h-10 text-primary" />
           <h1 className="text-3xl font-bold text-foreground">OlympiadOS</h1>
         </Link>
 
-        <Card className="p-8 shadow-xl bg-card/80 backdrop-blur-sm border-border/50">
+        <Card className="p-8 shadow-lg bg-card border-border">
           <div className="text-center mb-8">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-primary/10 rounded-full mb-4">
-              <Sparkles className="w-4 h-4 text-primary" />
-              <span className="text-xs font-semibold text-primary">100% Free</span>
-            </div>
-            <h2 className="text-2xl font-bold text-foreground mb-2">
-              {isLogin ? "Welcome Back" : "Create Account"}
+            <h2 className="text-3xl font-bold text-foreground mb-2">
+              {isLogin ? "Welcome Back" : "Get Started"}
             </h2>
-            <p className="text-muted-foreground text-sm">
-              {isLogin ? "Sign in to continue your learning journey" : "Start practicing olympiad problems for free"}
+            <p className="text-muted-foreground">
+              {isLogin ? "Sign in to continue your learning" : "Create an account to start practicing"}
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form onSubmit={handleSubmit} className="space-y-4">
             {!isLogin && (
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-foreground">Full Name</label>
-                <div className="relative">
-                  <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
-                  <Input
-                    type="text"
-                    placeholder="John Doe"
-                    value={fullName}
-                    onChange={(e) => setFullName(e.target.value)}
-                    required={!isLogin}
-                    className="pl-10 h-12 bg-background/50 border-border focus:border-primary transition-colors"
-                  />
-                </div>
+              <div>
+                <label className="text-sm font-medium text-foreground mb-2 block">Full Name</label>
+                <Input
+                  type="text"
+                  placeholder="John Doe"
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  required={!isLogin}
+                  className="bg-background"
+                />
               </div>
             )}
             
-            <div className="space-y-2">
-              <label className="text-sm font-medium text-foreground">Email</label>
-              <div className="relative">
-                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
-                <Input
-                  type="email"
-                  placeholder="you@example.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                  className="pl-10 h-12 bg-background/50 border-border focus:border-primary transition-colors"
-                />
-              </div>
+            <div>
+              <label className="text-sm font-medium text-foreground mb-2 block">Email</label>
+              <Input
+                type="email"
+                placeholder="you@example.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                className="bg-background"
+              />
             </div>
 
-            <div className="space-y-2">
-              <label className="text-sm font-medium text-foreground">Password</label>
-              <div className="relative">
-                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
-                <Input
-                  type="password"
-                  placeholder="••••••••"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
-                  minLength={6}
-                  className="pl-10 h-12 bg-background/50 border-border focus:border-primary transition-colors"
-                />
-              </div>
+            <div>
+              <label className="text-sm font-medium text-foreground mb-2 block">Password</label>
+              <Input
+                type="password"
+                placeholder="••••••••"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                minLength={6}
+                className="bg-background"
+              />
             </div>
 
-            <Button 
-              type="submit" 
-              className="w-full h-12 bg-gradient-to-r from-primary to-primary-glow text-primary-foreground font-semibold shadow-lg hover:shadow-glow hover:scale-[1.02] transition-all duration-300" 
-              disabled={loading}
-            >
-              {loading ? (
-                <LoadingSpinner size="sm" className="border-primary-foreground/30 border-t-primary-foreground" />
-              ) : (
-                <>
-                  {isLogin ? "Sign In" : "Create Account"}
-                  <ArrowRight className="w-5 h-5 ml-2" />
-                </>
-              )}
+            <Button type="submit" className="w-full" size="lg" disabled={loading}>
+              {loading ? "Loading..." : isLogin ? "Sign In" : "Create Account"}
             </Button>
           </form>
 
           <div className="mt-6 text-center">
             <button
               onClick={() => setIsLogin(!isLogin)}
-              className="text-sm text-muted-foreground hover:text-primary transition-colors"
+              className="text-sm text-primary hover:underline"
             >
-              {isLogin ? (
-                <>Don't have an account? <span className="font-semibold text-primary">Sign up free</span></>
-              ) : (
-                <>Already have an account? <span className="font-semibold text-primary">Sign in</span></>
-              )}
+              {isLogin ? "Don't have an account? Sign up" : "Already have an account? Sign in"}
             </button>
           </div>
         </Card>
 
-        <p className="text-center text-xs text-muted-foreground mt-6">
+        <p className="text-center text-sm text-muted-foreground mt-6">
           By continuing, you agree to our Terms of Service and Privacy Policy
         </p>
       </div>
