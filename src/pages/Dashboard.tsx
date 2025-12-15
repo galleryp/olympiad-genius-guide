@@ -246,25 +246,21 @@ const Dashboard = () => {
             return (
               <Link key={olympiad.id} to={`/contest/${olympiad.id}`}>
                 <Card 
-                  className="p-6 hover:shadow-glow transition-all duration-300 cursor-pointer group bg-card border-border animate-fade-in relative overflow-hidden"
-                  style={{ animationDelay: `${index * 100}ms` }}
+                  className="olympiad-card p-6 hover:shadow-glow transition-all duration-300 cursor-pointer group bg-card border-border relative overflow-hidden"
+                  style={{ animationDelay: `${index * 0.5}s` }}
                 >
-                  {/* Flicker overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent animate-shimmer pointer-events-none" />
-                  
                   <div className="flex items-start gap-4 relative z-10">
                     <div 
-                      className={`p-3 rounded-xl bg-gradient-to-br ${olympiad.color} shadow-lg animate-flicker`}
-                      style={{ animationDelay: `${index * 200}ms` }}
+                      className={`p-3 rounded-xl bg-gradient-to-br ${olympiad.color} shadow-lg`}
                     >
-                      <Icon className="w-6 h-6 text-white drop-shadow-lg" />
+                      <Icon className="w-6 h-6 text-white" />
                     </div>
                     <div className="flex-1">
                       <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">
                         {olympiad.name}
                       </h3>
                       <p className="text-sm text-muted-foreground mt-1">{olympiad.description}</p>
-                      <div className="mt-3 text-xs text-muted-foreground">
+                      <div className="mt-3 text-xs text-primary font-medium">
                         {getProblemCount(olympiad.id)} problems available
                       </div>
                     </div>
