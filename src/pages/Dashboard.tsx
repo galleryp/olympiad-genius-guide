@@ -225,7 +225,7 @@ const Dashboard = () => {
                 <div className="text-sm text-muted-foreground mt-1">Problems Viewed</div>
               </div>
               <div>
-                <div className="text-3xl font-bold text-accent">{stats.accuracy}%</div>
+                <div className="text-3xl font-bold text-primary">{stats.accuracy}%</div>
                 <div className="text-sm text-muted-foreground mt-1">Accuracy</div>
               </div>
               <div>
@@ -246,10 +246,9 @@ const Dashboard = () => {
             return (
               <Link key={olympiad.id} to={`/contest/${olympiad.id}`}>
                 <Card 
-                  className="olympiad-card p-6 hover:shadow-glow transition-all duration-300 cursor-pointer group bg-card border-border relative overflow-hidden"
-                  style={{ animationDelay: `${index * 0.5}s` }}
+                  className="p-6 hover:shadow-lg transition-all duration-300 cursor-pointer group bg-card border-border"
                 >
-                  <div className="flex items-start gap-4 relative z-10">
+                  <div className="flex items-start gap-4">
                     <div 
                       className={`p-3 rounded-xl bg-gradient-to-br ${olympiad.color} shadow-lg`}
                     >
