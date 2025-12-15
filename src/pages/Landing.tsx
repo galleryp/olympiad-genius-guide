@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Trophy, Users, BookOpen, Sparkles, ArrowRight, Calculator, Atom, Dna, Beaker, Brain, FileText, Calendar, Layers, BarChart3 } from "lucide-react";
+import { Trophy, Users, BookOpen, Sparkles, ArrowRight, FileText, Calendar, Layers, BarChart3 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -214,43 +214,23 @@ const Landing = () => {
                 <h3 className="text-lg font-bold text-foreground mb-4">Mathematics</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                   <Link to="/contest/amc8">
-                    <Card className="olympiad-card p-4 cursor-pointer border-blue-300 bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-950 dark:to-blue-900 dark:border-blue-700 relative overflow-hidden shadow-sm hover:shadow-lg transition-all">
-                      <div className="flex items-center gap-3 relative z-10">
-                        <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center shadow-md">
-                          <Calculator className="w-4 h-4 text-white" />
-                        </div>
-                        <h4 className="font-semibold text-blue-900 dark:text-blue-100 text-sm">AMC 8</h4>
-                      </div>
+                    <Card className="p-4 cursor-pointer border-blue-300 bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-950 dark:to-blue-900 dark:border-blue-700 shadow-sm hover:shadow-lg transition-all">
+                      <h4 className="font-semibold text-blue-900 dark:text-blue-100 text-sm">AMC 8</h4>
                     </Card>
                   </Link>
                   <Link to="/contest/amc10">
-                    <Card className="olympiad-card p-4 cursor-pointer border-purple-300 bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-950 dark:to-purple-900 dark:border-purple-700 relative overflow-hidden shadow-sm hover:shadow-lg transition-all" style={{ animationDelay: "0.5s" }}>
-                      <div className="flex items-center gap-3 relative z-10">
-                        <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center shadow-md">
-                          <Calculator className="w-4 h-4 text-white" />
-                        </div>
-                        <h4 className="font-semibold text-purple-900 dark:text-purple-100 text-sm">AMC 10</h4>
-                      </div>
+                    <Card className="p-4 cursor-pointer border-purple-300 bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-950 dark:to-purple-900 dark:border-purple-700 shadow-sm hover:shadow-lg transition-all">
+                      <h4 className="font-semibold text-purple-900 dark:text-purple-100 text-sm">AMC 10</h4>
                     </Card>
                   </Link>
                   <Link to="/contest/amc12">
-                    <Card className="olympiad-card p-4 cursor-pointer border-amber-300 bg-gradient-to-br from-amber-50 to-amber-100 dark:from-amber-950 dark:to-amber-900 dark:border-amber-700 relative overflow-hidden shadow-sm hover:shadow-lg transition-all" style={{ animationDelay: "1s" }}>
-                      <div className="flex items-center gap-3 relative z-10">
-                        <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center shadow-md">
-                          <Calculator className="w-4 h-4 text-white" />
-                        </div>
-                        <h4 className="font-semibold text-amber-900 dark:text-amber-100 text-sm">AMC 12</h4>
-                      </div>
+                    <Card className="p-4 cursor-pointer border-amber-300 bg-gradient-to-br from-amber-50 to-amber-100 dark:from-amber-950 dark:to-amber-900 dark:border-amber-700 shadow-sm hover:shadow-lg transition-all">
+                      <h4 className="font-semibold text-amber-900 dark:text-amber-100 text-sm">AMC 12</h4>
                     </Card>
                   </Link>
                   <Link to="/contest/aime">
-                    <Card className="olympiad-card p-4 cursor-pointer border-red-300 bg-gradient-to-br from-red-50 to-red-100 dark:from-red-950 dark:to-red-900 dark:border-red-700 relative overflow-hidden shadow-sm hover:shadow-lg transition-all" style={{ animationDelay: "1.5s" }}>
-                      <div className="flex items-center gap-3 relative z-10">
-                        <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-red-500 to-red-600 flex items-center justify-center shadow-md">
-                          <Brain className="w-4 h-4 text-white" />
-                        </div>
-                        <h4 className="font-semibold text-red-900 dark:text-red-100 text-sm">AIME</h4>
-                      </div>
+                    <Card className="p-4 cursor-pointer border-red-300 bg-gradient-to-br from-red-50 to-red-100 dark:from-red-950 dark:to-red-900 dark:border-red-700 shadow-sm hover:shadow-lg transition-all">
+                      <h4 className="font-semibold text-red-900 dark:text-red-100 text-sm">AIME</h4>
                     </Card>
                   </Link>
                 </div>
@@ -264,23 +244,13 @@ const Landing = () => {
                 <h3 className="text-lg font-bold text-foreground mb-4">Physics</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                   <Link to="/contest/uspho">
-                    <Card className="olympiad-card p-4 cursor-pointer border-cyan-300 bg-gradient-to-br from-cyan-50 to-cyan-100 dark:from-cyan-950 dark:to-cyan-900 dark:border-cyan-700 relative overflow-hidden shadow-sm hover:shadow-lg transition-all">
-                      <div className="flex items-center gap-3 relative z-10">
-                        <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-cyan-600 flex items-center justify-center shadow-md">
-                          <Atom className="w-4 h-4 text-white" />
-                        </div>
-                        <h4 className="font-semibold text-cyan-900 dark:text-cyan-100 text-sm">USAPhO</h4>
-                      </div>
+                    <Card className="p-4 cursor-pointer border-cyan-300 bg-gradient-to-br from-cyan-50 to-cyan-100 dark:from-cyan-950 dark:to-cyan-900 dark:border-cyan-700 shadow-sm hover:shadow-lg transition-all">
+                      <h4 className="font-semibold text-cyan-900 dark:text-cyan-100 text-sm">USAPhO</h4>
                     </Card>
                   </Link>
                   <Link to="/contest/sciencebowl">
-                    <Card className="olympiad-card p-4 cursor-pointer border-teal-300 bg-gradient-to-br from-teal-50 to-teal-100 dark:from-teal-950 dark:to-teal-900 dark:border-teal-700 relative overflow-hidden shadow-sm hover:shadow-lg transition-all" style={{ animationDelay: "0.5s" }}>
-                      <div className="flex items-center gap-3 relative z-10">
-                        <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-teal-500 to-teal-600 flex items-center justify-center shadow-md">
-                          <Sparkles className="w-4 h-4 text-white" />
-                        </div>
-                        <h4 className="font-semibold text-teal-900 dark:text-teal-100 text-sm">Science Bowl</h4>
-                      </div>
+                    <Card className="p-4 cursor-pointer border-teal-300 bg-gradient-to-br from-teal-50 to-teal-100 dark:from-teal-950 dark:to-teal-900 dark:border-teal-700 shadow-sm hover:shadow-lg transition-all">
+                      <h4 className="font-semibold text-teal-900 dark:text-teal-100 text-sm">Science Bowl</h4>
                     </Card>
                   </Link>
                 </div>
@@ -294,23 +264,13 @@ const Landing = () => {
                 <h3 className="text-lg font-bold text-foreground mb-4">Biology</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                   <Link to="/contest/usabo">
-                    <Card className="olympiad-card p-4 cursor-pointer border-emerald-300 bg-gradient-to-br from-emerald-50 to-emerald-100 dark:from-emerald-950 dark:to-emerald-900 dark:border-emerald-700 relative overflow-hidden shadow-sm hover:shadow-lg transition-all">
-                      <div className="flex items-center gap-3 relative z-10">
-                        <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-emerald-600 flex items-center justify-center shadow-md">
-                          <Dna className="w-4 h-4 text-white" />
-                        </div>
-                        <h4 className="font-semibold text-emerald-900 dark:text-emerald-100 text-sm">USABO</h4>
-                      </div>
+                    <Card className="p-4 cursor-pointer border-emerald-300 bg-gradient-to-br from-emerald-50 to-emerald-100 dark:from-emerald-950 dark:to-emerald-900 dark:border-emerald-700 shadow-sm hover:shadow-lg transition-all">
+                      <h4 className="font-semibold text-emerald-900 dark:text-emerald-100 text-sm">USABO</h4>
                     </Card>
                   </Link>
                   <Link to="/contest/sciencebee">
-                    <Card className="olympiad-card p-4 cursor-pointer border-orange-300 bg-gradient-to-br from-orange-50 to-orange-100 dark:from-orange-950 dark:to-orange-900 dark:border-orange-700 relative overflow-hidden shadow-sm hover:shadow-lg transition-all" style={{ animationDelay: "0.5s" }}>
-                      <div className="flex items-center gap-3 relative z-10">
-                        <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center shadow-md">
-                          <Sparkles className="w-4 h-4 text-white" />
-                        </div>
-                        <h4 className="font-semibold text-orange-900 dark:text-orange-100 text-sm">Science Bee</h4>
-                      </div>
+                    <Card className="p-4 cursor-pointer border-orange-300 bg-gradient-to-br from-orange-50 to-orange-100 dark:from-orange-950 dark:to-orange-900 dark:border-orange-700 shadow-sm hover:shadow-lg transition-all">
+                      <h4 className="font-semibold text-orange-900 dark:text-orange-100 text-sm">Science Bee</h4>
                     </Card>
                   </Link>
                 </div>
@@ -324,13 +284,8 @@ const Landing = () => {
                 <h3 className="text-lg font-bold text-foreground mb-4">Chemistry</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                   <Link to="/contest/usnco">
-                    <Card className="olympiad-card p-4 cursor-pointer border-pink-300 bg-gradient-to-br from-pink-50 to-pink-100 dark:from-pink-950 dark:to-pink-900 dark:border-pink-700 relative overflow-hidden shadow-sm hover:shadow-lg transition-all">
-                      <div className="flex items-center gap-3 relative z-10">
-                        <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-pink-500 to-pink-600 flex items-center justify-center shadow-md">
-                          <Beaker className="w-4 h-4 text-white" />
-                        </div>
-                        <h4 className="font-semibold text-pink-900 dark:text-pink-100 text-sm">USNCO</h4>
-                      </div>
+                    <Card className="p-4 cursor-pointer border-pink-300 bg-gradient-to-br from-pink-50 to-pink-100 dark:from-pink-950 dark:to-pink-900 dark:border-pink-700 shadow-sm hover:shadow-lg transition-all">
+                      <h4 className="font-semibold text-pink-900 dark:text-pink-100 text-sm">USNCO</h4>
                     </Card>
                   </Link>
                 </div>
