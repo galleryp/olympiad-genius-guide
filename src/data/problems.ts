@@ -356,6 +356,89 @@ const scienceBeeTemplates = [
   }
 ];
 
+// Helper to generate problem-specific hints based on topic and problem
+const generateMathHints = (topic: string, problem: string, template: any): string[] => {
+  const topicHints: Record<string, string[]> = {
+    "Algebra": [
+      "Look for a pattern in the coefficients or exponents",
+      "Consider using Vieta's formulas if dealing with polynomial roots",
+      "Try substitution or factoring to simplify the expression"
+    ],
+    "Geometry": [
+      "Draw a diagram and label all known values",
+      "Look for similar triangles or congruent shapes",
+      "Consider using the Pythagorean theorem or area formulas"
+    ],
+    "Number Theory": [
+      "Start by finding the prime factorization",
+      "Use divisibility rules to narrow down possibilities",
+      "Consider modular arithmetic for remainder problems"
+    ],
+    "Combinatorics": [
+      "Identify if this is a permutation or combination problem",
+      "Consider using the stars and bars method for distribution problems",
+      "Think about whether order matters"
+    ],
+    "Probability": [
+      "Define the sample space and favorable outcomes",
+      "Consider complementary probability if direct calculation is hard",
+      "Check if events are independent or dependent"
+    ],
+    "Sequences": [
+      "Identify if the sequence is arithmetic or geometric",
+      "Write out the first few terms to spot the pattern",
+      "Use the formula aₙ = a₁ + (n-1)d for arithmetic sequences"
+    ],
+    "Logic": [
+      "Break down the problem into smaller logical steps",
+      "Consider proof by contradiction",
+      "Look for necessary vs sufficient conditions"
+    ],
+    "Polynomials": [
+      "Use Vieta's formulas to relate roots and coefficients",
+      "Consider the degree of the polynomial",
+      "Factor if possible to find roots"
+    ]
+  };
+  return topicHints[topic] || ["Read the problem carefully", "Identify the mathematical concept involved", "Work through step by step"];
+};
+
+const generatePhysicsHints = (topic: string): string[] => {
+  const topicHints: Record<string, string[]> = {
+    "Mechanics": [
+      "Draw a free body diagram showing all forces",
+      "Apply Newton's laws: F = ma",
+      "Use kinematic equations for motion problems"
+    ],
+    "Electricity": [
+      "Identify the circuit type: series or parallel",
+      "Apply Ohm's law: V = IR",
+      "Use Kirchhoff's laws for complex circuits"
+    ],
+    "Magnetism": [
+      "Use the right-hand rule for magnetic field direction",
+      "Apply F = qvB for force on moving charges",
+      "Consider Faraday's law for induction problems"
+    ],
+    "Waves": [
+      "Identify wave type: transverse or longitudinal",
+      "Use v = fλ to relate velocity, frequency, and wavelength",
+      "Consider superposition for interference problems"
+    ],
+    "Thermodynamics": [
+      "Identify the thermodynamic process type",
+      "Apply the first law: ΔU = Q - W",
+      "Use PV = nRT for ideal gas problems"
+    ],
+    "Optics": [
+      "Draw ray diagrams for lens/mirror problems",
+      "Use 1/f = 1/do + 1/di for lens equation",
+      "Apply Snell's law for refraction"
+    ]
+  };
+  return topicHints[topic] || ["Identify the relevant physics principle", "Write down known quantities and what you need to find", "Check that units are consistent"];
+};
+
 // Generate diverse problems for each olympiad
 const generateMathProblems = (olympiadId: string, count: number): Problem[] => {
   return Array.from({ length: count }, (_, i) => {
@@ -374,7 +457,7 @@ const generateMathProblems = (olympiadId: string, count: number): Problem[] => {
       problem: template.problem,
       choices: template.choices,
       answer: template.answer,
-      hints: ["Identify the key concept", "Apply the relevant formula", "Check your calculation"],
+      hints: generateMathHints(topic, template.problem, template),
       solution: template.solution,
       conceptTags: [topic.toLowerCase()]
     };
@@ -398,11 +481,47 @@ const generatePhysicsProblems = (count: number): Problem[] => {
       problem: template.problem,
       choices: template.choices,
       answer: template.answer,
-      hints: ["Identify the physics principle", "Set up the equation", "Solve and check units"],
+      hints: generatePhysicsHints(topic),
       solution: template.solution,
       conceptTags: [topic.toLowerCase()]
     };
   });
+};
+
+const generateChemistryHints = (topic: string): string[] => {
+  const topicHints: Record<string, string[]> = {
+    "Stoichiometry": [
+      "Start by writing the balanced chemical equation",
+      "Convert given quantities to moles using molar mass",
+      "Use mole ratios from the balanced equation"
+    ],
+    "Thermochemistry": [
+      "Identify if the reaction is exothermic or endothermic",
+      "Use q = mcΔT for heat calculations",
+      "Apply Hess's Law for multi-step reactions"
+    ],
+    "Kinetics": [
+      "Identify the rate law and order of reaction",
+      "Use integrated rate laws to find concentration over time",
+      "Consider the effect of temperature on reaction rate"
+    ],
+    "Equilibrium": [
+      "Write the equilibrium expression K = [products]/[reactants]",
+      "Use Le Chatelier's principle to predict shifts",
+      "Set up an ICE table to solve for concentrations"
+    ],
+    "Acids-Bases": [
+      "Identify if dealing with a strong or weak acid/base",
+      "Use pH = -log[H⁺] and pOH = -log[OH⁻]",
+      "Apply the Henderson-Hasselbalch equation for buffers"
+    ],
+    "Electrochemistry": [
+      "Identify oxidation and reduction half-reactions",
+      "Balance electrons transferred between half-reactions",
+      "Use E°cell = E°cathode - E°anode"
+    ]
+  };
+  return topicHints[topic] || ["Balance the equation first", "Keep track of units throughout", "Check significant figures in your answer"];
 };
 
 const generateChemistryProblems = (count: number): Problem[] => {
@@ -422,11 +541,47 @@ const generateChemistryProblems = (count: number): Problem[] => {
       problem: template.problem,
       choices: template.choices,
       answer: template.answer,
-      hints: ["Balance equations if needed", "Apply the formula", "Check significant figures"],
+      hints: generateChemistryHints(topic),
       solution: template.solution,
       conceptTags: [topic.toLowerCase()]
     };
   });
+};
+
+const generateBiologyHints = (topic: string): string[] => {
+  const topicHints: Record<string, string[]> = {
+    "Cell Biology": [
+      "Consider which organelle performs the function described",
+      "Think about the cell membrane's structure and function",
+      "Remember the differences between prokaryotic and eukaryotic cells"
+    ],
+    "Genetics": [
+      "Draw a Punnett square to visualize the cross",
+      "Identify if traits are dominant or recessive",
+      "Consider if the problem involves linked genes or independent assortment"
+    ],
+    "Ecology": [
+      "Identify the trophic levels involved",
+      "Consider energy transfer between levels (10% rule)",
+      "Think about population dynamics and carrying capacity"
+    ],
+    "Evolution": [
+      "Consider the mechanism of natural selection",
+      "Think about genetic drift vs natural selection",
+      "Look for evidence of common ancestry"
+    ],
+    "Anatomy": [
+      "Think about organ systems and their functions",
+      "Consider structure-function relationships",
+      "Remember homeostasis mechanisms"
+    ],
+    "Biochemistry": [
+      "Identify the type of macromolecule involved",
+      "Consider enzyme function and regulation",
+      "Think about metabolic pathways like glycolysis or Krebs cycle"
+    ]
+  };
+  return topicHints[topic] || ["Recall the key biological concept", "Think about structure-function relationships", "Consider the evolutionary context"];
 };
 
 const generateBiologyProblems = (count: number): Problem[] => {
@@ -446,11 +601,25 @@ const generateBiologyProblems = (count: number): Problem[] => {
       problem: template.problem,
       choices: template.choices,
       answer: template.answer,
-      hints: ["Recall the biological concept", "Apply the principle", "Consider the context"],
+      hints: generateBiologyHints(topic),
       solution: template.solution,
       conceptTags: [topic.toLowerCase()]
     };
   });
+};
+
+const generateScienceBowlHints = (topic: string): string[] => {
+  const topicHints: Record<string, string[]> = {
+    "Biology": ["Think about cellular processes", "Consider taxonomy and classification", "Remember key biological cycles"],
+    "Chemistry": ["Think about periodic trends", "Consider bonding and molecular structure", "Remember reaction types"],
+    "Physics": ["Identify the physical law involved", "Consider units and dimensions", "Think about energy conservation"],
+    "Earth Science": ["Consider geological processes", "Think about atmospheric phenomena", "Remember plate tectonics"],
+    "Math": ["Identify the mathematical concept", "Look for patterns", "Check your arithmetic"],
+    "Astronomy": ["Think about stellar evolution", "Consider orbital mechanics", "Remember the scale of the universe"],
+    "Computer Science": ["Think about algorithms and data structures", "Consider time/space complexity", "Remember binary operations"],
+    "Energy": ["Consider energy transformations", "Think about efficiency", "Remember conservation laws"]
+  };
+  return topicHints[topic] || ["Focus on the subject category", "Recall key facts and definitions", "Use process of elimination"];
 };
 
 const generateScienceBowlProblems = (count: number): Problem[] => {
@@ -478,11 +647,25 @@ const generateScienceBowlProblems = (count: number): Problem[] => {
       problem: variation.problem,
       choices: variation.choices,
       answer: variation.answer,
-      hints: ["Think about the category", "Recall key facts", "Eliminate wrong answers"],
+      hints: generateScienceBowlHints(topic),
       solution: variation.solution,
       conceptTags: [topic.toLowerCase()]
     };
   });
+};
+
+const generateScienceBeeHints = (topic: string): string[] => {
+  const topicHints: Record<string, string[]> = {
+    "Life Science": ["Think about living organisms and their processes", "Consider classification and taxonomy", "Remember cell biology basics"],
+    "Physical Science": ["Consider matter and energy", "Think about forces and motion", "Remember chemical properties"],
+    "Earth Science": ["Think about Earth's structure and processes", "Consider weather and climate", "Remember geological time"],
+    "Space Science": ["Consider the solar system", "Think about stars and galaxies", "Remember astronomical distances"],
+    "Technology": ["Think about engineering principles", "Consider computing concepts", "Remember technological innovations"],
+    "Health Science": ["Consider human body systems", "Think about disease and prevention", "Remember nutrition basics"],
+    "Environmental": ["Think about ecosystems", "Consider conservation", "Remember environmental cycles"],
+    "General Science": ["Use general scientific reasoning", "Consider cause and effect", "Apply the scientific method"]
+  };
+  return topicHints[topic] || ["Focus on the topic area", "Use process of elimination", "Think logically about each option"];
 };
 
 const generateScienceBeeProblems = (count: number): Problem[] => {
@@ -502,7 +685,7 @@ const generateScienceBeeProblems = (count: number): Problem[] => {
       problem: template.problem,
       choices: template.choices,
       answer: template.answer,
-      hints: ["Focus on the topic area", "Use process of elimination", "Think logically"],
+      hints: generateScienceBeeHints(topic),
       solution: template.solution,
       conceptTags: [topic.toLowerCase()]
     };
