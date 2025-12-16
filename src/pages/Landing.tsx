@@ -131,38 +131,38 @@ const Landing = () => {
       {/* Stats Section */}
       <section className="max-w-7xl mx-auto px-6 py-12">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
-          <div className="text-center float-animation" style={{ animationDelay: "0s" }}>
-            <div className="text-3xl md:text-4xl font-bold text-primary mb-1 stat-glow">
+          <div className="text-center">
+            <div className="text-3xl md:text-4xl font-bold text-primary mb-1">
               #1
             </div>
             <div className="text-xs text-muted-foreground uppercase tracking-wider">Students' Choice</div>
           </div>
-          <div className="text-center float-animation" style={{ animationDelay: "0.2s" }}>
-            <div className="text-3xl md:text-4xl font-bold text-primary mb-1 stat-glow">
+          <div className="text-center">
+            <div className="text-3xl md:text-4xl font-bold text-primary mb-1">
               9+
             </div>
             <div className="text-xs text-muted-foreground uppercase tracking-wider">Olympiads</div>
           </div>
-          <div className="text-center float-animation" style={{ animationDelay: "0.4s" }}>
-            <div className="text-3xl md:text-4xl font-bold text-primary mb-1 stat-glow">
+          <div className="text-center">
+            <div className="text-3xl md:text-4xl font-bold text-primary mb-1">
               100%
             </div>
             <div className="text-xs text-muted-foreground uppercase tracking-wider">Free Forever</div>
           </div>
-          <div className="text-center float-animation" style={{ animationDelay: "0.6s" }}>
-            <div className="text-3xl md:text-4xl font-bold text-primary mb-1 stat-glow">
+          <div className="text-center">
+            <div className="text-3xl md:text-4xl font-bold text-primary mb-1">
               12,000+
             </div>
             <div className="text-xs text-muted-foreground uppercase tracking-wider">Practice Questions</div>
           </div>
-          <div className="text-center float-animation" style={{ animationDelay: "0.8s" }}>
-            <div className="text-3xl md:text-4xl font-bold text-primary mb-1 stat-glow">
+          <div className="text-center">
+            <div className="text-3xl md:text-4xl font-bold text-primary mb-1">
               {stats.total_problems_solved.toLocaleString()}+
             </div>
             <div className="text-xs text-muted-foreground uppercase tracking-wider">Problems Solved</div>
           </div>
-          <div className="text-center float-animation" style={{ animationDelay: "1s" }}>
-            <div className="text-3xl md:text-4xl font-bold text-primary mb-1 stat-glow">
+          <div className="text-center">
+            <div className="text-3xl md:text-4xl font-bold text-primary mb-1">
               {stats.total_users.toLocaleString()}+
             </div>
             <div className="text-xs text-muted-foreground uppercase tracking-wider">Happy Learners</div>
