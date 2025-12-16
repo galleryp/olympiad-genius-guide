@@ -225,7 +225,7 @@ const Dashboard = () => {
                 <div className="text-sm text-muted-foreground mt-1">Problems Viewed</div>
               </div>
               <div>
-                <div className="text-3xl font-bold text-primary">{stats.accuracy}%</div>
+                <div className="text-3xl font-bold text-foreground">{stats.accuracy}%</div>
                 <div className="text-sm text-muted-foreground mt-1">Accuracy</div>
               </div>
               <div>
