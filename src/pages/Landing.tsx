@@ -316,14 +316,14 @@ const Landing = () => {
           </motion.div>
 
           <Tabs defaultValue="mathematics" className="w-full">
-            <TabsList className="bg-transparent border-b border-border w-full justify-start rounded-none h-auto p-0 mb-6">
-              {["mathematics", "physics", "biology", "chemistry"].map((tab) => (
+            <TabsList className="bg-transparent border-b border-border w-full justify-start rounded-none h-auto p-0 mb-6 flex-wrap">
+              {["mathematics", "physics", "biology", "chemistry", "sat", "ap"].map((tab) => (
                 <TabsTrigger 
                   key={tab}
                   value={tab}
                   className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none pb-2 text-sm capitalize"
                 >
-                  {tab}
+                  {tab === "sat" ? "SAT Prep" : tab === "ap" ? "AP Exams" : tab}
                 </TabsTrigger>
               ))}
             </TabsList>
@@ -404,12 +404,78 @@ const Landing = () => {
             </TabsContent>
 
             <TabsContent value="chemistry" className="mt-0">
-              <motion.div variants={scaleIn} initial="initial" whileInView="animate" viewport={{ once: true }}>
-                <Link to="/contest/usnco">
-                  <Card className="p-4 cursor-pointer border-pink-300 bg-gradient-to-br from-pink-50 to-pink-100 dark:from-pink-950 dark:to-pink-900 dark:border-pink-700 shadow-sm hover:shadow-lg hover:scale-105 transition-all duration-300 w-fit">
-                    <h4 className="font-semibold text-pink-900 dark:text-pink-100 text-sm">USNCO</h4>
-                  </Card>
-                </Link>
+              <motion.div variants={scaleIn} initial="initial" whileInView="animate" viewport={{ once: true }} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <motion.div variants={scaleIn}>
+                  <Link to="/contest/usnco">
+                    <Card className="p-4 cursor-pointer border-pink-300 bg-gradient-to-br from-pink-50 to-pink-100 dark:from-pink-950 dark:to-pink-900 dark:border-pink-700 shadow-sm hover:shadow-lg hover:scale-105 transition-all duration-300">
+                      <h4 className="font-semibold text-pink-900 dark:text-pink-100 text-sm">USNCO</h4>
+                    </Card>
+                  </Link>
+                </motion.div>
+                <motion.div variants={scaleIn}>
+                  <Link to="/contest/apchem">
+                    <Card className="p-4 cursor-pointer border-rose-300 bg-gradient-to-br from-rose-50 to-rose-100 dark:from-rose-950 dark:to-rose-900 dark:border-rose-700 shadow-sm hover:shadow-lg hover:scale-105 transition-all duration-300">
+                      <h4 className="font-semibold text-rose-900 dark:text-rose-100 text-sm">AP Chemistry</h4>
+                    </Card>
+                  </Link>
+                </motion.div>
+              </motion.div>
+            </TabsContent>
+
+            <TabsContent value="sat" className="mt-0">
+              <motion.div 
+                variants={staggerContainer}
+                initial="initial"
+                whileInView="animate"
+                viewport={{ once: true }}
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"
+              >
+                <motion.div variants={scaleIn}>
+                  <Link to="/contest/sat">
+                    <Card className="p-4 cursor-pointer border-indigo-300 bg-gradient-to-br from-indigo-50 to-indigo-100 dark:from-indigo-950 dark:to-indigo-900 dark:border-indigo-700 shadow-sm hover:shadow-lg hover:scale-105 transition-all duration-300">
+                      <h4 className="font-semibold text-indigo-900 dark:text-indigo-100 text-sm">SAT Math</h4>
+                    </Card>
+                  </Link>
+                </motion.div>
+              </motion.div>
+            </TabsContent>
+
+            <TabsContent value="ap" className="mt-0">
+              <motion.div 
+                variants={staggerContainer}
+                initial="initial"
+                whileInView="animate"
+                viewport={{ once: true }}
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"
+              >
+                <motion.div variants={scaleIn}>
+                  <Link to="/contest/apcalc">
+                    <Card className="p-4 cursor-pointer border-violet-300 bg-gradient-to-br from-violet-50 to-violet-100 dark:from-violet-950 dark:to-violet-900 dark:border-violet-700 shadow-sm hover:shadow-lg hover:scale-105 transition-all duration-300">
+                      <h4 className="font-semibold text-violet-900 dark:text-violet-100 text-sm">AP Calculus</h4>
+                    </Card>
+                  </Link>
+                </motion.div>
+                <motion.div variants={scaleIn}>
+                  <Link to="/contest/apphysics">
+                    <Card className="p-4 cursor-pointer border-sky-300 bg-gradient-to-br from-sky-50 to-sky-100 dark:from-sky-950 dark:to-sky-900 dark:border-sky-700 shadow-sm hover:shadow-lg hover:scale-105 transition-all duration-300">
+                      <h4 className="font-semibold text-sky-900 dark:text-sky-100 text-sm">AP Physics</h4>
+                    </Card>
+                  </Link>
+                </motion.div>
+                <motion.div variants={scaleIn}>
+                  <Link to="/contest/apchem">
+                    <Card className="p-4 cursor-pointer border-rose-300 bg-gradient-to-br from-rose-50 to-rose-100 dark:from-rose-950 dark:to-rose-900 dark:border-rose-700 shadow-sm hover:shadow-lg hover:scale-105 transition-all duration-300">
+                      <h4 className="font-semibold text-rose-900 dark:text-rose-100 text-sm">AP Chemistry</h4>
+                    </Card>
+                  </Link>
+                </motion.div>
+                <motion.div variants={scaleIn}>
+                  <Link to="/contest/apbio">
+                    <Card className="p-4 cursor-pointer border-lime-300 bg-gradient-to-br from-lime-50 to-lime-100 dark:from-lime-950 dark:to-lime-900 dark:border-lime-700 shadow-sm hover:shadow-lg hover:scale-105 transition-all duration-300">
+                      <h4 className="font-semibold text-lime-900 dark:text-lime-100 text-sm">AP Biology</h4>
+                    </Card>
+                  </Link>
+                </motion.div>
               </motion.div>
             </TabsContent>
           </Tabs>
