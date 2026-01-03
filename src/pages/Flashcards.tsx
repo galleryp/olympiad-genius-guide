@@ -121,6 +121,40 @@ const flashcardData: Flashcard[] = [
   { id: "b23", front: "Endosymbiotic theory explains", back: "Origin of mitochondria and chloroplasts", category: "Biology" },
   { id: "b24", front: "ATP production per glucose (max)", back: "36-38 ATP molecules", category: "Biology" },
   { id: "b25", front: "Trophic level efficiency", back: "~10% energy transfer between levels", category: "Biology" },
+  
+  // SAT Math - 15 cards
+  { id: "sat1", front: "Slope formula", back: "$m = \\frac{y_2 - y_1}{x_2 - x_1}$", category: "SAT" },
+  { id: "sat2", front: "Slope-intercept form", back: "$y = mx + b$", category: "SAT" },
+  { id: "sat3", front: "Point-slope form", back: "$y - y_1 = m(x - x_1)$", category: "SAT" },
+  { id: "sat4", front: "Percent change formula", back: "$\\frac{\\text{new} - \\text{old}}{\\text{old}} \\times 100$", category: "SAT" },
+  { id: "sat5", front: "Average rate formula", back: "$\\text{Rate} = \\frac{\\text{Distance}}{\\text{Time}}$", category: "SAT" },
+  { id: "sat6", front: "Vertex form of quadratic", back: "$y = a(x - h)^2 + k$, vertex at $(h, k)$", category: "SAT" },
+  { id: "sat7", front: "Standard deviation measures", back: "How spread out data is from the mean", category: "SAT" },
+  { id: "sat8", front: "Circle equation (standard)", back: "$(x - h)^2 + (y - k)^2 = r^2$", category: "SAT" },
+  { id: "sat9", front: "Arc length formula", back: "$s = \\frac{\\theta}{360} \\times 2\\pi r$ (degrees)", category: "SAT" },
+  { id: "sat10", front: "Sector area formula", back: "$A = \\frac{\\theta}{360} \\times \\pi r^2$ (degrees)", category: "SAT" },
+  { id: "sat11", front: "Special right triangle 45-45-90", back: "$1 : 1 : \\sqrt{2}$", category: "SAT" },
+  { id: "sat12", front: "Special right triangle 30-60-90", back: "$1 : \\sqrt{3} : 2$", category: "SAT" },
+  { id: "sat13", front: "Exterior angle of polygon", back: "$\\frac{360°}{n}$ for regular n-gon", category: "SAT" },
+  { id: "sat14", front: "Midpoint formula", back: "$\\left(\\frac{x_1 + x_2}{2}, \\frac{y_1 + y_2}{2}\\right)$", category: "SAT" },
+  { id: "sat15", front: "Similar triangles property", back: "Corresponding sides are proportional", category: "SAT" },
+  
+  // AP Calculus - 15 cards
+  { id: "ap1", front: "Definition of derivative", back: "$f'(x) = \\lim_{h \\to 0} \\frac{f(x+h) - f(x)}{h}$", category: "AP" },
+  { id: "ap2", front: "Product rule", back: "$\\frac{d}{dx}[uv] = u'v + uv'$", category: "AP" },
+  { id: "ap3", front: "Quotient rule", back: "$\\frac{d}{dx}\\left[\\frac{u}{v}\\right] = \\frac{u'v - uv'}{v^2}$", category: "AP" },
+  { id: "ap4", front: "Fundamental Theorem of Calculus", back: "$\\int_a^b f(x)dx = F(b) - F(a)$", category: "AP" },
+  { id: "ap5", front: "Mean Value Theorem", back: "$f'(c) = \\frac{f(b) - f(a)}{b - a}$ for some $c \\in (a,b)$", category: "AP" },
+  { id: "ap6", front: "Derivative of $\\ln(x)$", back: "$\\frac{1}{x}$", category: "AP" },
+  { id: "ap7", front: "Derivative of $\\tan(x)$", back: "$\\sec^2(x)$", category: "AP" },
+  { id: "ap8", front: "Integration by substitution", back: "$\\int f(g(x))g'(x)dx = \\int f(u)du$", category: "AP" },
+  { id: "ap9", front: "Volume by disks", back: "$V = \\pi \\int_a^b [f(x)]^2 dx$", category: "AP" },
+  { id: "ap10", front: "Volume by shells", back: "$V = 2\\pi \\int_a^b x \\cdot f(x) dx$", category: "AP" },
+  { id: "ap11", front: "Taylor series of $e^x$", back: "$\\sum_{n=0}^{\\infty} \\frac{x^n}{n!}$", category: "AP" },
+  { id: "ap12", front: "LHopitals Rule", back: "If $\\frac{0}{0}$ or $\\frac{\\infty}{\\infty}$, then $\\lim \\frac{f}{g} = \\lim \\frac{f'}{g'}$", category: "AP" },
+  { id: "ap13", front: "Integral of $e^x$", back: "$e^x + C$", category: "AP" },
+  { id: "ap14", front: "Derivative of $\\arcsin(x)$", back: "$\\frac{1}{\\sqrt{1-x^2}}$", category: "AP" },
+  { id: "ap15", front: "Convergence of geometric series", back: "$\\sum ar^n$ converges if $|r| < 1$, sum $= \\frac{a}{1-r}$", category: "AP" },
 ];
 
 const Flashcards = () => {
@@ -134,7 +168,7 @@ const Flashcards = () => {
   const [showConfetti, setShowConfetti] = useState(false);
   const [masteredCards, setMasteredCards] = useState<string[]>([]);
 
-  const categories = ["All", "Math", "Physics", "Chemistry", "Biology"];
+  const categories = ["All", "Math", "Physics", "Chemistry", "Biology", "SAT", "AP"];
 
   const filteredCards = selectedCategory === "All" 
     ? cards.filter(c => !masteredCards.includes(c.id))

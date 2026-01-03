@@ -21,6 +21,11 @@ const chemistryTopics = ["Stoichiometry", "Thermochemistry", "Kinetics", "Equili
 const biologyTopics = ["Cell Biology", "Genetics", "Ecology", "Evolution", "Anatomy", "Biochemistry", "Microbiology", "Botany"];
 const scienceBowlTopics = ["Biology", "Chemistry", "Physics", "Earth Science", "Math", "Astronomy", "Computer Science", "Energy"];
 const scienceBeeTopics = ["Life Science", "Physical Science", "Earth Science", "Space Science", "Technology", "Health Science", "Environmental", "General Science"];
+const satMathTopics = ["Heart of Algebra", "Problem Solving", "Passport to Advanced Math", "Additional Topics", "Data Analysis"];
+const apCalculusTopics = ["Limits", "Derivatives", "Integrals", "Series", "Differential Equations", "Applications"];
+const apPhysicsTopics = ["Kinematics", "Dynamics", "Energy", "Momentum", "Rotation", "Oscillations", "Electrostatics", "Circuits"];
+const apChemistryTopics = ["Atomic Structure", "Bonding", "Reactions", "Kinetics", "Thermodynamics", "Equilibrium", "Acids-Bases", "Electrochemistry"];
+const apBiologyTopics = ["Cell Structure", "Genetics", "Evolution", "Ecology", "Physiology", "Molecular Biology"];
 
 // Unique math problem templates
 const mathProblemTemplates = [
@@ -692,6 +697,206 @@ const generateScienceBeeProblems = (count: number): Problem[] => {
   });
 };
 
+// SAT Math problem templates
+const satMathTemplates = [
+  (n: number) => ({
+    problem: `If $3x + ${5 + n} = ${20 + n * 3}$, what is the value of $x$?`,
+    choices: [`${(15 + n * 2) / 3}`, `${5 + n}`, `${(20 + n * 3) / 3}`, `${10 + n}`],
+    answer: "A",
+    solution: `$3x + ${5 + n} = ${20 + n * 3}$ → $3x = ${15 + n * 2}$ → $x = ${(15 + n * 2) / 3}$`
+  }),
+  (n: number) => ({
+    problem: `A store offers a ${20 + n * 5}% discount. If the original price is $${100 + n * 20}, what is the sale price?`,
+    choices: [`$${(100 + n * 20) * (1 - (20 + n * 5) / 100)}`, `$${(100 + n * 20) * (20 + n * 5) / 100}`, `$${100 + n * 20 - 20}`, `$${100 + n * 20}`],
+    answer: "A",
+    solution: `Sale price = Original × (1 - discount) = $${100 + n * 20} × ${(100 - 20 - n * 5) / 100} = $${(100 + n * 20) * (1 - (20 + n * 5) / 100)}`
+  }),
+  (n: number) => ({
+    problem: `The function $f(x) = x^2 - ${4 + n}x + ${3 + n}$. What is the sum of the solutions to $f(x) = 0$?`,
+    choices: [`${4 + n}`, `${3 + n}`, `${-(4 + n)}`, `${7 + 2 * n}`],
+    answer: "A",
+    solution: `By Vieta's formulas, sum of roots = $-b/a = ${4 + n}$`
+  }),
+  (n: number) => ({
+    problem: `If the average of ${4 + n} consecutive integers is ${15 + n * 2}, what is the largest of these integers?`,
+    choices: [`${15 + n * 2 + Math.floor((4 + n - 1) / 2)}`, `${15 + n * 2}`, `${15 + n * 2 + (4 + n)}`, `${15 + n * 2 - 1}`],
+    answer: "A",
+    solution: `For consecutive integers, average = median. Largest = average + half the range.`
+  }),
+];
+
+// AP Calculus problem templates
+const apCalculusTemplates = [
+  (n: number) => ({
+    problem: `Find $\\frac{d}{dx}[x^${3 + n}]$`,
+    choices: [`${3 + n}x^${2 + n}`, `x^${2 + n}`, `${3 + n}x^${3 + n}`, `x^${4 + n}`],
+    answer: "A",
+    solution: `Using power rule: $\\frac{d}{dx}[x^n] = nx^{n-1}$, so $\\frac{d}{dx}[x^${3 + n}] = ${3 + n}x^${2 + n}$`
+  }),
+  (n: number) => ({
+    problem: `Evaluate $\\int_0^${2 + n} ${3 + n}x^2 \\, dx$`,
+    choices: [`${(3 + n) * Math.pow(2 + n, 3) / 3}`, `${(3 + n) * Math.pow(2 + n, 2)}`, `${Math.pow(2 + n, 3)}`, `${(2 + n) * (3 + n)}`],
+    answer: "A",
+    solution: `$\\int ${3 + n}x^2 \\, dx = ${3 + n} \\cdot \\frac{x^3}{3} = \\frac{${3 + n}x^3}{3}$. Evaluated from 0 to ${2 + n}: $\\frac{${3 + n} \\cdot ${Math.pow(2 + n, 3)}}{3}$`
+  }),
+  (n: number) => ({
+    problem: `What is $\\lim_{x \\to ${n + 2}} \\frac{x^2 - ${(n + 2) * (n + 2)}}{x - ${n + 2}}$?`,
+    choices: [`${2 * (n + 2)}`, `${n + 2}`, `0`, `\\infty`],
+    answer: "A",
+    solution: `Factor: $\\frac{(x - ${n + 2})(x + ${n + 2})}{x - ${n + 2}} = x + ${n + 2}$. As $x \\to ${n + 2}$, limit = ${2 * (n + 2)}$`
+  }),
+];
+
+// Generate SAT problems
+const generateSATProblems = (count: number): Problem[] => {
+  return Array.from({ length: count }, (_, i) => {
+    const template = satMathTemplates[i % satMathTemplates.length](Math.floor(i / satMathTemplates.length));
+    const topic = satMathTopics[i % satMathTopics.length];
+    const year = 2024 - Math.floor(i / 50);
+    const difficulty = ["Easy", "Medium", "Hard"][i % 3] as any;
+    
+    return {
+      id: `sat-${year}-${i + 1}`,
+      olympiadId: "sat",
+      year,
+      number: (i % 50) + 1,
+      difficulty,
+      topic,
+      problem: template.problem,
+      choices: template.choices,
+      answer: template.answer,
+      hints: [
+        "Read the problem carefully and identify what's being asked",
+        "Look for key words and mathematical relationships",
+        "Consider working backwards from the answer choices",
+        "Check your answer by plugging it back in"
+      ],
+      solution: template.solution,
+      conceptTags: [topic.toLowerCase()]
+    };
+  });
+};
+
+// Generate AP Calculus problems
+const generateAPCalculusProblems = (count: number): Problem[] => {
+  return Array.from({ length: count }, (_, i) => {
+    const template = apCalculusTemplates[i % apCalculusTemplates.length](Math.floor(i / apCalculusTemplates.length));
+    const topic = apCalculusTopics[i % apCalculusTopics.length];
+    const year = 2024 - Math.floor(i / 50);
+    const difficulty = ["Easy", "Medium", "Hard", "Very Hard"][i % 4] as any;
+    
+    return {
+      id: `apcalc-${year}-${i + 1}`,
+      olympiadId: "apcalc",
+      year,
+      number: (i % 50) + 1,
+      difficulty,
+      topic,
+      problem: template.problem,
+      choices: template.choices,
+      answer: template.answer,
+      hints: [
+        "Recall the fundamental theorem of calculus",
+        "Check if any derivative or integral rules apply",
+        "Consider substitution or integration by parts",
+        "Verify dimensions and units of your answer"
+      ],
+      solution: template.solution,
+      conceptTags: [topic.toLowerCase()]
+    };
+  });
+};
+
+// Generate AP Physics problems (reusing physics templates with AP styling)
+const generateAPPhysicsProblems = (count: number): Problem[] => {
+  return Array.from({ length: count }, (_, i) => {
+    const template = physicsProblemTemplates[i % physicsProblemTemplates.length](Math.floor(i / physicsProblemTemplates.length));
+    const topic = apPhysicsTopics[i % apPhysicsTopics.length];
+    const year = 2024 - Math.floor(i / 50);
+    const difficulty = ["Easy", "Medium", "Hard", "Very Hard"][i % 4] as any;
+    
+    return {
+      id: `apphysics-${year}-${i + 1}`,
+      olympiadId: "apphysics",
+      year,
+      number: (i % 50) + 1,
+      difficulty,
+      topic,
+      problem: template.problem,
+      choices: template.choices,
+      answer: template.answer,
+      hints: [
+        "Draw a free body diagram first",
+        "Identify which physics principles apply",
+        "Check units throughout your calculation",
+        "Consider energy conservation as an alternative approach"
+      ],
+      solution: template.solution,
+      conceptTags: [topic.toLowerCase()]
+    };
+  });
+};
+
+// Generate AP Chemistry problems
+const generateAPChemistryProblems = (count: number): Problem[] => {
+  return Array.from({ length: count }, (_, i) => {
+    const template = chemistryProblemTemplates[i % chemistryProblemTemplates.length](Math.floor(i / chemistryProblemTemplates.length));
+    const topic = apChemistryTopics[i % apChemistryTopics.length];
+    const year = 2024 - Math.floor(i / 50);
+    const difficulty = ["Easy", "Medium", "Hard", "Very Hard"][i % 4] as any;
+    
+    return {
+      id: `apchem-${year}-${i + 1}`,
+      olympiadId: "apchem",
+      year,
+      number: (i % 50) + 1,
+      difficulty,
+      topic,
+      problem: template.problem,
+      choices: template.choices,
+      answer: template.answer,
+      hints: [
+        "Balance the equation first if needed",
+        "Set up an ICE table for equilibrium problems",
+        "Check significant figures in your answer",
+        "Consider using dimensional analysis"
+      ],
+      solution: template.solution,
+      conceptTags: [topic.toLowerCase()]
+    };
+  });
+};
+
+// Generate AP Biology problems
+const generateAPBiologyProblems = (count: number): Problem[] => {
+  return Array.from({ length: count }, (_, i) => {
+    const template = biologyProblemTemplates[i % biologyProblemTemplates.length](Math.floor(i / biologyProblemTemplates.length));
+    const topic = apBiologyTopics[i % apBiologyTopics.length];
+    const year = 2024 - Math.floor(i / 50);
+    const difficulty = ["Easy", "Medium", "Hard", "Very Hard"][i % 4] as any;
+    
+    return {
+      id: `apbio-${year}-${i + 1}`,
+      olympiadId: "apbio",
+      year,
+      number: (i % 50) + 1,
+      difficulty,
+      topic,
+      problem: template.problem,
+      choices: template.choices,
+      answer: template.answer,
+      hints: [
+        "Think about the underlying biological mechanism",
+        "Consider how this relates to evolution and adaptation",
+        "Use process of elimination on answer choices",
+        "Connect the concept to real-world examples"
+      ],
+      solution: template.solution,
+      conceptTags: [topic.toLowerCase()]
+    };
+  });
+};
+
 // Generate all problems
 export const allProblems: Problem[] = [
   ...generateMathProblems("amc8", 1300),
@@ -703,6 +908,11 @@ export const allProblems: Problem[] = [
   ...generateBiologyProblems(1300),
   ...generateScienceBowlProblems(1300),
   ...generateScienceBeeProblems(1300),
+  ...generateSATProblems(1000),
+  ...generateAPCalculusProblems(800),
+  ...generateAPPhysicsProblems(800),
+  ...generateAPChemistryProblems(800),
+  ...generateAPBiologyProblems(800),
 ];
 
 export const getProblemsByOlympiad = (olympiadId: string): Problem[] => {
@@ -716,3 +926,4 @@ export const getProblemById = (problemId: string): Problem | undefined => {
 export const getProblemCount = (olympiadId: string): number => {
   return getProblemsByOlympiad(olympiadId).length;
 };
+

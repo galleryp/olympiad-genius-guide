@@ -3,7 +3,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { 
   Trophy, Target, Brain, TrendingUp, ArrowLeft, LogOut, FileText, Calendar, Layers, BarChart3,
-  Calculator, Award, Zap, Atom, Beaker, Microscope, FlaskConical, Rocket, Star, Sparkles
+  Calculator, Award, Zap, Atom, Beaker, Microscope, FlaskConical, Rocket, Star, Sparkles, GraduationCap
 } from "lucide-react";
 import { getProblemCount } from "@/data/problems";
 import { supabase } from "@/integrations/supabase/client";
@@ -45,6 +45,46 @@ const olympiads = [
     bgColor: "bg-red-500",
   },
   {
+    id: "sat",
+    name: "SAT Math",
+    description: "College Board SAT Mathematics section prep",
+    icon: Target,
+    color: "from-indigo-500 to-indigo-400",
+    bgColor: "bg-indigo-500",
+  },
+  {
+    id: "apcalc",
+    name: "AP Calculus",
+    description: "AP Calculus AB & BC preparation",
+    icon: TrendingUp,
+    color: "from-violet-500 to-violet-400",
+    bgColor: "bg-violet-500",
+  },
+  {
+    id: "apphysics",
+    name: "AP Physics",
+    description: "AP Physics 1, 2, C preparation",
+    icon: Rocket,
+    color: "from-sky-500 to-sky-400",
+    bgColor: "bg-sky-500",
+  },
+  {
+    id: "apchem",
+    name: "AP Chemistry",
+    description: "AP Chemistry exam preparation",
+    icon: FlaskConical,
+    color: "from-rose-500 to-rose-400",
+    bgColor: "bg-rose-500",
+  },
+  {
+    id: "apbio",
+    name: "AP Biology",
+    description: "AP Biology exam preparation",
+    icon: Microscope,
+    color: "from-lime-500 to-lime-400",
+    bgColor: "bg-lime-500",
+  },
+  {
     id: "uspho",
     name: "USAPhO",
     description: "USA Physics Olympiad",
@@ -64,7 +104,7 @@ const olympiads = [
     id: "sciencebee",
     name: "Science Bee",
     description: "International Science Bee competition",
-    icon: Target,
+    icon: Brain,
     color: "from-orange-500 to-orange-400",
     bgColor: "bg-orange-500",
   },
