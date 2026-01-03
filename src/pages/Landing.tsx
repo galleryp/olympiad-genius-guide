@@ -276,7 +276,7 @@ const Landing = () => {
         >
           {[
             { value: "#1", label: "Students' Choice", color: "text-primary" },
-            { value: "9+", label: "Olympiads", color: "text-primary" },
+            { value: "15+", label: "Olympiads", color: "text-primary" },
             { value: "100%", label: "Free Forever", color: "text-success" },
             { value: "12,000+", label: "Practice Questions", color: "text-primary" },
             { value: `${stats.total_problems_solved.toLocaleString()}+`, label: "Problems Solved", color: "text-primary" },
@@ -311,7 +311,7 @@ const Landing = () => {
           >
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-3">Curriculums</h2>
             <p className="text-muted-foreground text-sm">
-              Looking for a different curriculum or course? <a href="mailto:gowripaliwal@gmail.com" className="text-primary hover:underline cursor-pointer font-medium">Contact us</a>
+              Looking for a different curriculum or course? <a href="https://sjsanjoseai.weebly.com" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline cursor-pointer font-medium">Contact us</a>
             </p>
           </motion.div>
 
