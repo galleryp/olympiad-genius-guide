@@ -120,6 +120,9 @@ const AboutUs = () => {
             Created with ❤️ by <span className="font-semibold text-foreground">Gowri Paliwal</span>
           </p>
           <p className="text-muted-foreground text-xs mt-2">
+            AMC 12 Participant • AIME Qualifier
+          </p>
+          <p className="text-muted-foreground text-xs mt-2">
             © {new Date().getFullYear()} OlympiadOS. All rights reserved.
           </p>
         </div>
