@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Trophy, Heart, Users, Target } from "lucide-react";
 import { motion } from "framer-motion";
+import gowriImage from "@/assets/gowri-paliwal.jpg";
 
 const AboutUs = () => {
   return (
@@ -128,25 +129,49 @@ const AboutUs = () => {
         </div>
       </motion.section>
 
-      {/* Creator Credit */}
-      <footer className="bg-background border-t border-border py-12">
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.8 }}
-          className="max-w-4xl mx-auto px-6 text-center"
-        >
-          <p className="text-lg text-muted-foreground mb-2">
-            Created with ❤️ by
-          </p>
-          <h3 className="text-2xl font-bold text-foreground mb-3">Gowri Paliwal</h3>
-          <p className="text-primary font-medium mb-4">
-            AMC 12 Participant • AIME Qualifier
-          </p>
-          <p className="text-muted-foreground text-sm mt-6">
+      {/* Creator Section */}
+      <section className="bg-muted/30 py-16">
+        <div className="max-w-4xl mx-auto px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.8 }}
+            className="text-center mb-8"
+          >
+            <p className="text-lg text-muted-foreground mb-2">Created with ❤️ by</p>
+          </motion.div>
+          
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.9 }}
+            className="flex flex-col md:flex-row items-center gap-8 bg-background rounded-2xl p-8 border border-border shadow-lg"
+          >
+            <img 
+              src={gowriImage} 
+              alt="Gowri Paliwal" 
+              className="w-40 h-40 rounded-full object-cover border-4 border-primary/20 shadow-md"
+            />
+            <div className="text-center md:text-left">
+              <h3 className="text-2xl font-bold text-foreground mb-2">Gowri Paliwal</h3>
+              <p className="text-primary font-semibold mb-3">
+                President & Co-Founder of SanJoseAI • AMC 12 Participant • AIME Qualifier
+              </p>
+              <p className="text-muted-foreground leading-relaxed">
+                Hi everyone! My name is Gowri and I love STEM. From chemistry to physics to coding to math, I love it all. Ever since I was young, I always loved how math was like a puzzle and me being eager to solve it. I have competed in contests such as MOEMS, AMC 8/10/12, Science Bowl, and ACSL. I believe everyone has the potential to achieve greatness—they just need to put their mind to it, and we are here to help everyone achieve that greatness.
+              </p>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-background border-t border-border py-8">
+        <div className="max-w-4xl mx-auto px-6 text-center">
+          <p className="text-muted-foreground text-sm">
             © {new Date().getFullYear()} OlympiadOS. All rights reserved.
           </p>
-        </motion.div>
+        </div>
       </footer>
     </div>
   );
