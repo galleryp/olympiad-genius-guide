@@ -75,10 +75,30 @@ const AboutUs = () => {
             <div className="text-center md:text-left">
               <h3 className="text-2xl font-bold text-foreground mb-2">Gowri Paliwal</h3>
               <p className="text-primary font-semibold mb-3">
-                President & Co-Founder of SanJoseAI • AMC 12 Participant
+                President & Co-Founder of{" "}
+                <a 
+                  href="https://sjsanjoseai.weebly.com" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="underline hover:text-primary/80 transition-colors"
+                >
+                  SanJoseAI
+                </a>
               </p>
-              <p className="text-muted-foreground leading-relaxed">
+              <p className="text-muted-foreground leading-relaxed mb-4">
                 Hi! I'm Gowri, and I'm passionate about all things STEM—from chemistry and physics to coding and math. Ever since I was young, I've been fascinated by how math works like a puzzle waiting to be solved. I've competed in MOEMS, AMC 8/10/12, Science Bowl, and ACSL, which fueled my love for problem-solving. I truly believe that everyone has the potential to achieve greatness—they just need the right resources and mindset. That's exactly why I created OlympiadOS: to help students everywhere unlock their full potential.
+              </p>
+              <p className="text-muted-foreground leading-relaxed text-sm bg-muted/50 p-3 rounded-lg">
+                🚀 <strong>Check out SanJoseAI!</strong> We're a student-led organization dedicated to making AI education accessible to everyone. Visit{" "}
+                <a 
+                  href="https://sjsanjoseai.weebly.com" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="text-primary underline hover:text-primary/80 transition-colors"
+                >
+                  sjsanjoseai.weebly.com
+                </a>{" "}
+                to learn more and join our community!
               </p>
             </div>
           </motion.div>
