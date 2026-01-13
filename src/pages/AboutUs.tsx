@@ -30,7 +30,7 @@ const AboutUs = () => {
       </nav>
 
       {/* Hero Section */}
-      <header className="max-w-4xl mx-auto px-6 pt-16 pb-12 text-center">
+      <header className="max-w-4xl mx-auto px-6 pt-16 pb-8 text-center">
         <motion.h1 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -49,13 +49,49 @@ const AboutUs = () => {
         </motion.p>
       </header>
 
+      {/* Creator Section - Moved to Top */}
+      <section className="bg-muted/30 py-12">
+        <div className="max-w-4xl mx-auto px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="text-center mb-6"
+          >
+            <p className="text-lg text-muted-foreground">Created with ❤️ by</p>
+          </motion.div>
+          
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="flex flex-col md:flex-row items-center gap-8 bg-background rounded-2xl p-8 border border-border shadow-lg"
+          >
+            <img 
+              src={gowriImage} 
+              alt="Gowri Paliwal" 
+              className="w-40 h-40 rounded-full object-cover border-4 border-primary/20 shadow-md"
+            />
+            <div className="text-center md:text-left">
+              <h3 className="text-2xl font-bold text-foreground mb-2">Gowri Paliwal</h3>
+              <p className="text-primary font-semibold mb-3">
+                President & Co-Founder of SanJoseAI • AMC 12 Participant
+              </p>
+              <p className="text-muted-foreground leading-relaxed">
+                Hi! I'm Gowri, and I'm passionate about all things STEM—from chemistry and physics to coding and math. Ever since I was young, I've been fascinated by how math works like a puzzle waiting to be solved. I've competed in MOEMS, AMC 8/10/12, Science Bowl, and ACSL, which fueled my love for problem-solving. I truly believe that everyone has the potential to achieve greatness—they just need the right resources and mindset. That's exactly why I created OlympiadOS: to help students everywhere unlock their full potential.
+              </p>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
       {/* Mission Section */}
       <section className="max-w-7xl mx-auto px-6 py-12">
         <div className="grid md:grid-cols-2 gap-12 items-center mb-20">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
           >
             <h2 className="text-3xl font-bold mb-4 text-foreground">Our Mission</h2>
             <p className="text-muted-foreground mb-4 leading-relaxed">
@@ -71,7 +107,7 @@ const AboutUs = () => {
           <motion.div 
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
+            transition={{ duration: 0.6, delay: 0.5 }}
             className="bg-primary/10 rounded-2xl p-8 border border-primary/20"
           >
             <Target className="w-12 h-12 text-primary mb-4" />
@@ -94,7 +130,7 @@ const AboutUs = () => {
               key={item.title}
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.4 + index * 0.1 }}
+              transition={{ duration: 0.5, delay: 0.6 + index * 0.1 }}
               className="text-center p-6"
             >
               <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
@@ -111,7 +147,7 @@ const AboutUs = () => {
       <motion.section 
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 0.6, delay: 0.7 }}
+        transition={{ duration: 0.6, delay: 0.9 }}
         className="bg-gradient-to-r from-primary to-primary-glow py-16"
       >
         <div className="max-w-4xl mx-auto px-6 text-center">
@@ -128,42 +164,6 @@ const AboutUs = () => {
           </Link>
         </div>
       </motion.section>
-
-      {/* Creator Section */}
-      <section className="bg-muted/30 py-16">
-        <div className="max-w-4xl mx-auto px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.8 }}
-            className="text-center mb-8"
-          >
-            <p className="text-lg text-muted-foreground mb-2">Created with ❤️ by</p>
-          </motion.div>
-          
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.9 }}
-            className="flex flex-col md:flex-row items-center gap-8 bg-background rounded-2xl p-8 border border-border shadow-lg"
-          >
-            <img 
-              src={gowriImage} 
-              alt="Gowri Paliwal" 
-              className="w-40 h-40 rounded-full object-cover border-4 border-primary/20 shadow-md"
-            />
-            <div className="text-center md:text-left">
-              <h3 className="text-2xl font-bold text-foreground mb-2">Gowri Paliwal</h3>
-              <p className="text-primary font-semibold mb-3">
-                President & Co-Founder of SanJoseAI • AMC 12 Participant • AIME Qualifier
-              </p>
-              <p className="text-muted-foreground leading-relaxed">
-                Hi everyone! My name is Gowri and I love STEM. From chemistry to physics to coding to math, I love it all. Ever since I was young, I always loved how math was like a puzzle and me being eager to solve it. I have competed in contests such as MOEMS, AMC 8/10/12, Science Bowl, and ACSL. I believe everyone has the potential to achieve greatness—they just need to put their mind to it, and we are here to help everyone achieve that greatness.
-              </p>
-            </div>
-          </motion.div>
-        </div>
-      </section>
 
       {/* Footer */}
       <footer className="bg-background border-t border-border py-8">
