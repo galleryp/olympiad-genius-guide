@@ -70,7 +70,7 @@ const AboutUs = () => {
             <img 
               src={gowriImage} 
               alt="Gowri Paliwal" 
-              className="w-40 h-40 rounded-full object-cover border-4 border-primary/20 shadow-md"
+              className="w-44 h-44 rounded-full object-cover object-top border-4 border-primary/20 shadow-md"
             />
             <div className="text-center md:text-left">
               <h3 className="text-2xl font-bold text-foreground mb-2">Gowri Paliwal</h3>
