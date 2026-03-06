@@ -5,3 +5,6 @@ verify_jwt = false
 
 [functions.adaptive-practice]
 verify_jwt = false
+
+[functions.generate-problem]
+verify_jwt = false

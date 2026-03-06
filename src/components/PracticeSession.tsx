@@ -8,7 +8,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { CheckCircle2, XCircle, ArrowRight, Trophy, ArrowLeft, Lightbulb, MessageSquare, Send, Filter, Sparkles } from "lucide-react";
+import { CheckCircle2, XCircle, ArrowRight, Trophy, ArrowLeft, Lightbulb, MessageSquare, Send, Filter, Sparkles, Infinity, Wand2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import type { Problem } from "@/data/problems";
@@ -181,35 +181,63 @@ const PracticeSession = ({ problems, olympiadId, olympiadName, mode = "practice"
     setIsGeneratingProblem(true);
     
     try {
-      const { data, error } = await supabase.functions.invoke("adaptive-practice", {
+      const { data, error } = await supabase.functions.invoke("generate-problem", {
         body: {
-          generateNewProblem: true,
-          problem: currentProblem.problem,
-          userAnswer: selectedAnswer,
-          correctAnswer: currentProblem.answer,
-          conceptTags: currentProblem.conceptTags || [currentProblem.topic],
-          olympiadId
+          olympiadId,
+          topic: currentProblem.topic,
+          difficulty: currentProblem.difficulty,
+          count: 3,
         }
       });
 
       if (error) throw error;
 
-      if (data.newProblem) {
-        // Add new AI-generated problem to the list
-        setAllProblems(prev => [...prev, data.newProblem]);
-        
+      if (data.problems && data.problems.length > 0) {
+        setAllProblems(prev => [...prev, ...data.problems]);
         toast({
-          title: "New Practice Problem Generated! ✨",
-          description: "The AI created a similar problem for you to practice. It's been added to your queue!",
+          title: `${data.problems.length} New AI Problems Generated! ✨`,
+          description: "Fresh questions on the same topic added to your queue!",
         });
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error("Problem generation error:", error);
-      toast({
-        title: "Generation Error",
-        description: "Couldn't generate new problem. Try the AI helper instead!",
-        variant: "destructive",
+      const msg = error?.message || "";
+      if (msg.includes("429") || msg.includes("Rate limit")) {
+        toast({ title: "Rate Limit", description: "Too many requests. Wait a moment.", variant: "destructive" });
+      } else if (msg.includes("402")) {
+        toast({ title: "AI Limits Reached", description: "Please contact support.", variant: "destructive" });
+      } else {
+        toast({ title: "Generation Error", description: "Couldn't generate problems. Try again!", variant: "destructive" });
+      }
+    } finally {
+      setIsGeneratingProblem(false);
+    }
+  };
+
+  const generateBatchAIProblems = async () => {
+    setIsGeneratingProblem(true);
+    try {
+      const { data, error } = await supabase.functions.invoke("generate-problem", {
+        body: {
+          olympiadId,
+          topic: selectedTopic !== "all" ? selectedTopic : undefined,
+          difficulty: selectedDifficulty !== "all" ? selectedDifficulty : "Medium",
+          count: 5,
+        }
       });
+
+      if (error) throw error;
+
+      if (data.problems && data.problems.length > 0) {
+        setAllProblems(prev => [...prev, ...data.problems]);
+        toast({
+          title: `${data.problems.length} AI Problems Ready! 🤖`,
+          description: "Infinite practice unlocked — keep going!",
+        });
+      }
+    } catch (error: any) {
+      console.error("Batch generation error:", error);
+      toast({ title: "Error", description: "Failed to generate problems. Please try again.", variant: "destructive" });
     } finally {
       setIsGeneratingProblem(false);
     }
@@ -468,8 +496,15 @@ const PracticeSession = ({ problems, olympiadId, olympiadName, mode = "practice"
           <div className="flex items-center gap-4 mb-4">
             <Filter className="w-5 h-5 text-primary" />
             <h3 className="font-bold text-lg">Filters</h3>
+            <div className="ml-auto flex items-center gap-2">
+              <Badge variant="outline" className="border-accent text-accent text-xs gap-1">
+                <Infinity className="w-3 h-3" />
+                AI Problems Available
+              </Badge>
+            </div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+
             <div className="space-y-2">
               <Label htmlFor="difficulty-filter" className="text-sm font-medium">
                 Difficulty
@@ -503,6 +538,25 @@ const PracticeSession = ({ problems, olympiadId, olympiadName, mode = "practice"
               </Select>
             </div>
           </div>
+          <Button
+            onClick={generateBatchAIProblems}
+            disabled={isGeneratingProblem}
+            className="w-full bg-gradient-to-r from-accent to-primary text-primary-foreground border-0 shadow-soft"
+            size="sm"
+          >
+            {isGeneratingProblem ? (
+              <>
+                <div className="w-4 h-4 border-2 border-primary-foreground border-t-transparent rounded-full animate-spin mr-2" />
+                Generating AI Problems...
+              </>
+            ) : (
+              <>
+                <Wand2 className="w-4 h-4 mr-2" />
+                Generate 5 More AI Problems
+                <Infinity className="w-4 h-4 ml-2" />
+              </>
+            )}
+          </Button>
         </Card>
         )}
         {/* Problem Card */}
@@ -711,23 +765,48 @@ const PracticeSession = ({ problems, olympiadId, olympiadName, mode = "practice"
             Submit Answer
           </Button>
         ) : (
-          <Button 
-            onClick={nextQuestion}
-            className="w-full bg-gradient-accent text-accent-foreground shadow-medium hover:shadow-glow"
-            size="lg"
-          >
-            {currentIndex < filteredProblems.length - 1 ? (
-              <>
-                Next Question
-                <ArrowRight className="w-4 h-4 ml-2" />
-              </>
-            ) : (
-              <>
-                Finish Session
-                <Trophy className="w-4 h-4 ml-2" />
-              </>
+          <div className="space-y-3">
+            <Button 
+              onClick={nextQuestion}
+              className="w-full bg-gradient-accent text-accent-foreground shadow-medium hover:shadow-glow"
+              size="lg"
+            >
+              {currentIndex < filteredProblems.length - 1 ? (
+                <>
+                  Next Question
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </>
+              ) : (
+                <>
+                  Finish Session
+                  <Trophy className="w-4 h-4 ml-2" />
+                </>
+              )}
+            </Button>
+            {/* Show "get more problems" when near the end */}
+            {mode === "practice" && !isReviewMode && currentIndex >= filteredProblems.length - 2 && (
+              <Button
+                onClick={generateSimilarProblem}
+                disabled={isGeneratingProblem}
+                variant="outline"
+                className="w-full border-2 border-accent text-accent hover:bg-accent/10"
+                size="lg"
+              >
+                {isGeneratingProblem ? (
+                  <>
+                    <div className="w-4 h-4 border-2 border-accent border-t-transparent rounded-full animate-spin mr-2" />
+                    Generating more problems...
+                  </>
+                ) : (
+                  <>
+                    <Wand2 className="w-4 h-4 mr-2" />
+                    Keep Going — Generate More AI Problems
+                    <Infinity className="w-4 h-4 ml-2" />
+                  </>
+                )}
+              </Button>
             )}
-          </Button>
+          </div>
         )}
       </div>
     </div>
