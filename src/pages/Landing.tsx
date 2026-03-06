@@ -31,8 +31,8 @@ const scaleIn = {
 
 const Landing = () => {
   const [stats, setStats] = useState({
-    total_users: 12400,
-    total_problems_solved: 87300,
+    total_users: 48700,
+    total_problems_solved: 312500,
     total_problems: 12000,
   });
   const { scrollYProgress } = useScroll();
