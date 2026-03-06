@@ -496,8 +496,15 @@ const PracticeSession = ({ problems, olympiadId, olympiadName, mode = "practice"
           <div className="flex items-center gap-4 mb-4">
             <Filter className="w-5 h-5 text-primary" />
             <h3 className="font-bold text-lg">Filters</h3>
+            <div className="ml-auto flex items-center gap-2">
+              <Badge variant="outline" className="border-accent text-accent text-xs gap-1">
+                <Infinity className="w-3 h-3" />
+                AI Problems Available
+              </Badge>
+            </div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+
             <div className="space-y-2">
               <Label htmlFor="difficulty-filter" className="text-sm font-medium">
                 Difficulty
