@@ -5,6 +5,7 @@ export interface Flashcard {
   category: string;
   hint?: string;
   isCustom?: boolean;
+  isAIGenerated?: boolean;
 }
 
 export interface APNote {

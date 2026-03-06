@@ -5,13 +5,15 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Trophy, ArrowLeft, RotateCcw, ChevronLeft, ChevronRight, Shuffle, Check, X, Sparkles, Flame, Target, Plus, Lightbulb, BookOpen, ChevronDown, ChevronUp } from "lucide-react";
+import { Trophy, ArrowLeft, RotateCcw, ChevronLeft, ChevronRight, Shuffle, Check, X, Sparkles, Flame, Target, Plus, Lightbulb, BookOpen, ChevronDown, ChevronUp, Wand2, Loader2 } from "lucide-react";
 import LatexRenderer from "@/components/LatexRenderer";
 import { Progress } from "@/components/ui/progress";
 import { flashcardData, apNotes, Flashcard, APNote } from "@/data/flashcardData";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
 
 const Flashcards = () => {
   const [cards, setCards] = useState<Flashcard[]>(flashcardData);
@@ -36,6 +38,14 @@ const Flashcards = () => {
   // Notes expansion
   const [expandedNotes, setExpandedNotes] = useState<string[]>([]);
   const [selectedSubject, setSelectedSubject] = useState<string>("All");
+
+  // AI flashcard generation
+  const [aiTopic, setAiTopic] = useState("");
+  const [aiCategory, setAiCategory] = useState("Math");
+  const [aiCount, setAiCount] = useState("10");
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [generatedPreview, setGeneratedPreview] = useState<Flashcard[]>([]);
+  const { toast } = useToast();
 
   const categories = ["All", "Math", "Physics", "Chemistry", "Biology", "SAT", "AP", "Custom"];
   const apSubjects = ["All", "AP Calculus", "AP Physics", "AP Chemistry", "AP Biology"];
@@ -134,6 +144,43 @@ const Flashcards = () => {
     );
   };
 
+  const generateAIFlashcards = async () => {
+    if (!aiTopic.trim()) {
+      toast({ title: "Enter a topic first!", variant: "destructive" });
+      return;
+    }
+    setIsGenerating(true);
+    setGeneratedPreview([]);
+    try {
+      const { data, error } = await supabase.functions.invoke("generate-flashcards", {
+        body: { topic: aiTopic, category: aiCategory, count: parseInt(aiCount) },
+      });
+      if (error) throw error;
+      if (data.cards?.length > 0) {
+        setGeneratedPreview(data.cards);
+        toast({ title: `${data.cards.length} AI flashcards generated! ✨`, description: "Review them below and add to your deck." });
+      }
+    } catch (err: any) {
+      const msg = err?.message || "";
+      if (msg.includes("429")) {
+        toast({ title: "Rate limit hit", description: "Wait a moment and try again.", variant: "destructive" });
+      } else if (msg.includes("402")) {
+        toast({ title: "AI limits reached", description: "Please contact support.", variant: "destructive" });
+      } else {
+        toast({ title: "Generation failed", description: "Couldn't generate flashcards. Try again!", variant: "destructive" });
+      }
+    } finally {
+      setIsGenerating(false);
+    }
+  };
+
+  const addGeneratedCards = () => {
+    setCards(prev => [...prev, ...generatedPreview]);
+    setGeneratedPreview([]);
+    setAiTopic("");
+    toast({ title: `${generatedPreview.length} cards added to your deck! 🎉` });
+  };
+
   return (
     <div className="min-h-screen bg-background overflow-hidden">
       {showConfetti && (
@@ -227,9 +274,12 @@ const Flashcards = () => {
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="mb-6">
-          <TabsList className="grid w-full grid-cols-2">
+          <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="flashcards" className="gap-2">
               <Sparkles className="w-4 h-4" /> Flashcards
+            </TabsTrigger>
+            <TabsTrigger value="ai-generate" className="gap-2">
+              <Wand2 className="w-4 h-4" /> AI Generate
             </TabsTrigger>
             <TabsTrigger value="notes" className="gap-2">
               <BookOpen className="w-4 h-4" /> AP Notes
@@ -415,6 +465,111 @@ const Flashcards = () => {
                   <RotateCcw className="w-4 h-4 mr-2" /> Start Over
                 </Button>
               </Card>
+            )}
+          </TabsContent>
+
+          <TabsContent value="ai-generate" className="mt-6">
+            <Card className="p-6 mb-6 border-primary/30 bg-gradient-to-br from-primary/5 to-accent/5">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-lg">
+                  <Wand2 className="w-5 h-5 text-primary-foreground" />
+                </div>
+                <div>
+                  <h2 className="text-xl font-bold text-foreground">AI Flashcard Generator</h2>
+                  <p className="text-sm text-muted-foreground">Type any topic — get 10 custom cards instantly</p>
+                </div>
+              </div>
+              <div className="space-y-4">
+                <div>
+                  <label className="text-sm font-medium mb-1 block text-foreground">Topic</label>
+                  <Input
+                    placeholder="e.g. Quantum mechanics, Organic reaction mechanisms, Taylor series..."
+                    value={aiTopic}
+                    onChange={(e) => setAiTopic(e.target.value)}
+                    onKeyDown={(e) => e.key === "Enter" && generateAIFlashcards()}
+                    className="bg-background"
+                  />
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="text-sm font-medium mb-1 block text-foreground">Category</label>
+                    <Select value={aiCategory} onValueChange={setAiCategory}>
+                      <SelectTrigger className="bg-background">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {["Math", "Physics", "Chemistry", "Biology", "SAT", "AP", "Custom"].map(cat => (
+                          <SelectItem key={cat} value={cat}>{cat}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div>
+                    <label className="text-sm font-medium mb-1 block text-foreground">Number of Cards</label>
+                    <Select value={aiCount} onValueChange={setAiCount}>
+                      <SelectTrigger className="bg-background">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {["5", "10", "15", "20"].map(n => (
+                          <SelectItem key={n} value={n}>{n} cards</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+                <Button
+                  onClick={generateAIFlashcards}
+                  disabled={isGenerating || !aiTopic.trim()}
+                  className="w-full gap-2 bg-gradient-to-r from-primary to-accent text-primary-foreground"
+                >
+                  {isGenerating ? (
+                    <><Loader2 className="w-4 h-4 animate-spin" /> Generating your cards...</>
+                  ) : (
+                    <><Wand2 className="w-4 h-4" /> Generate AI Flashcards</>
+                  )}
+                </Button>
+              </div>
+            </Card>
+
+            {generatedPreview.length > 0 && (
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="font-semibold text-foreground">{generatedPreview.length} Cards Ready to Add</h3>
+                  <Button onClick={addGeneratedCards} className="gap-2">
+                    <Plus className="w-4 h-4" /> Add All to Deck
+                  </Button>
+                </div>
+                <div className="space-y-3 max-h-[500px] overflow-y-auto pr-1">
+                  {generatedPreview.map((card, idx) => (
+                    <Card key={card.id} className="p-4 border-primary/20 hover:border-primary/50 transition-colors">
+                      <div className="flex items-start gap-3">
+                        <span className="text-xs font-bold text-primary bg-primary/10 px-2 py-1 rounded-full shrink-0">#{idx + 1}</span>
+                        <div className="flex-1 min-w-0">
+                          <div className="mb-2">
+                            <span className="text-xs text-muted-foreground uppercase tracking-wider">Question</span>
+                            <p className="text-sm font-medium text-foreground mt-0.5">
+                              <LatexRenderer content={card.front} />
+                            </p>
+                          </div>
+                          <div className="mb-2">
+                            <span className="text-xs text-muted-foreground uppercase tracking-wider">Answer</span>
+                            <p className="text-sm text-foreground mt-0.5">
+                              <LatexRenderer content={card.back} />
+                            </p>
+                          </div>
+                          {card.hint && (
+                            <div className="flex items-center gap-1.5 text-xs text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2 py-1 rounded">
+                              <Lightbulb className="w-3 h-3 shrink-0" />
+                              <span>{card.hint}</span>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </Card>
+                  ))}
+                </div>
+              </div>
             )}
           </TabsContent>
 
