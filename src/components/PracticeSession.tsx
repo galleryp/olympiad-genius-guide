@@ -765,23 +765,48 @@ const PracticeSession = ({ problems, olympiadId, olympiadName, mode = "practice"
             Submit Answer
           </Button>
         ) : (
-          <Button 
-            onClick={nextQuestion}
-            className="w-full bg-gradient-accent text-accent-foreground shadow-medium hover:shadow-glow"
-            size="lg"
-          >
-            {currentIndex < filteredProblems.length - 1 ? (
-              <>
-                Next Question
-                <ArrowRight className="w-4 h-4 ml-2" />
-              </>
-            ) : (
-              <>
-                Finish Session
-                <Trophy className="w-4 h-4 ml-2" />
-              </>
+          <div className="space-y-3">
+            <Button 
+              onClick={nextQuestion}
+              className="w-full bg-gradient-accent text-accent-foreground shadow-medium hover:shadow-glow"
+              size="lg"
+            >
+              {currentIndex < filteredProblems.length - 1 ? (
+                <>
+                  Next Question
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </>
+              ) : (
+                <>
+                  Finish Session
+                  <Trophy className="w-4 h-4 ml-2" />
+                </>
+              )}
+            </Button>
+            {/* Show "get more problems" when near the end */}
+            {mode === "practice" && !isReviewMode && currentIndex >= filteredProblems.length - 2 && (
+              <Button
+                onClick={generateSimilarProblem}
+                disabled={isGeneratingProblem}
+                variant="outline"
+                className="w-full border-2 border-accent text-accent hover:bg-accent/10"
+                size="lg"
+              >
+                {isGeneratingProblem ? (
+                  <>
+                    <div className="w-4 h-4 border-2 border-accent border-t-transparent rounded-full animate-spin mr-2" />
+                    Generating more problems...
+                  </>
+                ) : (
+                  <>
+                    <Wand2 className="w-4 h-4 mr-2" />
+                    Keep Going — Generate More AI Problems
+                    <Infinity className="w-4 h-4 ml-2" />
+                  </>
+                )}
+              </Button>
             )}
-          </Button>
+          </div>
         )}
       </div>
     </div>
