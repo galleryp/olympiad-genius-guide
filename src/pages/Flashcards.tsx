@@ -274,9 +274,12 @@ const Flashcards = () => {
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="mb-6">
-          <TabsList className="grid w-full grid-cols-2">
+          <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="flashcards" className="gap-2">
               <Sparkles className="w-4 h-4" /> Flashcards
+            </TabsTrigger>
+            <TabsTrigger value="ai-generate" className="gap-2">
+              <Wand2 className="w-4 h-4" /> AI Generate
             </TabsTrigger>
             <TabsTrigger value="notes" className="gap-2">
               <BookOpen className="w-4 h-4" /> AP Notes
