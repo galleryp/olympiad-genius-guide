@@ -5,13 +5,15 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Trophy, ArrowLeft, RotateCcw, ChevronLeft, ChevronRight, Shuffle, Check, X, Sparkles, Flame, Target, Plus, Lightbulb, BookOpen, ChevronDown, ChevronUp } from "lucide-react";
+import { Trophy, ArrowLeft, RotateCcw, ChevronLeft, ChevronRight, Shuffle, Check, X, Sparkles, Flame, Target, Plus, Lightbulb, BookOpen, ChevronDown, ChevronUp, Wand2, Loader2 } from "lucide-react";
 import LatexRenderer from "@/components/LatexRenderer";
 import { Progress } from "@/components/ui/progress";
 import { flashcardData, apNotes, Flashcard, APNote } from "@/data/flashcardData";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
 
 const Flashcards = () => {
   const [cards, setCards] = useState<Flashcard[]>(flashcardData);
