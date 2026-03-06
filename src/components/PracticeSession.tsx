@@ -538,6 +538,25 @@ const PracticeSession = ({ problems, olympiadId, olympiadName, mode = "practice"
               </Select>
             </div>
           </div>
+          <Button
+            onClick={generateBatchAIProblems}
+            disabled={isGeneratingProblem}
+            className="w-full bg-gradient-to-r from-accent to-primary text-primary-foreground border-0 shadow-soft"
+            size="sm"
+          >
+            {isGeneratingProblem ? (
+              <>
+                <div className="w-4 h-4 border-2 border-primary-foreground border-t-transparent rounded-full animate-spin mr-2" />
+                Generating AI Problems...
+              </>
+            ) : (
+              <>
+                <Wand2 className="w-4 h-4 mr-2" />
+                Generate 5 More AI Problems
+                <Infinity className="w-4 h-4 ml-2" />
+              </>
+            )}
+          </Button>
         </Card>
         )}
         {/* Problem Card */}
