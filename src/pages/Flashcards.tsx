@@ -39,6 +39,14 @@ const Flashcards = () => {
   const [expandedNotes, setExpandedNotes] = useState<string[]>([]);
   const [selectedSubject, setSelectedSubject] = useState<string>("All");
 
+  // AI flashcard generation
+  const [aiTopic, setAiTopic] = useState("");
+  const [aiCategory, setAiCategory] = useState("Math");
+  const [aiCount, setAiCount] = useState("10");
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [generatedPreview, setGeneratedPreview] = useState<Flashcard[]>([]);
+  const { toast } = useToast();
+
   const categories = ["All", "Math", "Physics", "Chemistry", "Biology", "SAT", "AP", "Custom"];
   const apSubjects = ["All", "AP Calculus", "AP Physics", "AP Chemistry", "AP Biology"];
 
