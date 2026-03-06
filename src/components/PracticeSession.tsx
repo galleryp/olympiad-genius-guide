@@ -181,35 +181,63 @@ const PracticeSession = ({ problems, olympiadId, olympiadName, mode = "practice"
     setIsGeneratingProblem(true);
     
     try {
-      const { data, error } = await supabase.functions.invoke("adaptive-practice", {
+      const { data, error } = await supabase.functions.invoke("generate-problem", {
         body: {
-          generateNewProblem: true,
-          problem: currentProblem.problem,
-          userAnswer: selectedAnswer,
-          correctAnswer: currentProblem.answer,
-          conceptTags: currentProblem.conceptTags || [currentProblem.topic],
-          olympiadId
+          olympiadId,
+          topic: currentProblem.topic,
+          difficulty: currentProblem.difficulty,
+          count: 3,
         }
       });
 
       if (error) throw error;
 
-      if (data.newProblem) {
-        // Add new AI-generated problem to the list
-        setAllProblems(prev => [...prev, data.newProblem]);
-        
+      if (data.problems && data.problems.length > 0) {
+        setAllProblems(prev => [...prev, ...data.problems]);
         toast({
-          title: "New Practice Problem Generated! ✨",
-          description: "The AI created a similar problem for you to practice. It's been added to your queue!",
+          title: `${data.problems.length} New AI Problems Generated! ✨`,
+          description: "Fresh questions on the same topic added to your queue!",
         });
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error("Problem generation error:", error);
-      toast({
-        title: "Generation Error",
-        description: "Couldn't generate new problem. Try the AI helper instead!",
-        variant: "destructive",
+      const msg = error?.message || "";
+      if (msg.includes("429") || msg.includes("Rate limit")) {
+        toast({ title: "Rate Limit", description: "Too many requests. Wait a moment.", variant: "destructive" });
+      } else if (msg.includes("402")) {
+        toast({ title: "AI Limits Reached", description: "Please contact support.", variant: "destructive" });
+      } else {
+        toast({ title: "Generation Error", description: "Couldn't generate problems. Try again!", variant: "destructive" });
+      }
+    } finally {
+      setIsGeneratingProblem(false);
+    }
+  };
+
+  const generateBatchAIProblems = async () => {
+    setIsGeneratingProblem(true);
+    try {
+      const { data, error } = await supabase.functions.invoke("generate-problem", {
+        body: {
+          olympiadId,
+          topic: selectedTopic !== "all" ? selectedTopic : undefined,
+          difficulty: selectedDifficulty !== "all" ? selectedDifficulty : "Medium",
+          count: 5,
+        }
       });
+
+      if (error) throw error;
+
+      if (data.problems && data.problems.length > 0) {
+        setAllProblems(prev => [...prev, ...data.problems]);
+        toast({
+          title: `${data.problems.length} AI Problems Ready! 🤖`,
+          description: "Infinite practice unlocked — keep going!",
+        });
+      }
+    } catch (error: any) {
+      console.error("Batch generation error:", error);
+      toast({ title: "Error", description: "Failed to generate problems. Please try again.", variant: "destructive" });
     } finally {
       setIsGeneratingProblem(false);
     }
