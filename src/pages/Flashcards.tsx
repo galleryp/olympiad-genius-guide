@@ -144,6 +144,43 @@ const Flashcards = () => {
     );
   };
 
+  const generateAIFlashcards = async () => {
+    if (!aiTopic.trim()) {
+      toast({ title: "Enter a topic first!", variant: "destructive" });
+      return;
+    }
+    setIsGenerating(true);
+    setGeneratedPreview([]);
+    try {
+      const { data, error } = await supabase.functions.invoke("generate-flashcards", {
+        body: { topic: aiTopic, category: aiCategory, count: parseInt(aiCount) },
+      });
+      if (error) throw error;
+      if (data.cards?.length > 0) {
+        setGeneratedPreview(data.cards);
+        toast({ title: `${data.cards.length} AI flashcards generated! ✨`, description: "Review them below and add to your deck." });
+      }
+    } catch (err: any) {
+      const msg = err?.message || "";
+      if (msg.includes("429")) {
+        toast({ title: "Rate limit hit", description: "Wait a moment and try again.", variant: "destructive" });
+      } else if (msg.includes("402")) {
+        toast({ title: "AI limits reached", description: "Please contact support.", variant: "destructive" });
+      } else {
+        toast({ title: "Generation failed", description: "Couldn't generate flashcards. Try again!", variant: "destructive" });
+      }
+    } finally {
+      setIsGenerating(false);
+    }
+  };
+
+  const addGeneratedCards = () => {
+    setCards(prev => [...prev, ...generatedPreview]);
+    setGeneratedPreview([]);
+    setAiTopic("");
+    toast({ title: `${generatedPreview.length} cards added to your deck! 🎉` });
+  };
+
   return (
     <div className="min-h-screen bg-background overflow-hidden">
       {showConfetti && (
