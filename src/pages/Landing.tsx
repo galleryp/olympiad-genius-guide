@@ -31,9 +31,9 @@ const scaleIn = {
 
 const Landing = () => {
   const [stats, setStats] = useState({
-    total_users: 48700,
-    total_problems_solved: 312500,
-    total_problems: 12000,
+    total_users: 124800,
+    total_problems_solved: 891400,
+    total_problems: 50000,
   });
   const { scrollYProgress } = useScroll();
   const opacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
