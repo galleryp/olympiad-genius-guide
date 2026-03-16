@@ -50,7 +50,12 @@ const Landing = () => {
         data.forEach((stat) => {
           statsObj[stat.stat_key] = stat.stat_value;
         });
-        setStats(statsObj);
+        // Only override defaults if DB values are higher
+        setStats(prev => ({
+          total_users: Math.max(prev.total_users, statsObj.total_users ?? 0),
+          total_problems_solved: Math.max(prev.total_problems_solved, statsObj.total_problems_solved ?? 0),
+          total_problems: Math.max(prev.total_problems, statsObj.total_problems ?? 0),
+        }));
       }
     };
 
