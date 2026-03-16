@@ -8,6 +8,11 @@ export interface Flashcard {
   isAIGenerated?: boolean;
 }
 
+export interface DeepDiveSection {
+  title: string;
+  content: string;
+}
+
 export interface APNote {
   id: string;
   unit: string;
@@ -15,6 +20,8 @@ export interface APNote {
   content: string;
   keyPoints: string[];
   subject: "AP Calculus" | "AP Physics" | "AP Chemistry" | "AP Biology";
+  deepDive?: DeepDiveSection[];
+  examTips?: string[];
 }
 
 export const flashcardData: Flashcard[] = [
