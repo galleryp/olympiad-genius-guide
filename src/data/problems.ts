@@ -772,4 +772,8 @@ export const getProblemById = (id: string): Problem | undefined => {
   return allProblems.find(p => p.id === id);
 };
 
+export const getProblemCount = (olympiadId: string): number => {
+  return (olympiadMap[olympiadId] || []).length;
+};
+
 export { allProblems };
