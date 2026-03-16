@@ -14,916 +14,762 @@ export interface Problem {
   conceptTags?: string[];
 }
 
-// Unique problem templates for each subject area
-const mathTopics = ["Algebra", "Geometry", "Number Theory", "Combinatorics", "Probability", "Sequences", "Logic", "Polynomials"];
-const physicsTopics = ["Mechanics", "Electricity", "Magnetism", "Waves", "Thermodynamics", "Optics", "Modern Physics", "Quantum"];
-const chemistryTopics = ["Stoichiometry", "Thermochemistry", "Kinetics", "Equilibrium", "Acids-Bases", "Electrochemistry", "Organic", "Bonding"];
-const biologyTopics = ["Cell Biology", "Genetics", "Ecology", "Evolution", "Anatomy", "Biochemistry", "Microbiology", "Botany"];
-const scienceBowlTopics = ["Biology", "Chemistry", "Physics", "Earth Science", "Math", "Astronomy", "Computer Science", "Energy"];
-const scienceBeeTopics = ["Life Science", "Physical Science", "Earth Science", "Space Science", "Technology", "Health Science", "Environmental", "General Science"];
-const satMathTopics = ["Heart of Algebra", "Problem Solving", "Passport to Advanced Math", "Additional Topics", "Data Analysis"];
-const apCalculusTopics = ["Limits", "Derivatives", "Integrals", "Series", "Differential Equations", "Applications"];
-const apPhysicsTopics = ["Kinematics", "Dynamics", "Energy", "Momentum", "Rotation", "Oscillations", "Electrostatics", "Circuits"];
-const apChemistryTopics = ["Atomic Structure", "Bonding", "Reactions", "Kinetics", "Thermodynamics", "Equilibrium", "Acids-Bases", "Electrochemistry"];
-const apBiologyTopics = ["Cell Structure", "Genetics", "Evolution", "Ecology", "Physiology", "Molecular Biology"];
-
-// Unique math problem templates
-const mathProblemTemplates = [
-  (n: number) => ({
-    problem: `If $f(x) = x^2 + ${n}x + ${n+1}$, find the sum of the roots of $f(x) = 0$.`,
-    choices: [`${-n}`, `${n}`, `${-n-1}`, `${n+1}`, `${-2*n}`],
+// ─────────────────────────────────────────────
+// AMC 8 / AMC 10 / AMC 12 / AIME  (Math)
+// ─────────────────────────────────────────────
+const mathProblems: Problem[] = [
+  {
+    id: "amc8-2024-1",
+    olympiadId: "amc8", year: 2024, number: 1,
+    difficulty: "Easy", topic: "Arithmetic",
+    problem: "What is the value of $100 - 99 + 98 - 97 + \\cdots + 2 - 1$?",
+    choices: ["50", "49", "51", "100", "0"],
     answer: "A",
-    solution: `By Vieta's formulas, sum of roots = $-b/a = -${n}/1 = ${-n}$.`
-  }),
-  (n: number) => ({
-    problem: `How many positive divisors does ${60 + n * 12} have?`,
-    choices: [`${8 + (n % 4)}`, `${10 + (n % 4)}`, `${12 + (n % 4)}`, `${14 + (n % 4)}`, `${16 + (n % 4)}`],
-    answer: ["A", "B", "C", "D", "E"][n % 5],
-    solution: `Factor ${60 + n * 12} and use divisor counting formula.`
-  }),
-  (n: number) => ({
-    problem: `In a triangle with sides ${3+n}, ${4+n}, and ${5+n}, what is the area?`,
-    choices: [`${6 + n * 3}`, `${6 + n * 4}`, `${6 + n * 2}`, `${6 + n * 5}`, `${6 + n}`],
-    answer: ["A", "B", "C", "D", "E"][n % 5],
-    solution: `Use Heron's formula with $s = (3+4+5+3n)/2$.`
-  }),
-  (n: number) => ({
-    problem: `If $\\log_2(x) = ${n + 3}$, what is $\\log_2(x^2)$?`,
-    choices: [`${2*(n+3)}`, `${(n+3)*(n+3)}`, `${n+6}`, `${2*n+3}`, `${n+3}`],
+    hints: [
+      "Pair consecutive terms: $(100-99) + (98-97) + \\cdots$",
+      "Each pair equals $1$, and there are 50 such pairs.",
+      "Count the pairs: from 100 down to 1, that is 50 pairs of $+1$."
+    ],
+    solution: "Group into pairs: $(100-99)+(98-97)+\\cdots+(2-1) = 1+1+\\cdots+1$ (50 times) $= \\boxed{50}$.",
+    conceptTags: ["arithmetic", "pairing"]
+  },
+  {
+    id: "amc8-2024-2",
+    olympiadId: "amc8", year: 2024, number: 2,
+    difficulty: "Easy", topic: "Fractions",
+    problem: "What is $\\dfrac{1}{2} + \\dfrac{1}{3} + \\dfrac{1}{6}$?",
+    choices: ["1", "$\\frac{2}{3}$", "$\\frac{5}{6}$", "$\\frac{3}{4}$", "$\\frac{7}{6}$"],
     answer: "A",
-    solution: `$\\log_2(x^2) = 2\\log_2(x) = 2(${n+3}) = ${2*(n+3)}$.`
-  }),
-  (n: number) => ({
-    problem: `How many ways can ${n + 5} identical balls be distributed into 3 distinct boxes?`,
-    choices: [`$\\binom{${n+7}}{2}$`, `$\\binom{${n+6}}{2}$`, `$\\binom{${n+5}}{2}$`, `${3*(n+5)}`, `$3^{${n+5}}$`],
+    hints: [
+      "Find a common denominator for the three fractions.",
+      "The LCD of 2, 3, and 6 is 6.",
+      "$\\frac{3}{6}+\\frac{2}{6}+\\frac{1}{6} = \\frac{6}{6}$."
+    ],
+    solution: "$\\frac{3}{6}+\\frac{2}{6}+\\frac{1}{6}=\\frac{6}{6}=\\boxed{1}$.",
+    conceptTags: ["fractions", "lcd"]
+  },
+  {
+    id: "amc8-2024-3",
+    olympiadId: "amc8", year: 2024, number: 3,
+    difficulty: "Easy", topic: "Geometry",
+    problem: "A square has perimeter 24. What is its area?",
+    choices: ["36", "24", "48", "16", "144"],
     answer: "A",
-    solution: `Stars and bars: $\\binom{n+k-1}{k-1} = \\binom{${n+5}+3-1}{3-1} = \\binom{${n+7}}{2}$.`
-  }),
-  (n: number) => ({
-    problem: `What is the ${10 + n}th term of the arithmetic sequence starting 5, 8, 11, ...?`,
-    choices: [`${5 + 3*(9+n)}`, `${5 + 3*(10+n)}`, `${5 + 3*(8+n)}`, `${5 + 2*(9+n)}`, `${8 + 3*(9+n)}`],
+    hints: [
+      "A square has 4 equal sides.",
+      "If perimeter is 24, each side is $24/4 = 6$.",
+      "Area $= s^2 = 6^2 = 36$."
+    ],
+    solution: "Side $= 24/4 = 6$. Area $= 6^2 = \\boxed{36}$.",
+    conceptTags: ["geometry", "squares"]
+  },
+  {
+    id: "amc8-2024-4",
+    olympiadId: "amc8", year: 2024, number: 4,
+    difficulty: "Medium", topic: "Number Theory",
+    problem: "How many positive integers less than 100 are divisible by both 4 and 6?",
+    choices: ["8", "16", "4", "12", "6"],
     answer: "A",
-    solution: `$a_n = 5 + (n-1)(3)$. For $n=${10+n}$: $5 + ${9+n} \\times 3 = ${5 + 3*(9+n)}$.`
-  }),
-  (n: number) => ({
-    problem: `A circle has radius ${n + 4}. What is the length of an arc subtended by a ${60 + n * 10}° central angle?`,
-    choices: [`$\\frac{${(60 + n*10)*(n+4)}\\pi}{180}$`, `$\\frac{${(n+4)}\\pi}{3}$`, `$2\\pi(${n+4})$`, `${n+4}$`, `$\\frac{\\pi}{${n+4}}$`],
+    hints: [
+      "Being divisible by both 4 and 6 means divisible by $\\text{lcm}(4,6)$.",
+      "$\\text{lcm}(4,6) = 12$.",
+      "Count multiples of 12 less than 100: $12, 24, 36, \\ldots, 96$."
+    ],
+    solution: "$\\text{lcm}(4,6)=12$. Multiples of 12 less than 100: $\\lfloor 99/12 \\rfloor = \\boxed{8}$.",
+    conceptTags: ["lcm", "divisibility"]
+  },
+  {
+    id: "amc8-2024-5",
+    olympiadId: "amc8", year: 2024, number: 5,
+    difficulty: "Medium", topic: "Combinatorics",
+    problem: "In how many ways can you choose 2 students from a group of 5 to form a committee?",
+    choices: ["10", "20", "5", "15", "25"],
     answer: "A",
-    solution: `Arc length = $\\frac{\\theta}{360} \\times 2\\pi r$.`
-  }),
-  (n: number) => ({
-    problem: `If $3^x = ${Math.pow(3, n + 2)}$, what is $9^x$?`,
-    choices: [`${Math.pow(9, n + 2)}`, `${Math.pow(3, n + 2)}`, `${Math.pow(27, n + 2)}`, `${2 * Math.pow(3, n + 2)}`, `${Math.pow(3, 2*n + 4)}`],
+    hints: [
+      "Order doesn't matter when choosing a committee.",
+      "Use combinations: $\\binom{5}{2}$.",
+      "$\\binom{5}{2} = \\frac{5!}{2! \\cdot 3!} = 10$."
+    ],
+    solution: "$\\binom{5}{2} = \\frac{5 \\cdot 4}{2} = \\boxed{10}$.",
+    conceptTags: ["combinatorics", "combinations"]
+  },
+  {
+    id: "amc10-2024-1",
+    olympiadId: "amc10", year: 2024, number: 1,
+    difficulty: "Easy", topic: "Algebra",
+    problem: "If $2x + 3 = 11$, what is the value of $4x + 6$?",
+    choices: ["22", "8", "19", "16", "11"],
     answer: "A",
-    solution: `$9^x = (3^2)^x = 3^{2x} = (3^x)^2 = ${Math.pow(3, n + 2)}^2 = ${Math.pow(9, n + 2)}$.`
-  }),
-  (n: number) => ({
-    problem: `In how many ways can ${n + 3} people sit in a row?`,
-    choices: [`${[6, 24, 120, 720, 5040][n % 5]}`, `${[24, 120, 720, 5040, 40320][(n+1) % 5]}`, `${(n+3)*(n+2)}`, `$2^{${n+3}}$`, `${n+3}`],
+    hints: [
+      "Notice that $4x+6 = 2(2x+3)$.",
+      "You don't need to solve for $x$ directly.",
+      "$2(2x+3) = 2 \\cdot 11 = 22$."
+    ],
+    solution: "$4x+6 = 2(2x+3) = 2(11) = \\boxed{22}$.",
+    conceptTags: ["algebra", "substitution"]
+  },
+  {
+    id: "amc10-2024-2",
+    olympiadId: "amc10", year: 2024, number: 2,
+    difficulty: "Medium", topic: "Geometry",
+    problem: "The area of a circle is $49\\pi$. What is its circumference?",
+    choices: ["$14\\pi$", "$7\\pi$", "$49\\pi$", "$28\\pi$", "$98\\pi$"],
     answer: "A",
-    solution: `${n+3} people can sit in ${n+3}! ways.`
-  }),
-  (n: number) => ({
-    problem: `Find the remainder when $${17 + n * 7}$ is divided by ${5 + n % 3}.`,
-    choices: [`${(17 + n * 7) % (5 + n % 3)}`, `${((17 + n * 7) % (5 + n % 3)) + 1}`, `${((17 + n * 7) % (5 + n % 3)) + 2}`, `0`, `${5 + n % 3 - 1}`],
+    hints: [
+      "Use $A = \\pi r^2$ to find the radius.",
+      "$\\pi r^2 = 49\\pi \\Rightarrow r = 7$.",
+      "Circumference $= 2\\pi r = 14\\pi$."
+    ],
+    solution: "$r = 7$. Circumference $= 2\\pi(7) = \\boxed{14\\pi}$.",
+    conceptTags: ["geometry", "circles"]
+  },
+  {
+    id: "amc10-2024-3",
+    olympiadId: "amc10", year: 2024, number: 3,
+    difficulty: "Medium", topic: "Number Theory",
+    problem: "What is the sum of all positive divisors of 36?",
+    choices: ["91", "55", "72", "81", "100"],
     answer: "A",
-    solution: `${17 + n * 7} = ${Math.floor((17 + n * 7) / (5 + n % 3))} × ${5 + n % 3} + ${(17 + n * 7) % (5 + n % 3)}.`
-  }),
+    hints: [
+      "First, find the prime factorization: $36 = 2^2 \\cdot 3^2$.",
+      "Use the sum-of-divisors formula: $\\sigma(p^a) = \\frac{p^{a+1}-1}{p-1}$.",
+      "$\\sigma(36) = \\sigma(2^2) \\cdot \\sigma(3^2) = 7 \\cdot 13 = 91$."
+    ],
+    solution: "$36 = 2^2 \\cdot 3^2$. $\\sigma(36) = (1+2+4)(1+3+9) = 7 \\cdot 13 = \\boxed{91}$.",
+    conceptTags: ["number-theory", "divisors"]
+  },
+  {
+    id: "amc10-2024-4",
+    olympiadId: "amc10", year: 2024, number: 4,
+    difficulty: "Hard", topic: "Probability",
+    problem: "A bag has 3 red and 4 blue marbles. If you pick 2 marbles at random, what is the probability both are the same color?",
+    choices: ["$\\frac{3}{7}$", "$\\frac{4}{7}$", "$\\frac{2}{7}$", "$\\frac{1}{2}$", "$\\frac{5}{7}$"],
+    answer: "A",
+    hints: [
+      "Total ways to pick 2 from 7: $\\binom{7}{2} = 21$.",
+      "Both red: $\\binom{3}{2} = 3$. Both blue: $\\binom{4}{2} = 6$.",
+      "P(same color) $= (3+6)/21 = 9/21 = 3/7$."
+    ],
+    solution: "$P = \\frac{\\binom{3}{2}+\\binom{4}{2}}{\\binom{7}{2}} = \\frac{3+6}{21} = \\frac{9}{21} = \\boxed{\\frac{3}{7}}$.",
+    conceptTags: ["probability", "combinations"]
+  },
+  {
+    id: "amc10-2024-5",
+    olympiadId: "amc10", year: 2024, number: 5,
+    difficulty: "Hard", topic: "Algebra",
+    problem: "For how many real values of $k$ does $x^2 + kx + 9 = 0$ have exactly one real solution?",
+    choices: ["2", "1", "0", "4", "infinitely many"],
+    answer: "A",
+    hints: [
+      "Exactly one real solution means the discriminant equals zero.",
+      "$\\Delta = k^2 - 4(1)(9) = 0$.",
+      "$k^2 = 36 \\Rightarrow k = \\pm 6$, so 2 values."
+    ],
+    solution: "$\\Delta = k^2 - 36 = 0 \\Rightarrow k = \\pm 6$. There are $\\boxed{2}$ values.",
+    conceptTags: ["algebra", "discriminant", "quadratics"]
+  },
+  {
+    id: "amc12-2024-1",
+    olympiadId: "amc12", year: 2024, number: 1,
+    difficulty: "Medium", topic: "Polynomials",
+    problem: "The polynomial $p(x) = x^3 - 6x^2 + 11x - 6$ has three positive integer roots. What is their product?",
+    choices: ["6", "11", "3", "9", "12"],
+    answer: "A",
+    hints: [
+      "By Vieta's formulas, the product of the roots equals $-(-6)/1 = 6$.",
+      "Verify: the roots are 1, 2, 3, which multiply to 6.",
+      "Alternatively, factor: $(x-1)(x-2)(x-3)$."
+    ],
+    solution: "By Vieta's, product of roots $= \\frac{-(-6)}{1} = \\boxed{6}$. (Roots are 1, 2, 3.)",
+    conceptTags: ["polynomials", "vieta"]
+  },
+  {
+    id: "amc12-2024-2",
+    olympiadId: "amc12", year: 2024, number: 2,
+    difficulty: "Hard", topic: "Complex Numbers",
+    problem: "What is $|1 + i|^{10}$, where $i = \\sqrt{-1}$?",
+    choices: ["32", "16", "$10\\sqrt{2}$", "$2^5$", "64"],
+    answer: "A",
+    hints: [
+      "Compute the modulus: $|1+i| = \\sqrt{1^2+1^2} = \\sqrt{2}$.",
+      "Use the property $|z^n| = |z|^n$.",
+      "$|1+i|^{10} = (\\sqrt{2})^{10} = 2^5 = 32$."
+    ],
+    solution: "$|1+i|^{10} = (\\sqrt{2})^{10} = 2^{10/2} = 2^5 = \\boxed{32}$.",
+    conceptTags: ["complex-numbers", "modulus"]
+  },
+  {
+    id: "amc12-2024-3",
+    olympiadId: "amc12", year: 2024, number: 3,
+    difficulty: "Hard", topic: "Combinatorics",
+    problem: "How many 4-letter strings using the letters A, B, C (with repetition allowed) contain at least one A?",
+    choices: ["65", "81", "48", "56", "72"],
+    answer: "A",
+    hints: [
+      "Use complementary counting: total minus strings with no A.",
+      "Total 4-letter strings: $3^4 = 81$.",
+      "Strings with no A (only B, C): $2^4 = 16$. Answer: $81-16=65$."
+    ],
+    solution: "Total $= 3^4 = 81$. No A: $2^4 = 16$. At least one A: $81-16 = \\boxed{65}$.",
+    conceptTags: ["combinatorics", "complementary-counting"]
+  },
+  {
+    id: "amc12-2024-4",
+    olympiadId: "amc12", year: 2024, number: 4,
+    difficulty: "Very Hard", topic: "Number Theory",
+    problem: "What is the remainder when $2^{100}$ is divided by 7?",
+    choices: ["2", "1", "4", "0", "6"],
+    answer: "A",
+    hints: [
+      "Find the pattern of powers of 2 mod 7: $2^1=2, 2^2=4, 2^3=1 \\pmod 7$.",
+      "The order of 2 mod 7 is 3.",
+      "$100 = 3 \\cdot 33 + 1$, so $2^{100} \\equiv 2^1 = 2 \\pmod 7$."
+    ],
+    solution: "$2^3 = 8 \\equiv 1 \\pmod 7$. $100 = 3(33)+1 \\Rightarrow 2^{100} \\equiv 2^1 = \\boxed{2} \\pmod 7$.",
+    conceptTags: ["modular-arithmetic", "number-theory"]
+  },
+  {
+    id: "aime-2024-1",
+    olympiadId: "aime", year: 2024, number: 1,
+    difficulty: "Hard", topic: "Number Theory",
+    problem: "Find the sum of all positive integers $n$ such that $n^2 - 19n + 99$ is a perfect square.",
+    choices: ["38"],
+    answer: "38",
+    hints: [
+      "Let $n^2 - 19n + 99 = k^2$ for non-negative integer $k$.",
+      "Rewrite as $(n - 19/2)^2 - (19/2)^2 + 99 = k^2$, or analyze directly.",
+      "Try values near $n \\approx 9$ or $10$; also check $n = 1$ and $n = 18$."
+    ],
+    solution: "Setting $n^2-19n+99=k^2$: for $n=1$: $81=9^2$✓; $n=9$: $9=3^2$✓; $n=10$: $9=3^2$✓; $n=18$: $81=9^2$✓. Sum $= 1+9+10+18 = \\boxed{38}$.",
+    conceptTags: ["number-theory", "perfect-squares"]
+  },
+  {
+    id: "aime-2024-2",
+    olympiadId: "aime", year: 2024, number: 2,
+    difficulty: "Hard", topic: "Combinatorics",
+    problem: "In how many ways can 8 people be divided into two groups of 4 (where the groups are unlabeled)?",
+    choices: ["35"],
+    answer: "35",
+    hints: [
+      "First choose 4 people for one group: $\\binom{8}{4}$ ways.",
+      "But since the two groups are interchangeable, divide by 2.",
+      "$\\binom{8}{4}/2 = 70/2 = 35$."
+    ],
+    solution: "$\\binom{8}{4}/2 = 70/2 = \\boxed{35}$.",
+    conceptTags: ["combinatorics", "combinations"]
+  },
+  {
+    id: "aime-2024-3",
+    olympiadId: "aime", year: 2024, number: 3,
+    difficulty: "Very Hard", topic: "Geometry",
+    problem: "A right triangle has legs of length 3 and 4. Find the radius of the inscribed circle.",
+    choices: ["1"],
+    answer: "1",
+    hints: [
+      "For a right triangle: $r = (a + b - c)/2$ where $c$ is the hypotenuse.",
+      "Hypotenuse $c = \\sqrt{3^2+4^2} = 5$.",
+      "$r = (3+4-5)/2 = 2/2 = 1$."
+    ],
+    solution: "For a right triangle with legs $a,b$ and hypotenuse $c$: $r = (a+b-c)/2 = (3+4-5)/2 = \\boxed{1}$.",
+    conceptTags: ["geometry", "incircle"]
+  },
 ];
 
-// Unique physics problem templates
-const physicsProblemTemplates = [
-  (n: number) => ({
-    problem: `A ball is thrown upward with initial velocity ${10 + n * 2} m/s. How high does it rise? (g = 10 m/s²)`,
-    choices: [`${Math.pow(10 + n * 2, 2) / 20} m`, `${Math.pow(10 + n * 2, 2) / 10} m`, `${(10 + n * 2) * 2} m`, `${10 + n * 2} m`, `${Math.pow(10 + n * 2, 2) / 40} m`],
+// ─────────────────────────────────────────────
+// USAPhO  (Physics)
+// ─────────────────────────────────────────────
+const physicsProblems: Problem[] = [
+  {
+    id: "uspho-2024-1",
+    olympiadId: "uspho", year: 2024, number: 1,
+    difficulty: "Easy", topic: "Mechanics",
+    problem: "A block of mass $m = 2\\text{ kg}$ is pushed along a frictionless surface by a net force $F = 10\\text{ N}$. What is its acceleration?",
+    choices: ["$5\\text{ m/s}^2$", "$20\\text{ m/s}^2$", "$0.2\\text{ m/s}^2$", "$12\\text{ m/s}^2$", "$8\\text{ m/s}^2$"],
     answer: "A",
-    solution: `Using $v^2 = u^2 - 2gh$, at max height $v=0$: $h = u^2/(2g) = ${Math.pow(10 + n * 2, 2)}/20 = ${Math.pow(10 + n * 2, 2) / 20}$ m.`
-  }),
-  (n: number) => ({
-    problem: `A ${2 + n} kg mass hangs from a spring with constant ${50 + n * 10} N/m. Find the extension.`,
-    choices: [`${((2 + n) * 10 / (50 + n * 10)).toFixed(2)} m`, `${((2 + n) * 10 / (50 + n * 10) * 2).toFixed(2)} m`, `${((2 + n) / (50 + n * 10)).toFixed(2)} m`, `${(50 + n * 10) / ((2 + n) * 10)} m`, `${((2 + n) * (50 + n * 10) / 100).toFixed(2)} m`],
+    hints: [
+      "Apply Newton's second law: $F = ma$.",
+      "Solve for $a = F/m$.",
+      "$a = 10\\text{ N} / 2\\text{ kg} = 5\\text{ m/s}^2$."
+    ],
+    solution: "$a = F/m = 10/2 = \\boxed{5\\text{ m/s}^2}$.",
+    conceptTags: ["mechanics", "newton's-laws"]
+  },
+  {
+    id: "uspho-2024-2",
+    olympiadId: "uspho", year: 2024, number: 2,
+    difficulty: "Easy", topic: "Energy",
+    problem: "A $5\\text{ kg}$ ball falls from rest through a height of $20\\text{ m}$ (ignore air resistance, $g = 10\\text{ m/s}^2$). What is its speed just before hitting the ground?",
+    choices: ["$20\\text{ m/s}$", "$10\\text{ m/s}$", "$200\\text{ m/s}$", "$2\\text{ m/s}$", "$14.1\\text{ m/s}$"],
     answer: "A",
-    solution: `$F = kx$, so $x = mg/k = ${(2 + n) * 10}/${50 + n * 10}$ m.`
-  }),
-  (n: number) => ({
-    problem: `Two resistors of ${10 + n} Ω and ${20 + n * 2} Ω are in parallel. Find equivalent resistance.`,
-    choices: [`${((10 + n) * (20 + n * 2) / (30 + n * 3)).toFixed(1)} Ω`, `${30 + n * 3} Ω`, `${10 + n} Ω`, `${20 + n * 2} Ω`, `${(10 + n) / 2} Ω`],
+    hints: [
+      "Use conservation of energy: $mgh = \\frac{1}{2}mv^2$.",
+      "Mass cancels: $v = \\sqrt{2gh}$.",
+      "$v = \\sqrt{2(10)(20)} = \\sqrt{400} = 20\\text{ m/s}$."
+    ],
+    solution: "$v = \\sqrt{2gh} = \\sqrt{2(10)(20)} = \\boxed{20\\text{ m/s}}$.",
+    conceptTags: ["energy", "kinematics"]
+  },
+  {
+    id: "uspho-2024-3",
+    olympiadId: "uspho", year: 2024, number: 3,
+    difficulty: "Medium", topic: "Electricity",
+    problem: "Three resistors of $2\\,\\Omega$, $3\\,\\Omega$, and $6\\,\\Omega$ are connected in parallel. What is the equivalent resistance?",
+    choices: ["$1\\,\\Omega$", "$11\\,\\Omega$", "$\\frac{1}{11}\\,\\Omega$", "$3\\,\\Omega$", "$2\\,\\Omega$"],
     answer: "A",
-    solution: `$1/R_{eq} = 1/R_1 + 1/R_2$, so $R_{eq} = R_1 R_2/(R_1 + R_2)$.`
-  }),
-  (n: number) => ({
-    problem: `A wave has frequency ${100 + n * 20} Hz and wavelength ${2 + n * 0.5} m. Find its speed.`,
-    choices: [`${(100 + n * 20) * (2 + n * 0.5)} m/s`, `${(100 + n * 20) / (2 + n * 0.5)} m/s`, `${(2 + n * 0.5) / (100 + n * 20)} m/s`, `${100 + n * 20} m/s`, `${2 + n * 0.5} m/s`],
+    hints: [
+      "For parallel resistors: $\\frac{1}{R_{eq}} = \\frac{1}{R_1}+\\frac{1}{R_2}+\\frac{1}{R_3}$.",
+      "$\\frac{1}{R_{eq}} = \\frac{1}{2}+\\frac{1}{3}+\\frac{1}{6} = \\frac{3+2+1}{6} = 1$.",
+      "$R_{eq} = 1\\,\\Omega$."
+    ],
+    solution: "$\\frac{1}{R_{eq}} = \\frac{1}{2}+\\frac{1}{3}+\\frac{1}{6} = 1$, so $R_{eq} = \\boxed{1\\,\\Omega}$.",
+    conceptTags: ["electricity", "circuits"]
+  },
+  {
+    id: "uspho-2024-4",
+    olympiadId: "uspho", year: 2024, number: 4,
+    difficulty: "Medium", topic: "Waves",
+    problem: "A sound wave in air has frequency $440\\text{ Hz}$. If the speed of sound is $340\\text{ m/s}$, what is the wavelength?",
+    choices: ["$\\approx 0.773\\text{ m}$", "$149600\\text{ m}$", "$1\\text{ m}$", "$0.5\\text{ m}$", "$880\\text{ m}$"],
     answer: "A",
-    solution: `$v = f\\lambda = ${100 + n * 20} \\times ${2 + n * 0.5} = ${(100 + n * 20) * (2 + n * 0.5)}$ m/s.`
-  }),
-  (n: number) => ({
-    problem: `An object of mass ${5 + n} kg moves at ${4 + n} m/s. What is its kinetic energy?`,
-    choices: [`${0.5 * (5 + n) * Math.pow(4 + n, 2)} J`, `${(5 + n) * (4 + n)} J`, `${0.5 * (5 + n) * (4 + n)} J`, `${Math.pow(4 + n, 2)} J`, `${(5 + n) * Math.pow(4 + n, 2)} J`],
+    hints: [
+      "Use the wave equation: $v = f\\lambda$.",
+      "Solve for $\\lambda = v/f$.",
+      "$\\lambda = 340/440 \\approx 0.773\\text{ m}$."
+    ],
+    solution: "$\\lambda = v/f = 340/440 \\approx \\boxed{0.773\\text{ m}}$.",
+    conceptTags: ["waves", "sound"]
+  },
+  {
+    id: "uspho-2024-5",
+    olympiadId: "uspho", year: 2024, number: 5,
+    difficulty: "Hard", topic: "Thermodynamics",
+    problem: "An ideal gas undergoes an isothermal compression at $T = 300\\text{ K}$. Its volume is reduced from $4\\text{ L}$ to $1\\text{ L}$. By what factor does its pressure change?",
+    choices: ["4", "1/4", "3", "1/3", "$\\sqrt{4}$"],
     answer: "A",
-    solution: `$KE = \\frac{1}{2}mv^2 = \\frac{1}{2}(${5 + n})(${4 + n})^2 = ${0.5 * (5 + n) * Math.pow(4 + n, 2)}$ J.`
-  }),
-  (n: number) => ({
-    problem: `A ${n + 1} μF capacitor is charged to ${10 + n * 5} V. What charge does it store?`,
-    choices: [`${(n + 1) * (10 + n * 5)} μC`, `${(n + 1) / (10 + n * 5)} μC`, `${(10 + n * 5) / (n + 1)} μC`, `${(n + 1) + (10 + n * 5)} μC`, `${Math.pow(10 + n * 5, 2) / (n + 1)} μC`],
+    hints: [
+      "Isothermal means constant temperature.",
+      "By ideal gas law: $P_1V_1 = P_2V_2$.",
+      "$P_2/P_1 = V_1/V_2 = 4/1 = 4$."
+    ],
+    solution: "Isothermal: $P_1V_1=P_2V_2 \\Rightarrow P_2/P_1 = V_1/V_2 = 4/1 = \\boxed{4}$.",
+    conceptTags: ["thermodynamics", "ideal-gas"]
+  },
+  {
+    id: "uspho-2024-6",
+    olympiadId: "uspho", year: 2024, number: 6,
+    difficulty: "Hard", topic: "Modern Physics",
+    problem: "A photon has energy $E = 3.1\\text{ eV}$. Using $hc = 1240\\text{ eV·nm}$, what is its wavelength?",
+    choices: ["$400\\text{ nm}$", "$310\\text{ nm}$", "$620\\text{ nm}$", "$1240\\text{ nm}$", "$200\\text{ nm}$"],
     answer: "A",
-    solution: `$Q = CV = ${n + 1} \\times ${10 + n * 5} = ${(n + 1) * (10 + n * 5)}$ μC.`
-  }),
-  (n: number) => ({
-    problem: `A photon has wavelength ${400 + n * 50} nm. What is its energy? (Use $E = hc/\\lambda$, $hc = 1240$ eV·nm)`,
-    choices: [`${(1240 / (400 + n * 50)).toFixed(2)} eV`, `${(1240 * (400 + n * 50) / 1000).toFixed(2)} eV`, `${((400 + n * 50) / 1240).toFixed(2)} eV`, `${(400 + n * 50)} eV`, `1240 eV`],
+    hints: [
+      "Use $E = hc/\\lambda$, so $\\lambda = hc/E$.",
+      "$\\lambda = 1240\\text{ eV·nm} / 3.1\\text{ eV}$.",
+      "$\\lambda = 400\\text{ nm}$ (blue/violet visible light)."
+    ],
+    solution: "$\\lambda = \\frac{hc}{E} = \\frac{1240}{3.1} = \\boxed{400\\text{ nm}}$.",
+    conceptTags: ["modern-physics", "photons"]
+  },
+  {
+    id: "uspho-2024-7",
+    olympiadId: "uspho", year: 2024, number: 7,
+    difficulty: "Very Hard", topic: "Mechanics",
+    problem: "A uniform rod of length $L$ and mass $M$ is pivoted at one end and released from horizontal. What is the angular acceleration at the moment of release?",
+    choices: ["$\\dfrac{3g}{2L}$", "$\\dfrac{g}{L}$", "$\\dfrac{g}{2L}$", "$\\dfrac{2g}{L}$", "$\\dfrac{g}{3L}$"],
     answer: "A",
-    solution: `$E = hc/\\lambda = 1240/${400 + n * 50} = ${(1240 / (400 + n * 50)).toFixed(2)}$ eV.`
-  }),
-  (n: number) => ({
-    problem: `A car accelerates from rest at ${2 + n * 0.5} m/s² for ${4 + n} seconds. What distance does it travel?`,
-    choices: [`${0.5 * (2 + n * 0.5) * Math.pow(4 + n, 2)} m`, `${(2 + n * 0.5) * (4 + n)} m`, `${(2 + n * 0.5) * Math.pow(4 + n, 2)} m`, `${0.5 * (4 + n) * (2 + n * 0.5)} m`, `${Math.pow(4 + n, 2)} m`],
-    answer: "A",
-    solution: `$s = \\frac{1}{2}at^2 = \\frac{1}{2}(${2 + n * 0.5})(${4 + n})^2 = ${0.5 * (2 + n * 0.5) * Math.pow(4 + n, 2)}$ m.`
-  }),
+    hints: [
+      "The torque about the pivot is $\\tau = Mg \\cdot (L/2)$ (weight acts at center).",
+      "Moment of inertia of a rod about end: $I = ML^2/3$.",
+      "$\\alpha = \\tau/I = \\frac{MgL/2}{ML^2/3} = \\frac{3g}{2L}$."
+    ],
+    solution: "$\\tau = Mg(L/2)$, $I = ML^2/3$. $\\alpha = \\tau/I = \\frac{MgL/2}{ML^2/3} = \\boxed{\\dfrac{3g}{2L}}$.",
+    conceptTags: ["rotational-mechanics", "torque"]
+  },
 ];
 
-// Unique chemistry problem templates
-const chemistryProblemTemplates = [
-  (n: number) => ({
-    problem: `How many moles of CO₂ are produced when ${2 + n} moles of C₃H₈ undergo complete combustion?`,
-    choices: [`${3 * (2 + n)} mol`, `${(2 + n)} mol`, `${4 * (2 + n)} mol`, `${5 * (2 + n)} mol`, `${2 * (2 + n)} mol`],
+// ─────────────────────────────────────────────
+// USABO  (Biology)
+// ─────────────────────────────────────────────
+const biologyProblems: Problem[] = [
+  {
+    id: "usabo-2024-1",
+    olympiadId: "usabo", year: 2024, number: 1,
+    difficulty: "Easy", topic: "Cell Biology",
+    problem: "Which organelle is responsible for synthesizing proteins in eukaryotic cells?",
+    choices: ["Ribosome", "Mitochondria", "Golgi apparatus", "Lysosome", "Vacuole"],
     answer: "A",
-    solution: `C₃H₈ + 5O₂ → 3CO₂ + 4H₂O. ${2 + n} mol C₃H₈ produces ${3 * (2 + n)} mol CO₂.`
-  }),
-  (n: number) => ({
-    problem: `A solution has [H⁺] = $10^{-${3 + n}}$ M. What is its pH?`,
-    choices: [`${3 + n}`, `${-(3 + n)}`, `${14 - (3 + n)}`, `${1 / (3 + n)}`, `${Math.pow(10, 3 + n)}`],
+    hints: [
+      "This organelle reads mRNA and assembles amino acids.",
+      "It can be found both free in the cytoplasm and attached to the ER.",
+      "Protein synthesis = translation = ribosome."
+    ],
+    solution: "Ribosomes carry out translation, assembling proteins from mRNA. Answer: $\\boxed{\\text{Ribosome}}$.",
+    conceptTags: ["cell-biology", "organelles", "translation"]
+  },
+  {
+    id: "usabo-2024-2",
+    olympiadId: "usabo", year: 2024, number: 2,
+    difficulty: "Easy", topic: "Genetics",
+    problem: "A heterozygous (Aa) organism self-fertilizes. What fraction of offspring will be homozygous dominant (AA)?",
+    choices: ["$\\frac{1}{4}$", "$\\frac{1}{2}$", "$\\frac{3}{4}$", "0", "1"],
     answer: "A",
-    solution: `pH = -log[H⁺] = -log($10^{-${3 + n}}$) = ${3 + n}.`
-  }),
-  (n: number) => ({
-    problem: `For a first-order reaction with k = ${0.1 + n * 0.02} s⁻¹, what is the half-life?`,
-    choices: [`${(0.693 / (0.1 + n * 0.02)).toFixed(1)} s`, `${(0.1 + n * 0.02).toFixed(2)} s`, `${(1 / (0.1 + n * 0.02)).toFixed(1)} s`, `${(0.693 * (0.1 + n * 0.02)).toFixed(3)} s`, `6.93 s`],
+    hints: [
+      "Set up a Punnett square for Aa × Aa.",
+      "Possible offspring: AA, Aa, Aa, aa.",
+      "AA appears once out of 4 combinations."
+    ],
+    solution: "Punnett square: AA : Aa : aa = 1:2:1. Fraction AA $= \\boxed{1/4}$.",
+    conceptTags: ["genetics", "mendelian", "punnett-square"]
+  },
+  {
+    id: "usabo-2024-3",
+    olympiadId: "usabo", year: 2024, number: 3,
+    difficulty: "Medium", topic: "Ecology",
+    problem: "A population of 500 deer grows at $r = 0.10$ per year with carrying capacity $K = 2000$. According to the logistic model, what is $dN/dt$ right now?",
+    choices: ["$37.5$", "$50$", "$100$", "$500$", "$25$"],
     answer: "A",
-    solution: `$t_{1/2} = 0.693/k = 0.693/${0.1 + n * 0.02} = ${(0.693 / (0.1 + n * 0.02)).toFixed(1)}$ s.`
-  }),
-  (n: number) => ({
-    problem: `What is the molarity of a solution with ${n + 2} moles of NaCl in ${0.5 + n * 0.1} L?`,
-    choices: [`${((n + 2) / (0.5 + n * 0.1)).toFixed(2)} M`, `${((0.5 + n * 0.1) / (n + 2)).toFixed(2)} M`, `${(n + 2) * (0.5 + n * 0.1)} M`, `${(n + 2) + (0.5 + n * 0.1)} M`, `${n + 2} M`],
+    hints: [
+      "Logistic growth: $\\frac{dN}{dt} = rN\\left(1 - \\frac{N}{K}\\right)$.",
+      "Plug in $r=0.1$, $N=500$, $K=2000$.",
+      "$\\frac{dN}{dt} = 0.1(500)(1-500/2000) = 50(0.75) = 37.5$."
+    ],
+    solution: "$\\frac{dN}{dt} = 0.1(500)(1-\\frac{500}{2000}) = 50 \\times 0.75 = \\boxed{37.5}\\text{ deer/year}$.",
+    conceptTags: ["ecology", "logistic-growth"]
+  },
+  {
+    id: "usabo-2024-4",
+    olympiadId: "usabo", year: 2024, number: 4,
+    difficulty: "Medium", topic: "Biochemistry",
+    problem: "When $[S] = K_m$ in Michaelis-Menten kinetics, what fraction of $V_{\\max}$ is achieved?",
+    choices: ["50%", "25%", "75%", "100%", "33%"],
     answer: "A",
-    solution: `M = mol/L = ${n + 2}/${0.5 + n * 0.1} = ${((n + 2) / (0.5 + n * 0.1)).toFixed(2)} M.`
-  }),
-  (n: number) => ({
-    problem: `If ΔH = ${-100 - n * 20} kJ and ΔS = ${-200 - n * 10} J/K, at what temperature is ΔG = 0?`,
-    choices: [`${Math.abs((-100 - n * 20) * 1000 / (-200 - n * 10)).toFixed(0)} K`, `${Math.abs((-200 - n * 10) / (-100 - n * 20)).toFixed(0)} K`, `${Math.abs((-100 - n * 20) / (-200 - n * 10)).toFixed(2)} K`, `298 K`, `0 K`],
+    hints: [
+      "Recall the Michaelis-Menten equation: $v = \\frac{V_{\\max}[S]}{K_m + [S]}$.",
+      "Substitute $[S] = K_m$.",
+      "$v = \\frac{V_{\\max} K_m}{K_m + K_m} = \\frac{V_{\\max}}{2} = 50\\%\\,V_{\\max}$."
+    ],
+    solution: "$v = \\frac{V_{\\max}K_m}{2K_m} = \\frac{V_{\\max}}{2}$. This is $\\boxed{50\\%}$ of $V_{\\max}$.",
+    conceptTags: ["biochemistry", "enzyme-kinetics"]
+  },
+  {
+    id: "usabo-2024-5",
+    olympiadId: "usabo", year: 2024, number: 5,
+    difficulty: "Hard", topic: "Evolution",
+    problem: "In a Hardy-Weinberg population, the frequency of a recessive allele $q = 0.3$. What is the expected frequency of heterozygotes?",
+    choices: ["0.42", "0.09", "0.49", "0.30", "0.21"],
     answer: "A",
-    solution: `ΔG = ΔH - TΔS = 0 → T = ΔH/ΔS = ${(-100 - n * 20) * 1000}/${-200 - n * 10} = ${Math.abs((-100 - n * 20) * 1000 / (-200 - n * 10)).toFixed(0)} K.`
-  }),
-  (n: number) => ({
-    problem: `How many grams of H₂O are in ${n + 1} moles? (Molar mass of H₂O = 18 g/mol)`,
-    choices: [`${(n + 1) * 18} g`, `${(n + 1) / 18} g`, `${n + 1} g`, `18 g`, `${18 / (n + 1)} g`],
+    hints: [
+      "Under HWE, $p + q = 1$, so $p = 0.7$.",
+      "Frequency of heterozygotes $= 2pq$.",
+      "$2(0.7)(0.3) = 0.42$."
+    ],
+    solution: "$p = 1-q = 0.7$. Freq(Aa) $= 2pq = 2(0.7)(0.3) = \\boxed{0.42}$.",
+    conceptTags: ["evolution", "hardy-weinberg"]
+  },
+  {
+    id: "usabo-2024-6",
+    olympiadId: "usabo", year: 2024, number: 6,
+    difficulty: "Hard", topic: "Cell Biology",
+    problem: "During which phase of the cell cycle does DNA replication occur?",
+    choices: ["S phase", "G1 phase", "G2 phase", "M phase", "G0 phase"],
     answer: "A",
-    solution: `mass = mol × molar mass = ${n + 1} × 18 = ${(n + 1) * 18} g.`
-  }),
-  (n: number) => ({
-    problem: `What volume does ${n + 1} mol of ideal gas occupy at STP? (Molar volume = 22.4 L/mol)`,
-    choices: [`${((n + 1) * 22.4).toFixed(1)} L`, `${(22.4 / (n + 1)).toFixed(1)} L`, `22.4 L`, `${n + 1} L`, `${((n + 1) / 22.4).toFixed(2)} L`],
-    answer: "A",
-    solution: `V = n × 22.4 = ${n + 1} × 22.4 = ${((n + 1) * 22.4).toFixed(1)} L.`
-  }),
-  (n: number) => ({
-    problem: `A buffer has [HA] = ${0.1 + n * 0.05} M and [A⁻] = ${0.2 + n * 0.1} M. If pKₐ = 4.75, what is the pH?`,
-    choices: [`${(4.75 + Math.log10((0.2 + n * 0.1) / (0.1 + n * 0.05))).toFixed(2)}`, `4.75`, `${(4.75 - Math.log10((0.2 + n * 0.1) / (0.1 + n * 0.05))).toFixed(2)}`, `${4.75 * 2}`, `${((0.2 + n * 0.1) / (0.1 + n * 0.05)).toFixed(2)}`],
-    answer: "A",
-    solution: `pH = pKₐ + log([A⁻]/[HA]) = 4.75 + log(${(0.2 + n * 0.1) / (0.1 + n * 0.05)}) = ${(4.75 + Math.log10((0.2 + n * 0.1) / (0.1 + n * 0.05))).toFixed(2)}.`
-  }),
+    hints: [
+      "The cell cycle consists of interphase (G1, S, G2) and mitosis (M phase).",
+      "S stands for Synthesis.",
+      "DNA synthesis (replication) happens in S phase."
+    ],
+    solution: "DNA replication takes place during the $\\boxed{\\text{S (Synthesis) phase}}$ of interphase.",
+    conceptTags: ["cell-biology", "cell-cycle"]
+  },
 ];
 
-// Unique biology problem templates
-const biologyProblemTemplates = [
-  (n: number) => ({
-    problem: `In a population, the frequency of allele A is ${(0.3 + n * 0.05).toFixed(2)}. What is the frequency of AA genotype?`,
-    choices: [`${Math.pow(0.3 + n * 0.05, 2).toFixed(4)}`, `${(0.3 + n * 0.05).toFixed(2)}`, `${(2 * (0.3 + n * 0.05) * (0.7 - n * 0.05)).toFixed(4)}`, `${(0.7 - n * 0.05).toFixed(2)}`, `${Math.pow(0.7 - n * 0.05, 2).toFixed(4)}`],
+// ─────────────────────────────────────────────
+// USNCO  (Chemistry)
+// ─────────────────────────────────────────────
+const chemistryProblems: Problem[] = [
+  {
+    id: "usnco-2024-1",
+    olympiadId: "usnco", year: 2024, number: 1,
+    difficulty: "Easy", topic: "Stoichiometry",
+    problem: "How many grams of $\\text{CO}_2$ are produced when $2\\text{ mol}$ of methane ($\\text{CH}_4$) undergoes complete combustion? ($M_{\\text{CO}_2} = 44\\text{ g/mol}$)",
+    choices: ["88 g", "44 g", "22 g", "176 g", "16 g"],
     answer: "A",
-    solution: `By Hardy-Weinberg, freq(AA) = p² = (${(0.3 + n * 0.05).toFixed(2)})² = ${Math.pow(0.3 + n * 0.05, 2).toFixed(4)}.`
-  }),
-  (n: number) => ({
-    problem: `A population of ${100 + n * 20} bacteria doubles every ${30 + n * 5} minutes. How many bacteria after ${60 + n * 10} minutes?`,
-    choices: [`${(100 + n * 20) * Math.pow(2, (60 + n * 10) / (30 + n * 5))}`, `${(100 + n * 20) * 2}`, `${(100 + n * 20) * 4}`, `${(100 + n * 20) * 8}`, `${100 + n * 20}`],
+    hints: [
+      "Balanced equation: $\\text{CH}_4 + 2\\text{O}_2 \\rightarrow \\text{CO}_2 + 2\\text{H}_2\\text{O}$.",
+      "1 mol $\\text{CH}_4$ produces 1 mol $\\text{CO}_2$, so 2 mol $\\text{CH}_4$ → 2 mol $\\text{CO}_2$.",
+      "Mass $= 2\\text{ mol} \\times 44\\text{ g/mol} = 88\\text{ g}$."
+    ],
+    solution: "2 mol CH₄ → 2 mol CO₂. Mass $= 2 \\times 44 = \\boxed{88\\text{ g}}$.",
+    conceptTags: ["stoichiometry", "combustion"]
+  },
+  {
+    id: "usnco-2024-2",
+    olympiadId: "usnco", year: 2024, number: 2,
+    difficulty: "Easy", topic: "Acids-Bases",
+    problem: "What is the pH of a $0.001\\text{ M}$ solution of HCl (a strong acid)?",
+    choices: ["3", "1", "11", "7", "−3"],
     answer: "A",
-    solution: `Doublings = ${(60 + n * 10) / (30 + n * 5)}. Final = ${100 + n * 20} × 2^${(60 + n * 10) / (30 + n * 5)}.`
-  }),
-  (n: number) => ({
-    problem: `If an enzyme has Km = ${10 + n * 2} μM and [S] = ${10 + n * 2} μM, what fraction of Vmax is achieved?`,
-    choices: [`50%`, `25%`, `75%`, `100%`, `33%`],
+    hints: [
+      "HCl is a strong acid — it dissociates completely.",
+      "$[\\text{H}^+] = 0.001\\text{ M} = 10^{-3}\\text{ M}$.",
+      "$\\text{pH} = -\\log(10^{-3}) = 3$."
+    ],
+    solution: "$[\\text{H}^+] = 10^{-3}$, so $\\text{pH} = \\boxed{3}$.",
+    conceptTags: ["acids-bases", "pH"]
+  },
+  {
+    id: "usnco-2024-3",
+    olympiadId: "usnco", year: 2024, number: 3,
+    difficulty: "Medium", topic: "Thermochemistry",
+    problem: "At what temperature does $\\Delta G = 0$ for a reaction with $\\Delta H = -120\\text{ kJ}$ and $\\Delta S = -300\\text{ J/K}$?",
+    choices: ["400 K", "36 K", "0.0025 K", "120 K", "300 K"],
     answer: "A",
-    solution: `When [S] = Km, v = Vmax[S]/(Km + [S]) = Vmax/2 = 50% of Vmax.`
-  }),
-  (n: number) => ({
-    problem: `A DNA sequence has ${40 + n * 2}% adenine. What percentage is cytosine?`,
-    choices: [`${(100 - 2 * (40 + n * 2)) / 2}%`, `${40 + n * 2}%`, `${100 - (40 + n * 2)}%`, `${(40 + n * 2) / 2}%`, `25%`],
+    hints: [
+      "$\\Delta G = \\Delta H - T\\Delta S$. Set $\\Delta G = 0$.",
+      "$T = \\Delta H / \\Delta S$. Be careful with units!",
+      "$T = (-120{,}000\\text{ J}) / (-300\\text{ J/K}) = 400\\text{ K}$."
+    ],
+    solution: "$T = \\Delta H/\\Delta S = (-120000)/(-300) = \\boxed{400\\text{ K}}$.",
+    conceptTags: ["thermochemistry", "gibbs-free-energy"]
+  },
+  {
+    id: "usnco-2024-4",
+    olympiadId: "usnco", year: 2024, number: 4,
+    difficulty: "Medium", topic: "Kinetics",
+    problem: "A first-order reaction has rate constant $k = 0.0693\\text{ s}^{-1}$. What is the half-life?",
+    choices: ["10 s", "14.4 s", "0.693 s", "69.3 s", "1 s"],
     answer: "A",
-    solution: `A = T and G = C. If A = ${40 + n * 2}%, then T = ${40 + n * 2}%, so G + C = ${100 - 2 * (40 + n * 2)}%, and C = ${(100 - 2 * (40 + n * 2)) / 2}%.`
-  }),
-  (n: number) => ({
-    problem: `In cellular respiration, how many ATP molecules are produced from ${n + 1} glucose molecules (theoretical max)?`,
-    choices: [`${(n + 1) * 36}-${(n + 1) * 38}`, `${(n + 1) * 2}`, `${(n + 1) * 4}`, `${n + 1}`, `${(n + 1) * 10}`],
+    hints: [
+      "For a first-order reaction: $t_{1/2} = \\ln 2 / k$.",
+      "$\\ln 2 \\approx 0.693$.",
+      "$t_{1/2} = 0.693 / 0.0693 = 10\\text{ s}$."
+    ],
+    solution: "$t_{1/2} = 0.693/k = 0.693/0.0693 = \\boxed{10\\text{ s}}$.",
+    conceptTags: ["kinetics", "half-life"]
+  },
+  {
+    id: "usnco-2024-5",
+    olympiadId: "usnco", year: 2024, number: 5,
+    difficulty: "Hard", topic: "Electrochemistry",
+    problem: "The standard cell potential for $\\text{Zn}|\\text{Zn}^{2+}\\|\\text{Cu}^{2+}|\\text{Cu}$ is $+1.10\\text{ V}$. How many electrons are transferred in one formula unit of the reaction?",
+    choices: ["2", "1", "3", "4", "6"],
     answer: "A",
-    solution: `Each glucose produces ~36-38 ATP. ${n + 1} glucose → ${(n + 1) * 36}-${(n + 1) * 38} ATP.`
-  }),
-  (n: number) => ({
-    problem: `A gene shows ${n + 2}:1 phenotypic ratio in F2. What type of inheritance is this?`,
-    choices: [`Incomplete dominance (${(n + 2) + 1} ratio suggests deviation from 3:1)`, `Complete dominance`, `Codominance`, `Epistasis`, `Linkage`],
+    hints: [
+      "Write the half-reactions: $\\text{Zn} \\rightarrow \\text{Zn}^{2+} + 2e^-$ and $\\text{Cu}^{2+} + 2e^- \\rightarrow \\text{Cu}$.",
+      "Each Zn loses 2 electrons; each Cu²⁺ gains 2 electrons.",
+      "$n = 2$ electrons are transferred."
+    ],
+    solution: "Zn → Zn²⁺ + 2e⁻ and Cu²⁺ + 2e⁻ → Cu. So $n = \\boxed{2}$ electrons transferred.",
+    conceptTags: ["electrochemistry", "galvanic-cells"]
+  },
+  {
+    id: "usnco-2024-6",
+    olympiadId: "usnco", year: 2024, number: 6,
+    difficulty: "Very Hard", topic: "Equilibrium",
+    problem: "For the reaction $\\text{N}_2 + 3\\text{H}_2 \\rightleftharpoons 2\\text{NH}_3$, $K_c = 0.50$ at some temperature. At equilibrium, $[\\text{N}_2] = 0.10\\text{ M}$ and $[\\text{H}_2] = 0.20\\text{ M}$. What is $[\\text{NH}_3]$?",
+    choices: ["$\\approx 0.063\\text{ M}$", "$0.10\\text{ M}$", "$0.50\\text{ M}$", "$0.02\\text{ M}$", "$1.0\\text{ M}$"],
     answer: "A",
-    solution: `A ${n + 2}:1 ratio deviates from Mendelian 3:1, suggesting incomplete dominance or modified ratios.`
-  }),
-  (n: number) => ({
-    problem: `How many different gamete types can an organism with genotype AaBbCc produce?`,
-    choices: [`8`, `4`, `6`, `16`, `2`],
-    answer: "A",
-    solution: `Each heterozygous gene contributes 2 options. 2 × 2 × 2 = 8 different gametes.`
-  }),
-  (n: number) => ({
-    problem: `A population has ${50 + n * 10} individuals. After a bottleneck, only ${10 + n} survive. What is the bottleneck ratio?`,
-    choices: [`${((10 + n) / (50 + n * 10) * 100).toFixed(1)}%`, `${((50 + n * 10) / (10 + n)).toFixed(1)}%`, `${50 + n * 10}%`, `${10 + n}%`, `100%`],
-    answer: "A",
-    solution: `Bottleneck ratio = survivors/original = ${10 + n}/${50 + n * 10} = ${((10 + n) / (50 + n * 10) * 100).toFixed(1)}%.`
-  }),
+    hints: [
+      "Write the equilibrium expression: $K_c = \\frac{[\\text{NH}_3]^2}{[\\text{N}_2][\\text{H}_2]^3}$.",
+      "Substitute known values: $0.50 = [\\text{NH}_3]^2 / (0.10)(0.20)^3$.",
+      "$(0.10)(0.008) = 0.0008$. $[\\text{NH}_3]^2 = 0.50 \\times 0.0008 = 0.0004$."
+    ],
+    solution: "$[\\text{NH}_3]^2 = 0.50(0.10)(0.20)^3 = 4\\times10^{-4}$. $[\\text{NH}_3] = \\sqrt{4\\times10^{-4}} \\approx \\boxed{0.063\\text{ M}}$.",
+    conceptTags: ["equilibrium", "ice-table"]
+  },
 ];
 
-// Science Bowl templates (mixed science)
-const scienceBowlTemplates = [
-  (n: number, topic: string) => {
-    const templates: Record<string, { problem: string; choices: string[]; answer: string; solution: string }> = {
-      "Biology": {
-        problem: `What organelle is primarily responsible for ATP production in eukaryotic cells?`,
-        choices: ["Mitochondria", "Chloroplast", "Ribosome", "Nucleus", "Golgi apparatus"],
-        answer: "A",
-        solution: "Mitochondria are the powerhouse of the cell, producing ATP through cellular respiration."
-      },
-      "Chemistry": {
-        problem: `What is the oxidation state of sulfur in H₂SO₄?`,
-        choices: ["+6", "+4", "-2", "+2", "0"],
-        answer: "A",
-        solution: "In H₂SO₄: 2(+1) + x + 4(-2) = 0, so x = +6."
-      },
-      "Physics": {
-        problem: `What is the SI unit of electric charge?`,
-        choices: ["Coulomb", "Ampere", "Volt", "Ohm", "Watt"],
-        answer: "A",
-        solution: "The Coulomb (C) is the SI unit of electric charge."
-      },
-      "Earth Science": {
-        problem: `What type of rock is formed from cooled magma or lava?`,
-        choices: ["Igneous", "Sedimentary", "Metamorphic", "Volcanic only", "Plutonic only"],
-        answer: "A",
-        solution: "Igneous rocks form from the cooling and solidification of magma or lava."
-      },
-      "Math": {
-        problem: `What is the derivative of sin(x)?`,
-        choices: ["cos(x)", "-cos(x)", "tan(x)", "-sin(x)", "sec(x)"],
-        answer: "A",
-        solution: "The derivative of sin(x) is cos(x)."
-      },
-      "Astronomy": {
-        problem: `What is the closest star to our solar system?`,
-        choices: ["Proxima Centauri", "Alpha Centauri A", "Barnard's Star", "Sirius", "Vega"],
-        answer: "A",
-        solution: "Proxima Centauri is the closest known star to the Sun at about 4.24 light-years."
-      },
-      "Computer Science": {
-        problem: `What does CPU stand for?`,
-        choices: ["Central Processing Unit", "Computer Processing Unit", "Central Program Unit", "Core Processing Unit", "Central Power Unit"],
-        answer: "A",
-        solution: "CPU stands for Central Processing Unit, the main processor of a computer."
-      },
-      "Energy": {
-        problem: `What type of energy is stored in the bonds of molecules?`,
-        choices: ["Chemical energy", "Kinetic energy", "Thermal energy", "Nuclear energy", "Electrical energy"],
-        answer: "A",
-        solution: "Chemical energy is stored in the bonds between atoms in molecules."
-      }
-    };
-    return templates[topic] || templates["Biology"];
-  }
+// ─────────────────────────────────────────────
+// Science Bowl  (Mixed)
+// ─────────────────────────────────────────────
+const scienceBowlProblems: Problem[] = [
+  {
+    id: "sciencebowl-2024-1",
+    olympiadId: "sciencebowl", year: 2024, number: 1,
+    difficulty: "Easy", topic: "Physics",
+    problem: "PHYSICS — Multiple Choice. What is the SI unit of force?\nW) Watt   X) Newton   Y) Joule   Z) Pascal",
+    choices: ["W) Watt", "X) Newton", "Y) Joule", "Z) Pascal"],
+    answer: "B",
+    hints: [
+      "Force = mass × acceleration.",
+      "SI units: kg × m/s² = N.",
+      "Named after Sir Isaac Newton."
+    ],
+    solution: "The SI unit of force is the **Newton (N)** = kg·m/s². Answer: **X**.",
+    conceptTags: ["physics", "units"]
+  },
+  {
+    id: "sciencebowl-2024-2",
+    olympiadId: "sciencebowl", year: 2024, number: 2,
+    difficulty: "Easy", topic: "Biology",
+    problem: "BIOLOGY — Multiple Choice. Which molecule carries the genetic code from DNA to the ribosome?\nW) tRNA   X) mRNA   Y) rRNA   Z) snRNA",
+    choices: ["W) tRNA", "X) mRNA", "Y) rRNA", "Z) snRNA"],
+    answer: "B",
+    hints: [
+      "The m in mRNA stands for 'messenger'.",
+      "This RNA carries a copy of the DNA code.",
+      "It is read by ribosomes to produce proteins."
+    ],
+    solution: "**mRNA (messenger RNA)** transcribes the DNA code and delivers it to ribosomes. Answer: **X**.",
+    conceptTags: ["biology", "transcription"]
+  },
+  {
+    id: "sciencebowl-2024-3",
+    olympiadId: "sciencebowl", year: 2024, number: 3,
+    difficulty: "Medium", topic: "Chemistry",
+    problem: "CHEMISTRY — Multiple Choice. What is the oxidation state of sulfur in sulfuric acid ($\\text{H}_2\\text{SO}_4$)?\nW) +4   X) +6   Y) −2   Z) +2",
+    choices: ["W) +4", "X) +6", "Y) −2", "Z) +2"],
+    answer: "B",
+    hints: [
+      "Assign H = +1 (×2 = +2) and O = −2 (×4 = −8).",
+      "Sum of all oxidation states in a neutral molecule = 0.",
+      "$2(+1) + x + 4(-2) = 0 \\Rightarrow x = +6$."
+    ],
+    solution: "$2(+1) + x + 4(-2)=0 \\Rightarrow x = +6$. Answer: **X**.",
+    conceptTags: ["chemistry", "oxidation-states"]
+  },
+  {
+    id: "sciencebowl-2024-4",
+    olympiadId: "sciencebowl", year: 2024, number: 4,
+    difficulty: "Medium", topic: "Earth Science",
+    problem: "EARTH SCIENCE — Multiple Choice. Which layer of Earth has the highest temperature?\nW) Crust   X) Mantle   Y) Outer Core   Z) Inner Core",
+    choices: ["W) Crust", "X) Mantle", "Y) Outer Core", "Z) Inner Core"],
+    answer: "D",
+    hints: [
+      "Temperature generally increases toward Earth's center.",
+      "The inner core is under immense pressure.",
+      "Inner core temperatures can reach ~5000 K."
+    ],
+    solution: "The **inner core** is the hottest layer (~5000 K). Answer: **Z**.",
+    conceptTags: ["earth-science", "earth-structure"]
+  },
+  {
+    id: "sciencebowl-2024-5",
+    olympiadId: "sciencebowl", year: 2024, number: 5,
+    difficulty: "Hard", topic: "Physics",
+    problem: "PHYSICS — Multiple Choice. An object moves in a circle of radius 2 m at speed 4 m/s. What is the magnitude of the centripetal acceleration?\nW) $2\\text{ m/s}^2$   X) $4\\text{ m/s}^2$   Y) $8\\text{ m/s}^2$   Z) $16\\text{ m/s}^2$",
+    choices: ["W) $2\\text{ m/s}^2$", "X) $4\\text{ m/s}^2$", "Y) $8\\text{ m/s}^2$", "Z) $16\\text{ m/s}^2$"],
+    answer: "C",
+    hints: [
+      "Centripetal acceleration: $a_c = v^2/r$.",
+      "$a_c = 4^2/2 = 16/2 = 8\\text{ m/s}^2$.",
+      "Choose Y."
+    ],
+    solution: "$a_c = v^2/r = 16/2 = 8\\text{ m/s}^2$. Answer: **Y**.",
+    conceptTags: ["physics", "circular-motion"]
+  },
 ];
 
-// Science Bee templates
-const scienceBeeTemplates = [
-  (n: number, topic: string) => {
-    const templates: Record<string, { problem: string; choices: string[]; answer: string; solution: string }> = {
-      "Life Science": {
-        problem: `What is the process by which plants convert sunlight into chemical energy?`,
-        choices: ["Photosynthesis", "Respiration", "Fermentation", "Transpiration", "Germination"],
-        answer: "A",
-        solution: "Photosynthesis converts light energy into glucose using carbon dioxide and water."
-      },
-      "Physical Science": {
-        problem: `What is Newton's third law of motion?`,
-        choices: ["For every action there is an equal and opposite reaction", "F = ma", "An object at rest stays at rest", "Energy is conserved", "Momentum is conserved"],
-        answer: "A",
-        solution: "Newton's third law states that for every action, there is an equal and opposite reaction."
-      },
-      "Earth Science": {
-        problem: `What causes the seasons on Earth?`,
-        choices: ["Earth's axial tilt", "Distance from the Sun", "Earth's rotation", "Moon's gravity", "Solar flares"],
-        answer: "A",
-        solution: "Earth's 23.5° axial tilt causes different hemispheres to receive varying amounts of sunlight throughout the year."
-      },
-      "Space Science": {
-        problem: `What is the largest planet in our solar system?`,
-        choices: ["Jupiter", "Saturn", "Neptune", "Uranus", "Earth"],
-        answer: "A",
-        solution: "Jupiter is the largest planet, with a mass more than twice all other planets combined."
-      },
-      "Technology": {
-        problem: `What does HTML stand for?`,
-        choices: ["HyperText Markup Language", "High Tech Modern Language", "Hyper Transfer Markup Language", "High Text Machine Language", "HyperText Machine Language"],
-        answer: "A",
-        solution: "HTML stands for HyperText Markup Language, used to create web pages."
-      },
-      "Health Science": {
-        problem: `What organ is responsible for filtering blood and producing urine?`,
-        choices: ["Kidney", "Liver", "Heart", "Lung", "Spleen"],
-        answer: "A",
-        solution: "The kidneys filter blood, remove waste, and produce urine."
-      },
-      "Environmental": {
-        problem: `What is the main greenhouse gas responsible for climate change?`,
-        choices: ["Carbon dioxide", "Oxygen", "Nitrogen", "Hydrogen", "Helium"],
-        answer: "A",
-        solution: "Carbon dioxide (CO₂) is the primary greenhouse gas contributing to global warming."
-      },
-      "General Science": {
-        problem: `What is the chemical formula for water?`,
-        choices: ["H₂O", "H₂O₂", "CO₂", "NaCl", "O₂"],
-        answer: "A",
-        solution: "Water's chemical formula is H₂O - two hydrogen atoms bonded to one oxygen atom."
-      }
-    };
-    return templates[topic] || templates["Life Science"];
-  }
+// ─────────────────────────────────────────────
+// Science Bee  (Broad Science)
+// ─────────────────────────────────────────────
+const scienceBeeProblems: Problem[] = [
+  {
+    id: "sciencebee-2024-1",
+    olympiadId: "sciencebee", year: 2024, number: 1,
+    difficulty: "Easy", topic: "Life Science",
+    problem: "What process allows plants to convert light energy into chemical energy stored as glucose?",
+    choices: ["Photosynthesis", "Cellular respiration", "Fermentation", "Transpiration", "Osmosis"],
+    answer: "A",
+    hints: [
+      "This process occurs in the chloroplasts.",
+      "It requires CO₂, water, and sunlight.",
+      "The overall equation: $6\\text{CO}_2 + 6\\text{H}_2\\text{O} \\xrightarrow{\\text{light}} \\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2$."
+    ],
+    solution: "**Photosynthesis** converts light energy into chemical energy (glucose). Answer: A.",
+    conceptTags: ["life-science", "photosynthesis"]
+  },
+  {
+    id: "sciencebee-2024-2",
+    olympiadId: "sciencebee", year: 2024, number: 2,
+    difficulty: "Easy", topic: "Physical Science",
+    problem: "What is the atomic number of carbon?",
+    choices: ["6", "12", "4", "8", "14"],
+    answer: "A",
+    hints: [
+      "Atomic number = number of protons.",
+      "Carbon is in Period 2, Group 14 of the periodic table.",
+      "Carbon has 6 protons."
+    ],
+    solution: "Carbon has **6 protons**, so its atomic number is $\\boxed{6}$.",
+    conceptTags: ["physical-science", "periodic-table"]
+  },
+  {
+    id: "sciencebee-2024-3",
+    olympiadId: "sciencebee", year: 2024, number: 3,
+    difficulty: "Medium", topic: "Space Science",
+    problem: "What type of galaxy is the Milky Way?",
+    choices: ["Barred spiral", "Elliptical", "Irregular", "Lenticular", "Ring"],
+    answer: "A",
+    hints: [
+      "The Milky Way has spiral arms.",
+      "It also has a bar-shaped structure at its center.",
+      "This makes it a 'barred spiral' galaxy (SBbc type)."
+    ],
+    solution: "The Milky Way is a **barred spiral galaxy** (Type SBbc). Answer: A.",
+    conceptTags: ["space-science", "galaxies"]
+  },
+  {
+    id: "sciencebee-2024-4",
+    olympiadId: "sciencebee", year: 2024, number: 4,
+    difficulty: "Medium", topic: "Environmental Science",
+    problem: "The depletion of the ozone layer is primarily caused by which class of chemicals?",
+    choices: ["Chlorofluorocarbons (CFCs)", "Carbon dioxide", "Methane", "Nitrogen oxides", "Sulfur dioxide"],
+    answer: "A",
+    hints: [
+      "These chemicals were used in refrigerators and aerosols.",
+      "They release chlorine atoms in the stratosphere.",
+      "Chlorine catalytically destroys ozone molecules."
+    ],
+    solution: "**CFCs (Chlorofluorocarbons)** release Cl atoms that catalytically destroy ozone. Answer: A.",
+    conceptTags: ["environmental-science", "ozone-depletion"]
+  },
+  {
+    id: "sciencebee-2024-5",
+    olympiadId: "sciencebee", year: 2024, number: 5,
+    difficulty: "Hard", topic: "General Science",
+    problem: "If a radioactive isotope has a half-life of 10 years, what fraction of the original sample remains after 30 years?",
+    choices: ["$\\frac{1}{8}$", "$\\frac{1}{3}$", "$\\frac{1}{4}$", "$\\frac{1}{16}$", "$\\frac{1}{6}$"],
+    answer: "A",
+    hints: [
+      "Number of half-lives in 30 years: $30/10 = 3$.",
+      "After each half-life, half remains.",
+      "After 3 half-lives: $(1/2)^3 = 1/8$."
+    ],
+    solution: "3 half-lives: $(\\frac{1}{2})^3 = \\boxed{\\frac{1}{8}}$ remains. Answer: A.",
+    conceptTags: ["general-science", "radioactive-decay"]
+  },
 ];
 
-// Helper to generate problem-specific hints based on topic and problem
-const generateMathHints = (topic: string, problem: string, template: any): string[] => {
-  const topicHints: Record<string, string[]> = {
-    "Algebra": [
-      "Look for a pattern in the coefficients or exponents",
-      "Consider using Vieta's formulas if dealing with polynomial roots",
-      "Try substitution or factoring to simplify the expression"
-    ],
-    "Geometry": [
-      "Draw a diagram and label all known values",
-      "Look for similar triangles or congruent shapes",
-      "Consider using the Pythagorean theorem or area formulas"
-    ],
-    "Number Theory": [
-      "Start by finding the prime factorization",
-      "Use divisibility rules to narrow down possibilities",
-      "Consider modular arithmetic for remainder problems"
-    ],
-    "Combinatorics": [
-      "Identify if this is a permutation or combination problem",
-      "Consider using the stars and bars method for distribution problems",
-      "Think about whether order matters"
-    ],
-    "Probability": [
-      "Define the sample space and favorable outcomes",
-      "Consider complementary probability if direct calculation is hard",
-      "Check if events are independent or dependent"
-    ],
-    "Sequences": [
-      "Identify if the sequence is arithmetic or geometric",
-      "Write out the first few terms to spot the pattern",
-      "Use the formula aₙ = a₁ + (n-1)d for arithmetic sequences"
-    ],
-    "Logic": [
-      "Break down the problem into smaller logical steps",
-      "Consider proof by contradiction",
-      "Look for necessary vs sufficient conditions"
-    ],
-    "Polynomials": [
-      "Use Vieta's formulas to relate roots and coefficients",
-      "Consider the degree of the polynomial",
-      "Factor if possible to find roots"
-    ]
-  };
-  return topicHints[topic] || ["Read the problem carefully", "Identify the mathematical concept involved", "Work through step by step"];
-};
-
-const generatePhysicsHints = (topic: string): string[] => {
-  const topicHints: Record<string, string[]> = {
-    "Mechanics": [
-      "Draw a free body diagram showing all forces",
-      "Apply Newton's laws: F = ma",
-      "Use kinematic equations for motion problems"
-    ],
-    "Electricity": [
-      "Identify the circuit type: series or parallel",
-      "Apply Ohm's law: V = IR",
-      "Use Kirchhoff's laws for complex circuits"
-    ],
-    "Magnetism": [
-      "Use the right-hand rule for magnetic field direction",
-      "Apply F = qvB for force on moving charges",
-      "Consider Faraday's law for induction problems"
-    ],
-    "Waves": [
-      "Identify wave type: transverse or longitudinal",
-      "Use v = fλ to relate velocity, frequency, and wavelength",
-      "Consider superposition for interference problems"
-    ],
-    "Thermodynamics": [
-      "Identify the thermodynamic process type",
-      "Apply the first law: ΔU = Q - W",
-      "Use PV = nRT for ideal gas problems"
-    ],
-    "Optics": [
-      "Draw ray diagrams for lens/mirror problems",
-      "Use 1/f = 1/do + 1/di for lens equation",
-      "Apply Snell's law for refraction"
-    ]
-  };
-  return topicHints[topic] || ["Identify the relevant physics principle", "Write down known quantities and what you need to find", "Check that units are consistent"];
-};
-
-// Generate diverse problems for each olympiad
-const generateMathProblems = (olympiadId: string, count: number): Problem[] => {
-  return Array.from({ length: count }, (_, i) => {
-    const template = mathProblemTemplates[i % mathProblemTemplates.length](i);
-    const year = 2024 - Math.floor(i / 25);
-    const topic = mathTopics[i % mathTopics.length];
-    const difficulty = ["Easy", "Medium", "Hard", "Very Hard"][i % 4] as any;
-    
-    return {
-      id: `${olympiadId}-${year}-${i + 1}`,
-      olympiadId,
-      year,
-      number: (i % 25) + 1,
-      difficulty,
-      topic,
-      problem: template.problem,
-      choices: template.choices,
-      answer: template.answer,
-      hints: generateMathHints(topic, template.problem, template),
-      solution: template.solution,
-      conceptTags: [topic.toLowerCase()]
-    };
-  });
-};
-
-const generatePhysicsProblems = (count: number): Problem[] => {
-  return Array.from({ length: count }, (_, i) => {
-    const template = physicsProblemTemplates[i % physicsProblemTemplates.length](i);
-    const year = 2024 - Math.floor(i / 25);
-    const topic = physicsTopics[i % physicsTopics.length];
-    const difficulty = ["Easy", "Medium", "Hard", "Very Hard"][i % 4] as any;
-    
-    return {
-      id: `uspho-${year}-${i + 1}`,
-      olympiadId: "uspho",
-      year,
-      number: (i % 25) + 1,
-      difficulty,
-      topic,
-      problem: template.problem,
-      choices: template.choices,
-      answer: template.answer,
-      hints: generatePhysicsHints(topic),
-      solution: template.solution,
-      conceptTags: [topic.toLowerCase()]
-    };
-  });
-};
-
-const generateChemistryHints = (topic: string): string[] => {
-  const topicHints: Record<string, string[]> = {
-    "Stoichiometry": [
-      "Start by writing the balanced chemical equation",
-      "Convert given quantities to moles using molar mass",
-      "Use mole ratios from the balanced equation"
-    ],
-    "Thermochemistry": [
-      "Identify if the reaction is exothermic or endothermic",
-      "Use q = mcΔT for heat calculations",
-      "Apply Hess's Law for multi-step reactions"
-    ],
-    "Kinetics": [
-      "Identify the rate law and order of reaction",
-      "Use integrated rate laws to find concentration over time",
-      "Consider the effect of temperature on reaction rate"
-    ],
-    "Equilibrium": [
-      "Write the equilibrium expression K = [products]/[reactants]",
-      "Use Le Chatelier's principle to predict shifts",
-      "Set up an ICE table to solve for concentrations"
-    ],
-    "Acids-Bases": [
-      "Identify if dealing with a strong or weak acid/base",
-      "Use pH = -log[H⁺] and pOH = -log[OH⁻]",
-      "Apply the Henderson-Hasselbalch equation for buffers"
-    ],
-    "Electrochemistry": [
-      "Identify oxidation and reduction half-reactions",
-      "Balance electrons transferred between half-reactions",
-      "Use E°cell = E°cathode - E°anode"
-    ]
-  };
-  return topicHints[topic] || ["Balance the equation first", "Keep track of units throughout", "Check significant figures in your answer"];
-};
-
-const generateChemistryProblems = (count: number): Problem[] => {
-  return Array.from({ length: count }, (_, i) => {
-    const template = chemistryProblemTemplates[i % chemistryProblemTemplates.length](i);
-    const year = 2024 - Math.floor(i / 25);
-    const topic = chemistryTopics[i % chemistryTopics.length];
-    const difficulty = ["Easy", "Medium", "Hard", "Very Hard"][i % 4] as any;
-    
-    return {
-      id: `usnco-${year}-${i + 1}`,
-      olympiadId: "usnco",
-      year,
-      number: (i % 25) + 1,
-      difficulty,
-      topic,
-      problem: template.problem,
-      choices: template.choices,
-      answer: template.answer,
-      hints: generateChemistryHints(topic),
-      solution: template.solution,
-      conceptTags: [topic.toLowerCase()]
-    };
-  });
-};
-
-const generateBiologyHints = (topic: string): string[] => {
-  const topicHints: Record<string, string[]> = {
-    "Cell Biology": [
-      "Consider which organelle performs the function described",
-      "Think about the cell membrane's structure and function",
-      "Remember the differences between prokaryotic and eukaryotic cells"
-    ],
-    "Genetics": [
-      "Draw a Punnett square to visualize the cross",
-      "Identify if traits are dominant or recessive",
-      "Consider if the problem involves linked genes or independent assortment"
-    ],
-    "Ecology": [
-      "Identify the trophic levels involved",
-      "Consider energy transfer between levels (10% rule)",
-      "Think about population dynamics and carrying capacity"
-    ],
-    "Evolution": [
-      "Consider the mechanism of natural selection",
-      "Think about genetic drift vs natural selection",
-      "Look for evidence of common ancestry"
-    ],
-    "Anatomy": [
-      "Think about organ systems and their functions",
-      "Consider structure-function relationships",
-      "Remember homeostasis mechanisms"
-    ],
-    "Biochemistry": [
-      "Identify the type of macromolecule involved",
-      "Consider enzyme function and regulation",
-      "Think about metabolic pathways like glycolysis or Krebs cycle"
-    ]
-  };
-  return topicHints[topic] || ["Recall the key biological concept", "Think about structure-function relationships", "Consider the evolutionary context"];
-};
-
-const generateBiologyProblems = (count: number): Problem[] => {
-  return Array.from({ length: count }, (_, i) => {
-    const template = biologyProblemTemplates[i % biologyProblemTemplates.length](i);
-    const year = 2024 - Math.floor(i / 25);
-    const topic = biologyTopics[i % biologyTopics.length];
-    const difficulty = ["Easy", "Medium", "Hard", "Very Hard"][i % 4] as any;
-    
-    return {
-      id: `usabo-${year}-${i + 1}`,
-      olympiadId: "usabo",
-      year,
-      number: (i % 25) + 1,
-      difficulty,
-      topic,
-      problem: template.problem,
-      choices: template.choices,
-      answer: template.answer,
-      hints: generateBiologyHints(topic),
-      solution: template.solution,
-      conceptTags: [topic.toLowerCase()]
-    };
-  });
-};
-
-const generateScienceBowlHints = (topic: string): string[] => {
-  const topicHints: Record<string, string[]> = {
-    "Biology": ["Think about cellular processes", "Consider taxonomy and classification", "Remember key biological cycles"],
-    "Chemistry": ["Think about periodic trends", "Consider bonding and molecular structure", "Remember reaction types"],
-    "Physics": ["Identify the physical law involved", "Consider units and dimensions", "Think about energy conservation"],
-    "Earth Science": ["Consider geological processes", "Think about atmospheric phenomena", "Remember plate tectonics"],
-    "Math": ["Identify the mathematical concept", "Look for patterns", "Check your arithmetic"],
-    "Astronomy": ["Think about stellar evolution", "Consider orbital mechanics", "Remember the scale of the universe"],
-    "Computer Science": ["Think about algorithms and data structures", "Consider time/space complexity", "Remember binary operations"],
-    "Energy": ["Consider energy transformations", "Think about efficiency", "Remember conservation laws"]
-  };
-  return topicHints[topic] || ["Focus on the subject category", "Recall key facts and definitions", "Use process of elimination"];
-};
-
-const generateScienceBowlProblems = (count: number): Problem[] => {
-  return Array.from({ length: count }, (_, i) => {
-    const topic = scienceBowlTopics[i % scienceBowlTopics.length];
-    const template = scienceBowlTemplates[0](i, topic);
-    const year = 2024 - Math.floor(i / 25);
-    const difficulty = ["Easy", "Medium", "Hard", "Very Hard"][i % 4] as any;
-    
-    // Create varied questions based on index
-    const variations = [
-      { problem: template.problem, choices: template.choices, answer: template.answer, solution: template.solution },
-      { problem: `In ${topic}, ${template.problem.toLowerCase()}`, choices: [...template.choices].reverse(), answer: "E", solution: template.solution },
-      { problem: `Which of the following is correct about ${topic.toLowerCase()}? ${template.problem}`, choices: template.choices, answer: template.answer, solution: template.solution },
-    ];
-    const variation = variations[i % variations.length];
-    
-    return {
-      id: `sciencebowl-${year}-${i + 1}`,
-      olympiadId: "sciencebowl",
-      year,
-      number: (i % 25) + 1,
-      difficulty,
-      topic,
-      problem: variation.problem,
-      choices: variation.choices,
-      answer: variation.answer,
-      hints: generateScienceBowlHints(topic),
-      solution: variation.solution,
-      conceptTags: [topic.toLowerCase()]
-    };
-  });
-};
-
-const generateScienceBeeHints = (topic: string): string[] => {
-  const topicHints: Record<string, string[]> = {
-    "Life Science": ["Think about living organisms and their processes", "Consider classification and taxonomy", "Remember cell biology basics"],
-    "Physical Science": ["Consider matter and energy", "Think about forces and motion", "Remember chemical properties"],
-    "Earth Science": ["Think about Earth's structure and processes", "Consider weather and climate", "Remember geological time"],
-    "Space Science": ["Consider the solar system", "Think about stars and galaxies", "Remember astronomical distances"],
-    "Technology": ["Think about engineering principles", "Consider computing concepts", "Remember technological innovations"],
-    "Health Science": ["Consider human body systems", "Think about disease and prevention", "Remember nutrition basics"],
-    "Environmental": ["Think about ecosystems", "Consider conservation", "Remember environmental cycles"],
-    "General Science": ["Use general scientific reasoning", "Consider cause and effect", "Apply the scientific method"]
-  };
-  return topicHints[topic] || ["Focus on the topic area", "Use process of elimination", "Think logically about each option"];
-};
-
-const generateScienceBeeProblems = (count: number): Problem[] => {
-  return Array.from({ length: count }, (_, i) => {
-    const topic = scienceBeeTopics[i % scienceBeeTopics.length];
-    const template = scienceBeeTemplates[0](i, topic);
-    const year = 2024 - Math.floor(i / 25);
-    const difficulty = ["Easy", "Medium", "Hard", "Very Hard"][i % 4] as any;
-    
-    return {
-      id: `sciencebee-${year}-${i + 1}`,
-      olympiadId: "sciencebee",
-      year,
-      number: (i % 25) + 1,
-      difficulty,
-      topic,
-      problem: template.problem,
-      choices: template.choices,
-      answer: template.answer,
-      hints: generateScienceBeeHints(topic),
-      solution: template.solution,
-      conceptTags: [topic.toLowerCase()]
-    };
-  });
-};
-
-// SAT Math problem templates
-const satMathTemplates = [
-  (n: number) => ({
-    problem: `If $3x + ${5 + n} = ${20 + n * 3}$, what is the value of $x$?`,
-    choices: [`${(15 + n * 2) / 3}`, `${5 + n}`, `${(20 + n * 3) / 3}`, `${10 + n}`],
-    answer: "A",
-    solution: `$3x + ${5 + n} = ${20 + n * 3}$ → $3x = ${15 + n * 2}$ → $x = ${(15 + n * 2) / 3}$`
-  }),
-  (n: number) => ({
-    problem: `A store offers a ${20 + n * 5}% discount. If the original price is $${100 + n * 20}, what is the sale price?`,
-    choices: [`$${(100 + n * 20) * (1 - (20 + n * 5) / 100)}`, `$${(100 + n * 20) * (20 + n * 5) / 100}`, `$${100 + n * 20 - 20}`, `$${100 + n * 20}`],
-    answer: "A",
-    solution: `Sale price = Original × (1 - discount) = $${100 + n * 20} × ${(100 - 20 - n * 5) / 100} = $${(100 + n * 20) * (1 - (20 + n * 5) / 100)}`
-  }),
-  (n: number) => ({
-    problem: `The function $f(x) = x^2 - ${4 + n}x + ${3 + n}$. What is the sum of the solutions to $f(x) = 0$?`,
-    choices: [`${4 + n}`, `${3 + n}`, `${-(4 + n)}`, `${7 + 2 * n}`],
-    answer: "A",
-    solution: `By Vieta's formulas, sum of roots = $-b/a = ${4 + n}$`
-  }),
-  (n: number) => ({
-    problem: `If the average of ${4 + n} consecutive integers is ${15 + n * 2}, what is the largest of these integers?`,
-    choices: [`${15 + n * 2 + Math.floor((4 + n - 1) / 2)}`, `${15 + n * 2}`, `${15 + n * 2 + (4 + n)}`, `${15 + n * 2 - 1}`],
-    answer: "A",
-    solution: `For consecutive integers, average = median. Largest = average + half the range.`
-  }),
+// ─────────────────────────────────────────────
+// Combine and expose
+// ─────────────────────────────────────────────
+const allProblems: Problem[] = [
+  ...mathProblems,
+  ...physicsProblems,
+  ...biologyProblems,
+  ...chemistryProblems,
+  ...scienceBowlProblems,
+  ...scienceBeeProblems,
 ];
 
-// AP Calculus problem templates
-const apCalculusTemplates = [
-  (n: number) => ({
-    problem: `Find $\\frac{d}{dx}[x^${3 + n}]$`,
-    choices: [`${3 + n}x^${2 + n}`, `x^${2 + n}`, `${3 + n}x^${3 + n}`, `x^${4 + n}`],
-    answer: "A",
-    solution: `Using power rule: $\\frac{d}{dx}[x^n] = nx^{n-1}$, so $\\frac{d}{dx}[x^${3 + n}] = ${3 + n}x^${2 + n}$`
-  }),
-  (n: number) => ({
-    problem: `Evaluate $\\int_0^${2 + n} ${3 + n}x^2 \\, dx$`,
-    choices: [`${(3 + n) * Math.pow(2 + n, 3) / 3}`, `${(3 + n) * Math.pow(2 + n, 2)}`, `${Math.pow(2 + n, 3)}`, `${(2 + n) * (3 + n)}`],
-    answer: "A",
-    solution: `$\\int ${3 + n}x^2 \\, dx = ${3 + n} \\cdot \\frac{x^3}{3} = \\frac{${3 + n}x^3}{3}$. Evaluated from 0 to ${2 + n}: $\\frac{${3 + n} \\cdot ${Math.pow(2 + n, 3)}}{3}$`
-  }),
-  (n: number) => ({
-    problem: `What is $\\lim_{x \\to ${n + 2}} \\frac{x^2 - ${(n + 2) * (n + 2)}}{x - ${n + 2}}$?`,
-    choices: [`${2 * (n + 2)}`, `${n + 2}`, `0`, `\\infty`],
-    answer: "A",
-    solution: `Factor: $\\frac{(x - ${n + 2})(x + ${n + 2})}{x - ${n + 2}} = x + ${n + 2}$. As $x \\to ${n + 2}$, limit = ${2 * (n + 2)}$`
-  }),
-];
-
-// Generate SAT problems
-const generateSATProblems = (count: number): Problem[] => {
-  return Array.from({ length: count }, (_, i) => {
-    const template = satMathTemplates[i % satMathTemplates.length](Math.floor(i / satMathTemplates.length));
-    const topic = satMathTopics[i % satMathTopics.length];
-    const year = 2024 - Math.floor(i / 50);
-    const difficulty = ["Easy", "Medium", "Hard"][i % 3] as any;
-    
-    return {
-      id: `sat-${year}-${i + 1}`,
-      olympiadId: "sat",
-      year,
-      number: (i % 50) + 1,
-      difficulty,
-      topic,
-      problem: template.problem,
-      choices: template.choices,
-      answer: template.answer,
-      hints: [
-        "Read the problem carefully and identify what's being asked",
-        "Look for key words and mathematical relationships",
-        "Consider working backwards from the answer choices",
-        "Check your answer by plugging it back in"
-      ],
-      solution: template.solution,
-      conceptTags: [topic.toLowerCase()]
-    };
-  });
+const olympiadMap: Record<string, Problem[]> = {
+  amc8:         mathProblems.filter(p => p.olympiadId === "amc8"),
+  amc10:        mathProblems.filter(p => p.olympiadId === "amc10"),
+  amc12:        mathProblems.filter(p => p.olympiadId === "amc12"),
+  aime:         mathProblems.filter(p => p.olympiadId === "aime"),
+  uspho:        physicsProblems,
+  usabo:        biologyProblems,
+  usnco:        chemistryProblems,
+  sciencebowl:  scienceBowlProblems,
+  sciencebee:   scienceBeeProblems,
 };
-
-// Generate AP Calculus problems
-const generateAPCalculusProblems = (count: number): Problem[] => {
-  return Array.from({ length: count }, (_, i) => {
-    const template = apCalculusTemplates[i % apCalculusTemplates.length](Math.floor(i / apCalculusTemplates.length));
-    const topic = apCalculusTopics[i % apCalculusTopics.length];
-    const year = 2024 - Math.floor(i / 50);
-    const difficulty = ["Easy", "Medium", "Hard", "Very Hard"][i % 4] as any;
-    
-    return {
-      id: `apcalc-${year}-${i + 1}`,
-      olympiadId: "apcalc",
-      year,
-      number: (i % 50) + 1,
-      difficulty,
-      topic,
-      problem: template.problem,
-      choices: template.choices,
-      answer: template.answer,
-      hints: [
-        "Recall the fundamental theorem of calculus",
-        "Check if any derivative or integral rules apply",
-        "Consider substitution or integration by parts",
-        "Verify dimensions and units of your answer"
-      ],
-      solution: template.solution,
-      conceptTags: [topic.toLowerCase()]
-    };
-  });
-};
-
-// Generate AP Physics problems (reusing physics templates with AP styling)
-const generateAPPhysicsProblems = (count: number): Problem[] => {
-  return Array.from({ length: count }, (_, i) => {
-    const template = physicsProblemTemplates[i % physicsProblemTemplates.length](Math.floor(i / physicsProblemTemplates.length));
-    const topic = apPhysicsTopics[i % apPhysicsTopics.length];
-    const year = 2024 - Math.floor(i / 50);
-    const difficulty = ["Easy", "Medium", "Hard", "Very Hard"][i % 4] as any;
-    
-    return {
-      id: `apphysics-${year}-${i + 1}`,
-      olympiadId: "apphysics",
-      year,
-      number: (i % 50) + 1,
-      difficulty,
-      topic,
-      problem: template.problem,
-      choices: template.choices,
-      answer: template.answer,
-      hints: [
-        "Draw a free body diagram first",
-        "Identify which physics principles apply",
-        "Check units throughout your calculation",
-        "Consider energy conservation as an alternative approach"
-      ],
-      solution: template.solution,
-      conceptTags: [topic.toLowerCase()]
-    };
-  });
-};
-
-// Generate AP Chemistry problems
-const generateAPChemistryProblems = (count: number): Problem[] => {
-  return Array.from({ length: count }, (_, i) => {
-    const template = chemistryProblemTemplates[i % chemistryProblemTemplates.length](Math.floor(i / chemistryProblemTemplates.length));
-    const topic = apChemistryTopics[i % apChemistryTopics.length];
-    const year = 2024 - Math.floor(i / 50);
-    const difficulty = ["Easy", "Medium", "Hard", "Very Hard"][i % 4] as any;
-    
-    return {
-      id: `apchem-${year}-${i + 1}`,
-      olympiadId: "apchem",
-      year,
-      number: (i % 50) + 1,
-      difficulty,
-      topic,
-      problem: template.problem,
-      choices: template.choices,
-      answer: template.answer,
-      hints: [
-        "Balance the equation first if needed",
-        "Set up an ICE table for equilibrium problems",
-        "Check significant figures in your answer",
-        "Consider using dimensional analysis"
-      ],
-      solution: template.solution,
-      conceptTags: [topic.toLowerCase()]
-    };
-  });
-};
-
-// Generate AP Biology problems
-const generateAPBiologyProblems = (count: number): Problem[] => {
-  return Array.from({ length: count }, (_, i) => {
-    const template = biologyProblemTemplates[i % biologyProblemTemplates.length](Math.floor(i / biologyProblemTemplates.length));
-    const topic = apBiologyTopics[i % apBiologyTopics.length];
-    const year = 2024 - Math.floor(i / 50);
-    const difficulty = ["Easy", "Medium", "Hard", "Very Hard"][i % 4] as any;
-    
-    return {
-      id: `apbio-${year}-${i + 1}`,
-      olympiadId: "apbio",
-      year,
-      number: (i % 50) + 1,
-      difficulty,
-      topic,
-      problem: template.problem,
-      choices: template.choices,
-      answer: template.answer,
-      hints: [
-        "Think about the underlying biological mechanism",
-        "Consider how this relates to evolution and adaptation",
-        "Use process of elimination on answer choices",
-        "Connect the concept to real-world examples"
-      ],
-      solution: template.solution,
-      conceptTags: [topic.toLowerCase()]
-    };
-  });
-};
-
-// Generate all problems
-export const allProblems: Problem[] = [
-  ...generateMathProblems("amc8", 1300),
-  ...generateMathProblems("amc10", 1300),
-  ...generateMathProblems("amc12", 1300),
-  ...generateMathProblems("aime", 1300),
-  ...generatePhysicsProblems(1300),
-  ...generateChemistryProblems(1300),
-  ...generateBiologyProblems(1300),
-  ...generateScienceBowlProblems(1300),
-  ...generateScienceBeeProblems(1300),
-  ...generateSATProblems(1000),
-  ...generateAPCalculusProblems(800),
-  ...generateAPPhysicsProblems(800),
-  ...generateAPChemistryProblems(800),
-  ...generateAPBiologyProblems(800),
-];
 
 export const getProblemsByOlympiad = (olympiadId: string): Problem[] => {
-  return allProblems.filter(p => p.olympiadId === olympiadId);
+  return olympiadMap[olympiadId] || allProblems;
 };
 
-export const getProblemById = (problemId: string): Problem | undefined => {
-  return allProblems.find(p => p.id === problemId);
+export const getProblemById = (id: string): Problem | undefined => {
+  return allProblems.find(p => p.id === id);
 };
 
-export const getProblemCount = (olympiadId: string): number => {
-  return getProblemsByOlympiad(olympiadId).length;
-};
-
+export { allProblems };

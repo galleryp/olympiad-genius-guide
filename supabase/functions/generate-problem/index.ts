@@ -6,15 +6,15 @@ const corsHeaders = {
 };
 
 const olympiadContext: Record<string, string> = {
-  amc8: "AMC 8 (American Mathematics Competition 8th grade). Problems test arithmetic, geometry, probability, and basic algebra for middle schoolers. Multiple choice A-E.",
-  amc10: "AMC 10 (American Mathematics Competition). Problems test algebra, geometry, number theory, and combinatorics at a high school level. Multiple choice A-E.",
-  amc12: "AMC 12 (American Mathematics Competition). Advanced high school math including precalculus, complex numbers, and olympiad techniques. Multiple choice A-E.",
-  aime: "AIME (American Invitational Mathematics Examination). Very hard olympiad math. Answer is an integer 000-999. Only 1 choice needed.",
-  uspho: "USAPhO (USA Physics Olympiad). Hard physics problems covering mechanics, E&M, thermodynamics, waves, and modern physics. Multiple choice A-E.",
-  sciencebowl: "Science Bowl Physics. Fast-paced toss-up and bonus questions covering all of physics. Multiple choice W/X/Y/Z.",
-  sciencebee: "Science Bee. Broad science questions across biology, chemistry, physics, earth science. Multiple choice A-E.",
-  usabo: "USABO (USA Biology Olympiad). Advanced biology including cell biology, genetics, evolution, ecology, physiology. Multiple choice A-E.",
-  usnco: "USNCO (USA National Chemistry Olympiad). Advanced chemistry: reactions, stoichiometry, equilibrium, organic, thermodynamics. Multiple choice A-E.",
+  amc8: "AMC 8 (American Mathematics Competition, 8th grade level). Problems involve arithmetic, fractions, percents, basic geometry, probability, and logic. Use 5 choices labeled A–E.",
+  amc10: "AMC 10 (High school mathematics). Problems cover algebra, geometry, number theory, and combinatorics. Use 5 choices labeled A–E.",
+  amc12: "AMC 12 (Advanced high school math). Includes precalculus, complex numbers, and olympiad techniques. Use 5 choices labeled A–E.",
+  aime: "AIME (American Invitational Mathematics Examination). Very difficult olympiad math. Answer is an integer 000–999. Provide ONLY the single integer answer.",
+  uspho: "USAPhO (USA Physics Olympiad). Rigorous physics covering mechanics, E&M, thermodynamics, waves, and modern physics. Use 5 choices labeled A–E.",
+  sciencebowl: "Science Bowl Physics/Science. Fast-paced toss-up style. Use 4 choices labeled W, X, Y, Z. Start problem with 'SUBJECT — Multiple Choice.'",
+  sciencebee: "Science Bee. Broad science questions across all disciplines. Use 5 choices labeled A–E.",
+  usabo: "USABO (USA Biology Olympiad). Advanced biology: cell biology, genetics, evolution, ecology, physiology. Use 5 choices labeled A–E.",
+  usnco: "USNCO (USA National Chemistry Olympiad). Advanced chemistry: stoichiometry, thermodynamics, kinetics, equilibrium, organic. Use 5 choices labeled A–E.",
 };
 
 serve(async (req) => {
@@ -25,38 +25,57 @@ serve(async (req) => {
   try {
     const { olympiadId, topic, difficulty, count = 1 } = await req.json();
     const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
-
     if (!LOVABLE_API_KEY) throw new Error('LOVABLE_API_KEY is not configured');
 
     const context = olympiadContext[olympiadId] || `${olympiadId} competition`;
-    const choicesGuide = olympiadId === 'aime'
-      ? 'The answer should be a 3-digit integer (000-999). Use only one choice in the array (the answer itself).'
-      : olympiadId === 'sciencebowl'
-      ? 'Use 4 choices labeled W, X, Y, Z.'
-      : 'Use 5 choices labeled A, B, C, D, E.';
+    const isAIME = olympiadId === 'aime';
+    const isScienceBowl = olympiadId === 'sciencebowl';
 
-    const prompt = `You are an expert olympiad problem writer. Generate ${count} unique, original ${difficulty || 'Medium'}-difficulty problem(s) for the ${context}.
+    const choicesGuide = isAIME
+      ? 'The answer must be a 3-digit integer (000–999). The "choices" array should contain exactly ONE element: the answer string itself (e.g. "038").'
+      : isScienceBowl
+      ? 'Use exactly 4 choices labeled W, X, Y, Z in the choices array (e.g. "W) Newton", "X) Joule", ...).'
+      : 'Use exactly 5 choices labeled A, B, C, D, E in the choices array (e.g. "A) value", "B) value", ...).';
 
-Topic focus: ${topic && topic !== 'all' ? topic : 'any relevant topic for this competition'}.
+    const latexGuide = `
+LaTeX formatting rules (CRITICAL — always follow these):
+- Wrap ALL math expressions in $ ... $ for inline or $$ ... $$ for display.
+- Use \\\\frac{a}{b} for fractions (double backslash).
+- Use \\\\sqrt{x} for square roots, \\\\pi for π, \\\\cdot for dot product.
+- Use \\\\text{unit} for units inside math mode.
+- Do NOT use plain text for formulas — always LaTeX.
+- Example problem: "What is $\\\\frac{1}{2} + \\\\frac{1}{3}$?"
+- Example hint: "Use $v = \\\\frac{d}{t}$."`;
+
+    const prompt = `You are a world-class olympiad problem writer for ${context}.
+
+Generate ${count} completely UNIQUE, ORIGINAL, HIGH-QUALITY problem(s).
+Topic focus: ${topic && topic !== 'all' ? `"${topic}"` : 'any relevant topic for this competition'}.
+Difficulty: ${difficulty || 'Medium'}.
 
 ${choicesGuide}
 
-Rules:
-- Problems must be mathematically/scientifically accurate
-- Do NOT copy real past problems — create fresh, original ones
-- Each problem must be solvable with olympiad-level techniques
-- Include 3 progressive hints that guide without giving away the answer
-- Write a clear, step-by-step solution
+${latexGuide}
 
-Return ONLY a JSON array (no markdown, no code blocks) with this exact structure:
+Requirements for EACH problem:
+1. Mathematically/scientifically 100% ACCURATE and fully worked out.
+2. Do NOT copy past competition problems — fresh, original only.
+3. HINTS must be truly PROGRESSIVE (not repetitions):
+   - Hint 1: Conceptual nudge — identify the core idea/formula to use.
+   - Hint 2: Set-up the approach — show the structure without computing.
+   - Hint 3: Near-complete — give the key computational step, leaving the final arithmetic.
+4. SOLUTION: Full step-by-step solution with all LaTeX math shown.
+5. TOPIC: Name the specific subtopic (e.g. "Circular Motion", "Stoichiometry").
+
+Return ONLY a valid JSON array — no markdown fences, no prose:
 [
   {
-    "problem": "Full problem statement here",
-    "choices": ["Choice text for A", "Choice text for B", "Choice text for C", "Choice text for D", "Choice text for E"],
+    "problem": "Full problem statement with LaTeX",
+    "choices": ["A) ...", "B) ...", "C) ...", "D) ...", "E) ..."],
     "answer": "A",
-    "hints": ["Hint 1 — conceptual nudge", "Hint 2 — more specific", "Hint 3 — near-complete guidance"],
-    "solution": "Step-by-step solution explaining why the answer is correct",
-    "topic": "specific topic name",
+    "hints": ["Hint 1 — identify concept", "Hint 2 — set up approach", "Hint 3 — near-complete step"],
+    "solution": "Full step-by-step solution with LaTeX",
+    "topic": "Specific subtopic name",
     "difficulty": "${difficulty || 'Medium'}"
   }
 ]`;
@@ -68,7 +87,7 @@ Return ONLY a JSON array (no markdown, no code blocks) with this exact structure
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        model: 'google/gemini-3-flash-preview',
+        model: 'google/gemini-2.5-flash',
         messages: [{ role: 'user', content: prompt }],
       }),
     });
@@ -94,10 +113,8 @@ Return ONLY a JSON array (no markdown, no code blocks) with this exact structure
     const data = await response.json();
     let content = data.choices[0].message.content;
 
-    // Strip markdown code blocks if present
-    content = content.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
-
-    // Extract JSON array
+    // Clean up JSON
+    content = content.replace(/```json\s*/g, '').replace(/```\s*/g, '').trim();
     const jsonStart = content.indexOf('[');
     const jsonEnd = content.lastIndexOf(']');
     if (jsonStart !== -1 && jsonEnd !== -1) {
