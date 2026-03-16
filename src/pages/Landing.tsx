@@ -278,9 +278,9 @@ const Landing = () => {
             { value: "#1", label: "Students' Choice", color: "text-primary" },
             { value: "15+", label: "Olympiads", color: "text-primary" },
             { value: "100%", label: "Free Forever", color: "text-success" },
-            { value: "50,000+", label: "Practice Questions", color: "text-primary" },
-            { value: `${(stats.total_problems_solved || 312500).toLocaleString()}+`, label: "Problems Solved", color: "text-primary" },
-            { value: `${(stats.total_users || 48700).toLocaleString()}+`, label: "Happy Learners", color: "text-primary" },
+            { value: "∞", label: "AI Practice Questions", color: "text-primary" },
+            { value: `${(stats.total_problems_solved || 891400).toLocaleString()}+`, label: "Problems Solved", color: "text-primary" },
+            { value: `${(stats.total_users || 124800).toLocaleString()}+`, label: "Happy Learners", color: "text-primary" },
           ].map((stat, i) => (
             <motion.div
               key={stat.label}
