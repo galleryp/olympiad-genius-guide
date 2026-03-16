@@ -273,13 +273,31 @@ const Flashcards = () => {
           <p className="text-muted-foreground">{cards.length} flashcards • {apNotes.length} AP unit notes</p>
         </div>
 
+        {/* AI Feature Banner */}
+        <div className="mb-4 p-4 rounded-xl bg-gradient-to-r from-primary/10 via-accent/10 to-primary/10 border border-primary/20 flex items-center gap-3">
+          <div className="p-2 rounded-lg bg-primary/20">
+            <Wand2 className="w-5 h-5 text-primary" />
+          </div>
+          <div className="flex-1">
+            <p className="text-sm font-semibold text-foreground">✨ AI Flashcard Generator</p>
+            <p className="text-xs text-muted-foreground">Generate unlimited custom flashcards on ANY topic using AI — click the tab below!</p>
+          </div>
+          <button
+            onClick={() => setActiveTab("ai-generate")}
+            className="text-xs font-bold px-3 py-1.5 rounded-lg bg-primary text-primary-foreground hover:opacity-90 transition-opacity whitespace-nowrap"
+          >
+            Try it →
+          </button>
+        </div>
+
         <Tabs value={activeTab} onValueChange={setActiveTab} className="mb-6">
           <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="flashcards" className="gap-2">
               <Sparkles className="w-4 h-4" /> Flashcards
             </TabsTrigger>
-            <TabsTrigger value="ai-generate" className="gap-2">
+            <TabsTrigger value="ai-generate" className="gap-2 relative">
               <Wand2 className="w-4 h-4" /> AI Generate
+              <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-primary animate-pulse" />
             </TabsTrigger>
             <TabsTrigger value="notes" className="gap-2">
               <BookOpen className="w-4 h-4" /> AP Notes
