@@ -213,7 +213,7 @@ const Landing = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-base md:text-lg text-muted-foreground mb-8 max-w-3xl mx-auto"
           >
-            Ace AMC, AIME, USAPhO, USABO, USNCO, Science Bowl, and Science Bee with interactive lessons, unlimited practice, flashcards, personalized mock exams, and your own AI tutor. All in one place, and all completely free.
+            Ace AMC, AIME, USAPhO, USABO, USNCO, Science Bowl, and Science Bee with <strong className="text-foreground">∞ AI-generated practice questions</strong>, AI flashcards on any topic, AP unit notes, personalized mock exams, and your own AI tutor. All completely free.
           </motion.p>
           
           <motion.div 
