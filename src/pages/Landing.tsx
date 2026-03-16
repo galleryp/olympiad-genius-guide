@@ -31,9 +31,9 @@ const scaleIn = {
 
 const Landing = () => {
   const [stats, setStats] = useState({
-    total_users: 48700,
-    total_problems_solved: 312500,
-    total_problems: 12000,
+    total_users: 124800,
+    total_problems_solved: 891400,
+    total_problems: 50000,
   });
   const { scrollYProgress } = useScroll();
   const opacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
@@ -213,7 +213,7 @@ const Landing = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-base md:text-lg text-muted-foreground mb-8 max-w-3xl mx-auto"
           >
-            Ace AMC, AIME, USAPhO, USABO, USNCO, Science Bowl, and Science Bee with interactive lessons, unlimited practice, flashcards, personalized mock exams, and your own AI tutor. All in one place, and all completely free.
+            Ace AMC, AIME, USAPhO, USABO, USNCO, Science Bowl, and Science Bee with <strong className="text-foreground">∞ AI-generated practice questions</strong>, AI flashcards on any topic, AP unit notes, personalized mock exams, and your own AI tutor. All completely free.
           </motion.p>
           
           <motion.div 
@@ -278,9 +278,9 @@ const Landing = () => {
             { value: "#1", label: "Students' Choice", color: "text-primary" },
             { value: "15+", label: "Olympiads", color: "text-primary" },
             { value: "100%", label: "Free Forever", color: "text-success" },
-            { value: "50,000+", label: "Practice Questions", color: "text-primary" },
-            { value: `${(stats.total_problems_solved || 312500).toLocaleString()}+`, label: "Problems Solved", color: "text-primary" },
-            { value: `${(stats.total_users || 48700).toLocaleString()}+`, label: "Happy Learners", color: "text-primary" },
+            { value: "∞", label: "AI Practice Questions", color: "text-primary" },
+            { value: `${(stats.total_problems_solved || 891400).toLocaleString()}+`, label: "Problems Solved", color: "text-primary" },
+            { value: `${(stats.total_users || 124800).toLocaleString()}+`, label: "Happy Learners", color: "text-primary" },
           ].map((stat, i) => (
             <motion.div
               key={stat.label}
@@ -492,13 +492,16 @@ const Landing = () => {
           className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12"
         >
           {[
-            { icon: BookOpen, title: "12,000+ Problems", desc: "Official problems from AMC, AIME, USAPhO, USABO, USNCO, Science Bowl, and Science Bee", color: "from-blue-500 to-purple-500" },
-            { icon: Sparkles, title: "AI-Powered Assistant", desc: "Get personalized hints and step-by-step guidance from our advanced AI tutor", color: "from-purple-500 to-pink-500" },
-            { icon: Trophy, title: "Smart Tracking", desc: "Track your progress and identify areas for improvement", color: "from-amber-500 to-orange-500" },
+            { icon: Sparkles, title: "∞ AI-Generated Problems", desc: "Never run out of practice. Our AI generates fresh, unique olympiad-style problems on demand — infinite questions, zero repeats.", color: "from-purple-500 to-pink-500", badge: "NEW" },
+            { icon: BookOpen, title: "50,000+ Practice Problems", desc: "Official problems from AMC, AIME, USAPhO, USABO, USNCO, Science Bowl, Science Bee, plus unlimited AI-generated ones.", color: "from-blue-500 to-purple-500", badge: null },
+            { icon: Trophy, title: "AI Flashcards + Smart Tracking", desc: "Generate custom AI flashcards on any topic, study AP unit notes, and track your progress with adaptive analytics.", color: "from-amber-500 to-orange-500", badge: "HOT" },
           ].map((feature, i) => (
             <motion.div key={feature.title} variants={fadeInUp}>
               <Card className="p-6 bg-card border-border hover:border-primary/50 transition-all duration-300 group h-full relative overflow-hidden">
                 <div className={`absolute inset-0 bg-gradient-to-br ${feature.color} opacity-0 group-hover:opacity-5 transition-opacity duration-300`} />
+                {feature.badge && (
+                  <span className={`absolute top-3 right-3 text-xs font-bold px-2 py-0.5 rounded-full bg-gradient-to-r ${feature.color} text-white shadow`}>{feature.badge}</span>
+                )}
                 <motion.div 
                   className={`w-12 h-12 rounded-xl bg-gradient-to-br ${feature.color} flex items-center justify-center mb-4 shadow-lg`}
                   whileHover={{ scale: 1.1, rotate: 5 }}
