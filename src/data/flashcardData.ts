@@ -260,13 +260,33 @@ export const apNotes: APNote[] = [
     unit: "Unit 1: Limits and Continuity",
     title: "Limits and Continuity",
     subject: "AP Calculus",
-    content: "This unit covers the foundational concepts of limits, including how to evaluate limits graphically, numerically, and analytically. You'll learn about one-sided limits, limits at infinity, and the formal definition of continuity.",
+    content: "Limits are the foundation of all calculus. A limit describes what value a function approaches as the input gets arbitrarily close to some value — not necessarily what the function equals there. Continuity formalizes when a function has no breaks, holes, or jumps.",
     keyPoints: [
-      "Limit notation: lim(x→a) f(x) = L means f(x) approaches L as x approaches a",
-      "Limits can be evaluated by direct substitution, factoring, rationalizing, or L'Hôpital's Rule",
-      "A function is continuous at x=a if: f(a) exists, lim(x→a) f(x) exists, and they're equal",
-      "Types of discontinuities: removable (hole), jump, and infinite (asymptote)",
-      "Intermediate Value Theorem: If f is continuous on [a,b] and k is between f(a) and f(b), then f(c)=k for some c in (a,b)"
+      "Limit notation: $\\lim_{x \\to a} f(x) = L$ means $f(x)$ approaches $L$ as $x \\to a$",
+      "Evaluate limits by: direct substitution → factor/cancel → rationalize → L'Hôpital's Rule",
+      "Continuity at $x=a$ requires: (1) $f(a)$ exists, (2) $\\lim_{x\\to a}f(x)$ exists, (3) they are equal",
+      "Discontinuity types: removable (hole — limit exists, value differs), jump (one-sided limits differ), infinite (vertical asymptote)",
+      "Squeeze Theorem: if $g(x)\\leq f(x)\\leq h(x)$ and $\\lim g = \\lim h = L$, then $\\lim f = L$",
+      "IVT: if $f$ continuous on $[a,b]$ and $k$ is between $f(a)$ and $f(b)$, then $\\exists\\, c\\in(a,b)$ with $f(c)=k$"
+    ],
+    deepDive: [
+      {
+        title: "Evaluating Tricky Limits",
+        content: "For $\\lim_{x\\to 0}\\frac{\\sin x}{x} = 1$ (memorize this). For $\\frac{0}{0}$ or $\\frac{\\infty}{\\infty}$ forms, apply L'Hôpital: $\\lim\\frac{f}{g} = \\lim\\frac{f'}{g'}$. To remove radicals, multiply by the conjugate: $\\frac{\\sqrt{x+1}-1}{x} \\cdot \\frac{\\sqrt{x+1}+1}{\\sqrt{x+1}+1} = \\frac{x}{x(\\sqrt{x+1}+1)}\\to\\frac{1}{2}$."
+      },
+      {
+        title: "Limits at Infinity & Horizontal Asymptotes",
+        content: "For rational functions $\\frac{p(x)}{q(x)}$: compare degrees. If deg(p) < deg(q): limit $= 0$. If deg(p) = deg(q): limit $=$ ratio of leading coefficients. If deg(p) > deg(q): limit $= \\pm\\infty$. Example: $\\lim_{x\\to\\infty}\\frac{3x^2+1}{x^2-5} = 3$."
+      },
+      {
+        title: "The Formal ε-δ Definition",
+        content: "$\\lim_{x\\to a}f(x)=L$ means: for every $\\varepsilon>0$, there exists $\\delta>0$ such that $0<|x-a|<\\delta \\Rightarrow |f(x)-L|<\\varepsilon$. On the AP exam you rarely need to prove this, but understanding it explains WHY limits work."
+      }
+    ],
+    examTips: [
+      "Always try direct substitution first — it works most of the time.",
+      "For $\\sin/\\cos$ limits at 0, remember $\\lim_{x\\to 0}\\frac{\\sin x}{x}=1$ and $\\lim_{x\\to 0}\\frac{1-\\cos x}{x}=0$.",
+      "IVT only guarantees existence, not uniqueness — a common FRQ trick."
     ]
   },
   {
