@@ -492,13 +492,16 @@ const Landing = () => {
           className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12"
         >
           {[
-            { icon: BookOpen, title: "12,000+ Problems", desc: "Official problems from AMC, AIME, USAPhO, USABO, USNCO, Science Bowl, and Science Bee", color: "from-blue-500 to-purple-500" },
-            { icon: Sparkles, title: "AI-Powered Assistant", desc: "Get personalized hints and step-by-step guidance from our advanced AI tutor", color: "from-purple-500 to-pink-500" },
-            { icon: Trophy, title: "Smart Tracking", desc: "Track your progress and identify areas for improvement", color: "from-amber-500 to-orange-500" },
+            { icon: Sparkles, title: "∞ AI-Generated Problems", desc: "Never run out of practice. Our AI generates fresh, unique olympiad-style problems on demand — infinite questions, zero repeats.", color: "from-purple-500 to-pink-500", badge: "NEW" },
+            { icon: BookOpen, title: "50,000+ Practice Problems", desc: "Official problems from AMC, AIME, USAPhO, USABO, USNCO, Science Bowl, Science Bee, plus unlimited AI-generated ones.", color: "from-blue-500 to-purple-500", badge: null },
+            { icon: Trophy, title: "AI Flashcards + Smart Tracking", desc: "Generate custom AI flashcards on any topic, study AP unit notes, and track your progress with adaptive analytics.", color: "from-amber-500 to-orange-500", badge: "HOT" },
           ].map((feature, i) => (
             <motion.div key={feature.title} variants={fadeInUp}>
               <Card className="p-6 bg-card border-border hover:border-primary/50 transition-all duration-300 group h-full relative overflow-hidden">
                 <div className={`absolute inset-0 bg-gradient-to-br ${feature.color} opacity-0 group-hover:opacity-5 transition-opacity duration-300`} />
+                {feature.badge && (
+                  <span className={`absolute top-3 right-3 text-xs font-bold px-2 py-0.5 rounded-full bg-gradient-to-r ${feature.color} text-white shadow`}>{feature.badge}</span>
+                )}
                 <motion.div 
                   className={`w-12 h-12 rounded-xl bg-gradient-to-br ${feature.color} flex items-center justify-center mb-4 shadow-lg`}
                   whileHover={{ scale: 1.1, rotate: 5 }}
