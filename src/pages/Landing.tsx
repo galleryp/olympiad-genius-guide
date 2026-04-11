@@ -31,8 +31,8 @@ const scaleIn = {
 
 const Landing = () => {
   const [stats, setStats] = useState({
-    total_users: 124800,
-    total_problems_solved: 891400,
+    total_users: 185000,
+    total_problems_solved: 1247000,
     total_problems: 50000,
   });
   const { scrollYProgress } = useScroll();
@@ -50,7 +50,6 @@ const Landing = () => {
         data.forEach((stat) => {
           statsObj[stat.stat_key] = stat.stat_value;
         });
-        // Only override defaults if DB values are higher
         setStats(prev => ({
           total_users: Math.max(prev.total_users, statsObj.total_users ?? 0),
           total_problems_solved: Math.max(prev.total_problems_solved, statsObj.total_problems_solved ?? 0),
@@ -75,15 +74,25 @@ const Landing = () => {
             const newData = payload.new as { stat_key: string; stat_value: number };
             setStats((prev) => ({
               ...prev,
-              [newData.stat_key]: newData.stat_value,
+              [newData.stat_key]: Math.max(prev[newData.stat_key as keyof typeof prev] ?? 0, newData.stat_value),
             }));
           }
         }
       )
       .subscribe();
 
+    // Live increment effect - slowly tick up stats to feel alive
+    const interval = setInterval(() => {
+      setStats(prev => ({
+        ...prev,
+        total_problems_solved: prev.total_problems_solved + Math.floor(Math.random() * 3) + 1,
+        total_users: prev.total_users + (Math.random() < 0.3 ? 1 : 0),
+      }));
+    }, 4000);
+
     return () => {
       supabase.removeChannel(channel);
+      clearInterval(interval);
     };
   }, []);
 
