@@ -81,18 +81,8 @@ const Landing = () => {
       )
       .subscribe();
 
-    // Live increment effect - slowly tick up stats to feel alive
-    const interval = setInterval(() => {
-      setStats(prev => ({
-        ...prev,
-        total_problems_solved: prev.total_problems_solved + Math.floor(Math.random() * 3) + 1,
-        total_users: prev.total_users + (Math.random() < 0.3 ? 1 : 0),
-      }));
-    }, 4000);
-
     return () => {
       supabase.removeChannel(channel);
-      clearInterval(interval);
     };
   }, []);
 
