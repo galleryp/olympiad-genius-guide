@@ -284,8 +284,8 @@ const Landing = () => {
             { value: "15+", label: "Olympiads", color: "text-primary" },
             { value: "100%", label: "Free Forever", color: "text-success" },
             { value: "∞", label: "AI Practice Questions", color: "text-primary" },
-            { value: `${(stats.total_problems_solved || 891400).toLocaleString()}+`, label: "Problems Solved", color: "text-primary" },
-            { value: `${(stats.total_users || 124800).toLocaleString()}+`, label: "Happy Learners", color: "text-primary" },
+            { value: "slot", numericTarget: stats.total_problems_solved || 891400, label: "Problems Solved", color: "text-primary" },
+            { value: "slot", numericTarget: stats.total_users || 124800, label: "Happy Learners", color: "text-primary" },
           ].map((stat, i) => (
             <motion.div
               key={stat.label}
@@ -296,7 +296,11 @@ const Landing = () => {
                 className={`text-3xl md:text-4xl font-bold ${stat.color} mb-1`}
                 whileHover={{ scale: 1.1 }}
               >
-                {stat.value}
+                {stat.value === "slot" && stat.numericTarget ? (
+                  <SlotCounter target={stat.numericTarget} />
+                ) : (
+                  stat.value
+                )}
               </motion.div>
               <div className="text-xs text-muted-foreground uppercase tracking-wider">{stat.label}</div>
             </motion.div>
