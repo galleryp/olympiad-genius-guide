@@ -6,6 +6,7 @@ import { Trophy, Users, BookOpen, Sparkles, ArrowRight, FileText, Calendar, Laye
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import SlotCounter from "@/components/SlotCounter";
 import { motion, useScroll, useTransform } from "framer-motion";
 
 const fadeInUp = {
