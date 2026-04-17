@@ -61,17 +61,30 @@ export default {
       backgroundImage: {
         'gradient-hero': 'var(--gradient-hero)',
         'gradient-accent': 'var(--gradient-accent)',
+        'gradient-cool': 'var(--gradient-cool)',
+        'gradient-warm': 'var(--gradient-warm)',
+        'gradient-rainbow': 'var(--gradient-rainbow)',
         'gradient-subtle': 'var(--gradient-subtle)',
         'gradient-card': 'var(--gradient-card)',
+        'gradient-mesh': 'var(--gradient-mesh)',
       },
       boxShadow: {
         'soft': 'var(--shadow-soft)',
         'medium': 'var(--shadow-medium)',
         'glow': 'var(--shadow-glow)',
+        'glow-pink': 'var(--shadow-glow-pink)',
+        'glow-cyan': 'var(--shadow-glow-cyan)',
+        'pop': 'var(--shadow-pop)',
         'xl': 'var(--shadow-xl)',
       },
+      fontFamily: {
+        sans: ['Space Grotesk', 'system-ui', 'sans-serif'],
+        display: ['Sora', 'Space Grotesk', 'sans-serif'],
+        mono: ['JetBrains Mono', 'monospace'],
+      },
       transitionTimingFunction: {
-        'smooth': 'var(--transition-smooth)',
+        'smooth': 'cubic-bezier(0.4, 0, 0.2, 1)',
+        'bounce-soft': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
       },
       borderRadius: {
         lg: "var(--radius)",

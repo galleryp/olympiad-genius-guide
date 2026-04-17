@@ -2,32 +2,36 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Trophy, Users, BookOpen, Sparkles, ArrowRight, FileText, Calendar, Layers, BarChart3, Star, Zap, Shield, Globe, ChevronRight } from "lucide-react";
-import { useEffect, useState } from "react";
+import {
+  Trophy, BookOpen, Sparkles, ArrowRight, FileText, Calendar, Layers, BarChart3,
+  Star, Zap, Shield, Globe, ChevronRight, Brain, Target, Rocket, MessageCircle,
+} from "lucide-react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import SlotCounter from "@/components/SlotCounter";
+import GradientMesh from "@/components/landing/GradientMesh";
+import TiltCard from "@/components/TiltCard";
 import { motion, useScroll, useTransform } from "framer-motion";
+
+// Lazy-load heavy 3D scene so initial paint is fast
+const FloatingShapes = lazy(() => import("@/components/three/FloatingShapes"));
 
 const fadeInUp = {
   initial: { opacity: 0, y: 30 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.6, ease: "easeOut" }
+  transition: { duration: 0.6, ease: [0.34, 1.56, 0.64, 1] as const },
 };
 
 const staggerContainer = {
   initial: {},
-  animate: {
-    transition: {
-      staggerChildren: 0.1
-    }
-  }
+  animate: { transition: { staggerChildren: 0.08 } },
 };
 
 const scaleIn = {
   initial: { opacity: 0, scale: 0.9 },
   animate: { opacity: 1, scale: 1 },
-  transition: { duration: 0.5, ease: "easeOut" }
+  transition: { duration: 0.5, ease: [0.34, 1.56, 0.64, 1] as const },
 };
 
 const Landing = () => {
@@ -37,112 +41,76 @@ const Landing = () => {
     total_problems: 50000,
   });
   const { scrollYProgress } = useScroll();
-  const opacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
-  const scale = useTransform(scrollYProgress, [0, 0.2], [1, 0.95]);
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.15], [1, 0]);
+  const heroScale = useTransform(scrollYProgress, [0, 0.15], [1, 0.95]);
 
   useEffect(() => {
     const fetchStats = async () => {
-      const { data, error } = await supabase
-        .from("global_stats")
-        .select("*");
-
+      const { data, error } = await supabase.from("global_stats").select("*");
       if (data && !error) {
         const statsObj: any = {};
-        data.forEach((stat) => {
-          statsObj[stat.stat_key] = stat.stat_value;
-        });
-        setStats(prev => ({
+        data.forEach((stat) => { statsObj[stat.stat_key] = stat.stat_value; });
+        setStats((prev) => ({
           total_users: Math.max(prev.total_users, statsObj.total_users ?? 0),
           total_problems_solved: Math.max(prev.total_problems_solved, statsObj.total_problems_solved ?? 0),
           total_problems: Math.max(prev.total_problems, statsObj.total_problems ?? 0),
         }));
       }
     };
-
     fetchStats();
-
     const channel = supabase
       .channel("global-stats-changes")
-      .on(
-        "postgres_changes",
-        {
-          event: "*",
-          schema: "public",
-          table: "global_stats",
-        },
-        (payload) => {
-          if (payload.new && typeof payload.new === 'object' && 'stat_key' in payload.new && 'stat_value' in payload.new) {
-            const newData = payload.new as { stat_key: string; stat_value: number };
-            setStats((prev) => ({
-              ...prev,
-              [newData.stat_key]: Math.max(prev[newData.stat_key as keyof typeof prev] ?? 0, newData.stat_value),
-            }));
-          }
+      .on("postgres_changes", { event: "*", schema: "public", table: "global_stats" }, (payload) => {
+        if (payload.new && typeof payload.new === "object" && "stat_key" in payload.new && "stat_value" in payload.new) {
+          const newData = payload.new as { stat_key: string; stat_value: number };
+          setStats((prev) => ({
+            ...prev,
+            [newData.stat_key]: Math.max(prev[newData.stat_key as keyof typeof prev] ?? 0, newData.stat_value),
+          }));
         }
-      )
+      })
       .subscribe();
-
-    return () => {
-      supabase.removeChannel(channel);
-    };
+    return () => { supabase.removeChannel(channel); };
   }, []);
 
   return (
-    <div className="min-h-screen bg-background overflow-hidden">
-      {/* Animated Background */}
+    <div className="min-h-screen bg-background overflow-x-hidden">
+      {/* Global animated gradient mesh */}
       <div className="fixed inset-0 -z-10">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-accent/5" />
-        <motion.div 
-          className="absolute top-20 -left-40 w-96 h-96 bg-primary/10 rounded-full blur-3xl"
-          animate={{ 
-            x: [0, 100, 0],
-            y: [0, 50, 0],
-          }}
-          transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div 
-          className="absolute bottom-20 -right-40 w-96 h-96 bg-accent/10 rounded-full blur-3xl"
-          animate={{ 
-            x: [0, -100, 0],
-            y: [0, -50, 0],
-          }}
-          transition={{ duration: 25, repeat: Infinity, ease: "easeInOut" }}
-        />
+        <GradientMesh intensity="vivid" />
       </div>
 
       {/* Navigation */}
-      <motion.nav 
+      <motion.nav
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
-        className="border-b border-border/50 bg-background/80 backdrop-blur-xl sticky top-0 z-50"
+        className="border-b border-border/40 glass sticky top-0 z-50"
       >
         <div className="max-w-7xl mx-auto px-6 py-3 flex justify-between items-center">
           <div className="flex items-center gap-8">
-            <motion.div 
-              className="flex items-center gap-2"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
+            <motion.div className="flex items-center gap-2.5" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
               <div className="relative">
-                <Trophy className="w-7 h-7 text-primary" />
-                <motion.div 
-                  className="absolute inset-0 bg-primary/30 rounded-full blur-lg"
-                  animate={{ scale: [1, 1.3, 1], opacity: [0.5, 0.8, 0.5] }}
-                  transition={{ duration: 2, repeat: Infinity }}
+                <div className="w-9 h-9 rounded-xl bg-gradient-hero flex items-center justify-center shadow-glow">
+                  <Trophy className="w-5 h-5 text-white" />
+                </div>
+                <motion.div
+                  className="absolute inset-0 rounded-xl bg-gradient-hero blur-lg -z-10"
+                  animate={{ scale: [1, 1.3, 1], opacity: [0.4, 0.7, 0.4] }}
+                  transition={{ duration: 3, repeat: Infinity }}
                 />
               </div>
-              <span className="text-lg font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-primary-glow">OlympiadOS</span>
+              <span className="text-xl font-display font-bold gradient-text-rainbow">OlympiadOS</span>
             </motion.div>
             <div className="hidden md:flex items-center gap-6">
-              {["Lessons", "Practice", "Reviews", "About Us"].map((item, i) => (
-                <motion.div key={item} whileHover={{ y: -2 }} whileTap={{ y: 0 }}>
-                  <Link 
-                    to={item === "Reviews" ? "/reviews" : item === "About Us" ? "/about" : "/auth"} 
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors relative group"
+              {["Lessons", "Practice", "Reviews", "About Us"].map((item) => (
+                <motion.div key={item} whileHover={{ y: -2 }}>
+                  <Link
+                    to={item === "Reviews" ? "/reviews" : item === "About Us" ? "/about" : "/auth"}
+                    className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors relative group"
                   >
                     {item}
-                    <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300" />
+                    <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-hero group-hover:w-full transition-all duration-300" />
                   </Link>
                 </motion.div>
               ))}
@@ -151,13 +119,11 @@ const Landing = () => {
           <div className="flex items-center gap-3">
             <ThemeToggle />
             <Link to="/auth">
-              <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground">
-                Login
-              </Button>
+              <Button variant="ghost" size="sm" className="font-medium">Login</Button>
             </Link>
             <Link to="/auth">
               <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                <Button size="sm" className="bg-gradient-to-r from-primary to-primary-glow text-primary-foreground shadow-lg shadow-primary/25 hover:shadow-primary/40 transition-shadow">
+                <Button size="sm" className="bg-gradient-hero text-white shadow-glow hover:shadow-glow-pink transition-all font-semibold rounded-xl">
                   Get Started
                   <ChevronRight className="w-4 h-4 ml-1" />
                 </Button>
@@ -167,333 +133,265 @@ const Landing = () => {
         </div>
       </motion.nav>
 
-      {/* Hero Section */}
-      <header className="max-w-7xl mx-auto px-6 pt-16 pb-12 md:pt-24 md:pb-20 relative">
-        <motion.div 
-          className="text-center"
-          style={{ opacity, scale }}
+      {/* Hero with 3D shapes */}
+      <header className="relative max-w-7xl mx-auto px-6 pt-12 pb-20 md:pt-20 md:pb-28">
+        {/* 3D scene floats behind content on the right */}
+        <div className="absolute inset-0 pointer-events-none hidden md:block">
+          <Suspense fallback={null}>
+            <div className="absolute right-0 top-0 w-[60%] h-[120%] opacity-90">
+              <FloatingShapes className="w-full h-full" />
+            </div>
+          </Suspense>
+        </div>
+
+        <motion.div
+          className="relative max-w-3xl"
+          style={{ opacity: heroOpacity, scale: heroScale }}
         >
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 20, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full border border-primary/20 mb-6"
+            className="inline-flex items-center gap-2 px-4 py-2 glass rounded-full border border-primary/30 mb-6 shadow-soft"
           >
-            <motion.div
-              animate={{ rotate: [0, 360] }}
-              transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
-            >
+            <motion.div animate={{ rotate: [0, 360] }} transition={{ duration: 4, repeat: Infinity, ease: "linear" }}>
               <Sparkles className="w-4 h-4 text-primary" />
             </motion.div>
-            <span className="text-sm font-medium text-primary">Students' #1 Choice</span>
-            <motion.span 
-              className="px-2 py-0.5 bg-primary/20 rounded-full text-xs font-semibold text-primary"
-              animate={{ scale: [1, 1.1, 1] }}
+            <span className="text-sm font-semibold text-foreground">Students' #1 Olympiad Platform</span>
+            <motion.span
+              className="px-2 py-0.5 bg-gradient-hero rounded-full text-xs font-bold text-white"
+              animate={{ scale: [1, 1.08, 1] }}
               transition={{ duration: 2, repeat: Infinity }}
             >
-              NEW
+              FREE
             </motion.span>
           </motion.div>
-          
-          <motion.h1 
+
+          <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight"
+            className="text-5xl md:text-6xl lg:text-7xl font-display font-bold mb-6 leading-[1.05] tracking-tight"
           >
-            <span className="text-foreground">Zero Paywalls. Master </span>
-            <motion.span 
-              className="bg-clip-text text-transparent bg-gradient-to-r from-primary via-primary-glow to-primary inline-block"
-              animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
-              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-              style={{ backgroundSize: "200% 200%" }}
-            >
-              Every Olympiad
-            </motion.span>
+            <span className="text-foreground">Make olympiads </span>
+            <span className="gradient-text-rainbow inline-block">ridiculously fun.</span>
           </motion.h1>
-          
-          <motion.p 
+
+          <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-base md:text-lg text-muted-foreground mb-8 max-w-3xl mx-auto"
+            className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl leading-relaxed"
           >
-            Ace AMC, AIME, USAPhO, USABO, USNCO, Science Bowl, and Science Bee with <strong className="text-foreground">∞ AI-generated practice questions</strong>, AI flashcards on any topic, AP unit notes, personalized mock exams, and your own AI tutor. All completely free.
+            Ace AMC, AIME, USAPhO, USABO, USNCO, and more with{" "}
+            <strong className="text-foreground font-semibold">∞ AI-generated problems</strong>, smart flashcards, AP unit notes, and your own personal AI tutor. 100% free, forever.
           </motion.p>
-          
-          <motion.div 
+
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="flex flex-col sm:flex-row gap-3 justify-center items-center"
+            className="flex flex-col sm:flex-row gap-3 items-start"
           >
             <Link to="/auth">
-              <motion.div
-                whileHover={{ scale: 1.05, boxShadow: "0 20px 40px -10px hsl(var(--primary) / 0.4)" }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <Button size="lg" className="bg-gradient-to-r from-primary to-primary-glow text-primary-foreground hover:opacity-90 rounded-xl px-8 h-12 text-base font-semibold shadow-xl shadow-primary/25">
+              <motion.div whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.95 }}>
+                <Button size="lg" className="bg-gradient-hero text-white hover:opacity-95 rounded-2xl px-8 h-14 text-base font-bold shadow-pop">
                   Start Learning Free
                   <Sparkles className="ml-2 w-5 h-5" />
                 </Button>
               </motion.div>
             </Link>
             <Link to="/reviews">
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                <Button size="lg" variant="outline" className="rounded-xl px-8 h-12 text-base border-2 hover:bg-muted/50">
+              <motion.div whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.95 }}>
+                <Button size="lg" variant="outline" className="rounded-2xl px-8 h-14 text-base font-semibold border-2 hover:bg-card backdrop-blur">
                   See Reviews
                   <ArrowRight className="ml-2 w-5 h-5" />
                 </Button>
               </motion.div>
             </Link>
           </motion.div>
-          
-          <motion.p 
+
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.4 }}
-            className="text-sm text-muted-foreground mt-6 flex items-center justify-center gap-4"
+            className="text-sm text-muted-foreground mt-8 flex flex-wrap items-center gap-5"
           >
-            <span className="flex items-center gap-1">
-              <Shield className="w-4 h-4 text-success" />
-              Free Forever
+            <span className="flex items-center gap-1.5">
+              <Shield className="w-4 h-4 text-success" /> Free Forever
             </span>
-            <span className="flex items-center gap-1">
-              <Zap className="w-4 h-4 text-warning" />
-              No Credit Card
+            <span className="flex items-center gap-1.5">
+              <Zap className="w-4 h-4 text-warning" /> No Credit Card
             </span>
-            <span className="flex items-center gap-1">
-              <Globe className="w-4 h-4 text-primary" />
-              Global Access
+            <span className="flex items-center gap-1.5">
+              <Globe className="w-4 h-4 text-primary" /> Global Access
             </span>
-          </motion.p>
+          </motion.div>
         </motion.div>
       </header>
 
-      {/* Stats Section */}
+      {/* Stats Section - glowing glass cards */}
       <section className="max-w-7xl mx-auto px-6 py-12">
-        <motion.div 
+        <motion.div
           variants={staggerContainer}
           initial="initial"
           whileInView="animate"
           viewport={{ once: true, margin: "-100px" }}
-          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8"
+          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-4"
         >
           {[
-            { value: "#1", label: "Students' Choice", color: "text-primary" },
-            { value: "15+", label: "Olympiads", color: "text-primary" },
-            { value: "100%", label: "Free Forever", color: "text-success" },
-            { value: "∞", label: "AI Practice Questions", color: "text-primary" },
-            { value: "slot", numericTarget: stats.total_problems_solved || 891400, label: "Problems Solved", color: "text-primary" },
-            { value: "slot", numericTarget: stats.total_users || 124800, label: "Happy Learners", color: "text-primary" },
-          ].map((stat, i) => (
-            <motion.div
-              key={stat.label}
-              variants={fadeInUp}
-              className="text-center group"
-            >
-              <motion.div 
-                className={`text-3xl md:text-4xl font-bold ${stat.color} mb-1`}
-                whileHover={{ scale: 1.1 }}
-              >
-                {stat.value === "slot" && stat.numericTarget ? (
-                  <SlotCounter target={stat.numericTarget} />
-                ) : (
-                  stat.value
-                )}
-              </motion.div>
-              <div className="text-xs text-muted-foreground uppercase tracking-wider">{stat.label}</div>
+            { value: "#1", label: "Students' Choice" },
+            { value: "15+", label: "Olympiads" },
+            { value: "100%", label: "Free Forever" },
+            { value: "∞", label: "AI Problems" },
+            { value: "slot", numericTarget: stats.total_problems_solved || 891400, label: "Problems Solved" },
+            { value: "slot", numericTarget: stats.total_users || 124800, label: "Happy Learners" },
+          ].map((stat) => (
+            <motion.div key={stat.label} variants={fadeInUp}>
+              <div className="glass rounded-2xl p-4 text-center border border-border/40 hover:border-primary/40 transition-all bouncy-hover h-full">
+                <div className="text-2xl md:text-3xl font-display font-bold gradient-text mb-1">
+                  {stat.value === "slot" && stat.numericTarget ? <SlotCounter target={stat.numericTarget} /> : stat.value}
+                </div>
+                <div className="text-[10px] md:text-xs text-muted-foreground uppercase tracking-wider font-medium">{stat.label}</div>
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
+      </section>
+
+      {/* How it works - 3 step bouncy section */}
+      <section className="max-w-7xl mx-auto px-6 py-16 md:py-20">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center mb-12"
+        >
+          <span className="inline-block text-xs font-bold uppercase tracking-widest text-primary mb-3">How it works</span>
+          <h2 className="text-3xl md:text-5xl font-display font-bold mb-4">Three steps to <span className="gradient-text">olympiad mastery</span></h2>
+        </motion.div>
+
+        <motion.div
+          variants={staggerContainer}
+          initial="initial"
+          whileInView="animate"
+          viewport={{ once: true }}
+          className="grid grid-cols-1 md:grid-cols-3 gap-6"
+        >
+          {[
+            { num: "01", icon: Target, title: "Pick your olympiad", desc: "Choose from AMC, AIME, USAPhO, USABO, AP exams, SAT, and more.", grad: "bg-gradient-cool" },
+            { num: "02", icon: Brain, title: "Practice with AI", desc: "Get infinite, unique problems tailored to your skill level. Stuck? Your AI tutor is one tap away.", grad: "bg-gradient-hero" },
+            { num: "03", icon: Rocket, title: "Track & dominate", desc: "Watch your accuracy climb, conquer weak topics, and score top percentile on test day.", grad: "bg-gradient-warm" },
+          ].map((step, i) => (
+            <motion.div key={step.num} variants={fadeInUp}>
+              <TiltCard className="h-full">
+                <Card className="p-7 h-full glass border-border/40 rounded-3xl relative overflow-hidden">
+                  <div className={`absolute -top-12 -right-12 w-40 h-40 rounded-full ${step.grad} opacity-20 blur-2xl`} />
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className={`w-12 h-12 rounded-2xl ${step.grad} flex items-center justify-center shadow-medium`}>
+                      <step.icon className="w-6 h-6 text-white" />
+                    </div>
+                    <span className="text-4xl font-display font-bold text-muted-foreground/30">{step.num}</span>
+                  </div>
+                  <h3 className="text-xl font-display font-bold mb-2">{step.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{step.desc}</p>
+                </Card>
+              </TiltCard>
             </motion.div>
           ))}
         </motion.div>
       </section>
 
       {/* Curriculums Section */}
-      <section className="bg-muted/30 py-16 md:py-20 relative">
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-transparent" />
+      <section className="relative py-16 md:py-20">
+        <div className="absolute inset-0 bg-gradient-subtle opacity-60" />
         <div className="max-w-7xl mx-auto px-6 relative">
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mb-10"
-          >
-            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-3">Curriculums</h2>
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-10">
+            <span className="inline-block text-xs font-bold uppercase tracking-widest text-accent mb-3">Curriculums</span>
+            <h2 className="text-3xl md:text-4xl font-display font-bold mb-3">Every test, <span className="gradient-text">covered.</span></h2>
             <p className="text-muted-foreground text-sm">
-              Looking for a different curriculum or course? <a href="https://sjsanjoseai.weebly.com" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline cursor-pointer font-medium">Contact us</a>
+              Looking for a different curriculum? <a href="https://sjsanjoseai.weebly.com" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">Contact us</a>
             </p>
           </motion.div>
 
           <Tabs defaultValue="mathematics" className="w-full">
-            <TabsList className="bg-transparent border-b border-border w-full justify-start rounded-none h-auto p-0 mb-6 flex-wrap">
+            <TabsList className="bg-transparent border-b border-border w-full justify-start rounded-none h-auto p-0 mb-6 flex-wrap gap-2">
               {["mathematics", "physics", "biology", "chemistry", "sat", "ap"].map((tab) => (
-                <TabsTrigger 
+                <TabsTrigger
                   key={tab}
                   value={tab}
-                  className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none pb-2 text-sm capitalize"
+                  className="data-[state=active]:bg-gradient-hero data-[state=active]:text-white data-[state=active]:shadow-medium rounded-xl px-4 py-2 text-sm capitalize font-semibold transition-all"
                 >
                   {tab === "sat" ? "SAT Prep" : tab === "ap" ? "AP Exams" : tab}
                 </TabsTrigger>
               ))}
             </TabsList>
 
-            <TabsContent value="mathematics" className="mt-0">
-              <motion.div 
-                variants={staggerContainer}
-                initial="initial"
-                whileInView="animate"
-                viewport={{ once: true }}
-                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"
-              >
-                {[
-                  { id: "amc8", name: "AMC 8", color: "blue" },
-                  { id: "amc10", name: "AMC 10", color: "purple" },
-                  { id: "amc12", name: "AMC 12", color: "amber" },
-                  { id: "aime", name: "AIME", color: "red" },
-                ].map((item) => (
-                  <motion.div key={item.id} variants={scaleIn}>
-                    <Link to={`/contest/${item.id}`}>
-                      <Card className={`p-4 cursor-pointer border-${item.color}-300 bg-gradient-to-br from-${item.color}-50 to-${item.color}-100 dark:from-${item.color}-950 dark:to-${item.color}-900 dark:border-${item.color}-700 shadow-sm hover:shadow-lg hover:scale-105 transition-all duration-300`}>
-                        <h4 className={`font-semibold text-${item.color}-900 dark:text-${item.color}-100 text-sm`}>{item.name}</h4>
-                      </Card>
-                    </Link>
-                  </motion.div>
-                ))}
-              </motion.div>
-            </TabsContent>
-
-            <TabsContent value="physics" className="mt-0">
-              <motion.div 
-                variants={staggerContainer}
-                initial="initial"
-                whileInView="animate"
-                viewport={{ once: true }}
-                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"
-              >
-                <motion.div variants={scaleIn}>
-                  <Link to="/contest/uspho">
-                    <Card className="p-4 cursor-pointer border-cyan-300 bg-gradient-to-br from-cyan-50 to-cyan-100 dark:from-cyan-950 dark:to-cyan-900 dark:border-cyan-700 shadow-sm hover:shadow-lg hover:scale-105 transition-all duration-300">
-                      <h4 className="font-semibold text-cyan-900 dark:text-cyan-100 text-sm">USAPhO</h4>
-                    </Card>
-                  </Link>
+            {[
+              { val: "mathematics", items: [
+                { id: "amc8", name: "AMC 8", grad: "bg-gradient-cool" },
+                { id: "amc10", name: "AMC 10", grad: "bg-gradient-hero" },
+                { id: "amc12", name: "AMC 12", grad: "bg-gradient-warm" },
+                { id: "aime", name: "AIME", grad: "bg-gradient-accent" },
+              ]},
+              { val: "physics", items: [
+                { id: "uspho", name: "USAPhO", grad: "bg-gradient-cool" },
+                { id: "sciencebowl", name: "Science Bowl", grad: "bg-gradient-hero" },
+              ]},
+              { val: "biology", items: [
+                { id: "usabo", name: "USABO", grad: "bg-gradient-cool" },
+                { id: "sciencebee", name: "Science Bee", grad: "bg-gradient-warm" },
+              ]},
+              { val: "chemistry", items: [
+                { id: "usnco", name: "USNCO", grad: "bg-gradient-accent" },
+                { id: "apchem", name: "AP Chemistry", grad: "bg-gradient-warm" },
+              ]},
+              { val: "sat", items: [
+                { id: "sat", name: "SAT Math", grad: "bg-gradient-cool" },
+              ]},
+              { val: "ap", items: [
+                { id: "apcalc", name: "AP Calculus", grad: "bg-gradient-hero" },
+                { id: "apphysics", name: "AP Physics", grad: "bg-gradient-cool" },
+                { id: "apchem", name: "AP Chemistry", grad: "bg-gradient-warm" },
+                { id: "apbio", name: "AP Biology", grad: "bg-gradient-accent" },
+              ]},
+            ].map((tab) => (
+              <TabsContent key={tab.val} value={tab.val} className="mt-0">
+                <motion.div
+                  variants={staggerContainer}
+                  initial="initial"
+                  whileInView="animate"
+                  viewport={{ once: true }}
+                  className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"
+                >
+                  {tab.items.map((item) => (
+                    <motion.div key={item.id} variants={scaleIn}>
+                      <Link to={`/contest/${item.id}`}>
+                        <Card className="p-5 cursor-pointer glass border-border/40 rounded-2xl hover:border-primary/40 transition-all bouncy-hover relative overflow-hidden group">
+                          <div className={`absolute -top-8 -right-8 w-24 h-24 rounded-full ${item.grad} opacity-30 blur-xl group-hover:opacity-60 transition-opacity`} />
+                          <div className={`w-10 h-10 rounded-xl ${item.grad} flex items-center justify-center shadow-soft mb-3`}>
+                            <Trophy className="w-5 h-5 text-white" />
+                          </div>
+                          <h4 className="font-display font-bold text-base text-foreground">{item.name}</h4>
+                        </Card>
+                      </Link>
+                    </motion.div>
+                  ))}
                 </motion.div>
-                <motion.div variants={scaleIn}>
-                  <Link to="/contest/sciencebowl">
-                    <Card className="p-4 cursor-pointer border-teal-300 bg-gradient-to-br from-teal-50 to-teal-100 dark:from-teal-950 dark:to-teal-900 dark:border-teal-700 shadow-sm hover:shadow-lg hover:scale-105 transition-all duration-300">
-                      <h4 className="font-semibold text-teal-900 dark:text-teal-100 text-sm">Science Bowl</h4>
-                    </Card>
-                  </Link>
-                </motion.div>
-              </motion.div>
-            </TabsContent>
-
-            <TabsContent value="biology" className="mt-0">
-              <motion.div 
-                variants={staggerContainer}
-                initial="initial"
-                whileInView="animate"
-                viewport={{ once: true }}
-                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"
-              >
-                <motion.div variants={scaleIn}>
-                  <Link to="/contest/usabo">
-                    <Card className="p-4 cursor-pointer border-emerald-300 bg-gradient-to-br from-emerald-50 to-emerald-100 dark:from-emerald-950 dark:to-emerald-900 dark:border-emerald-700 shadow-sm hover:shadow-lg hover:scale-105 transition-all duration-300">
-                      <h4 className="font-semibold text-emerald-900 dark:text-emerald-100 text-sm">USABO</h4>
-                    </Card>
-                  </Link>
-                </motion.div>
-                <motion.div variants={scaleIn}>
-                  <Link to="/contest/sciencebee">
-                    <Card className="p-4 cursor-pointer border-orange-300 bg-gradient-to-br from-orange-50 to-orange-100 dark:from-orange-950 dark:to-orange-900 dark:border-orange-700 shadow-sm hover:shadow-lg hover:scale-105 transition-all duration-300">
-                      <h4 className="font-semibold text-orange-900 dark:text-orange-100 text-sm">Science Bee</h4>
-                    </Card>
-                  </Link>
-                </motion.div>
-              </motion.div>
-            </TabsContent>
-
-            <TabsContent value="chemistry" className="mt-0">
-              <motion.div variants={scaleIn} initial="initial" whileInView="animate" viewport={{ once: true }} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                <motion.div variants={scaleIn}>
-                  <Link to="/contest/usnco">
-                    <Card className="p-4 cursor-pointer border-pink-300 bg-gradient-to-br from-pink-50 to-pink-100 dark:from-pink-950 dark:to-pink-900 dark:border-pink-700 shadow-sm hover:shadow-lg hover:scale-105 transition-all duration-300">
-                      <h4 className="font-semibold text-pink-900 dark:text-pink-100 text-sm">USNCO</h4>
-                    </Card>
-                  </Link>
-                </motion.div>
-                <motion.div variants={scaleIn}>
-                  <Link to="/contest/apchem">
-                    <Card className="p-4 cursor-pointer border-rose-300 bg-gradient-to-br from-rose-50 to-rose-100 dark:from-rose-950 dark:to-rose-900 dark:border-rose-700 shadow-sm hover:shadow-lg hover:scale-105 transition-all duration-300">
-                      <h4 className="font-semibold text-rose-900 dark:text-rose-100 text-sm">AP Chemistry</h4>
-                    </Card>
-                  </Link>
-                </motion.div>
-              </motion.div>
-            </TabsContent>
-
-            <TabsContent value="sat" className="mt-0">
-              <motion.div 
-                variants={staggerContainer}
-                initial="initial"
-                whileInView="animate"
-                viewport={{ once: true }}
-                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"
-              >
-                <motion.div variants={scaleIn}>
-                  <Link to="/contest/sat">
-                    <Card className="p-4 cursor-pointer border-indigo-300 bg-gradient-to-br from-indigo-50 to-indigo-100 dark:from-indigo-950 dark:to-indigo-900 dark:border-indigo-700 shadow-sm hover:shadow-lg hover:scale-105 transition-all duration-300">
-                      <h4 className="font-semibold text-indigo-900 dark:text-indigo-100 text-sm">SAT Math</h4>
-                    </Card>
-                  </Link>
-                </motion.div>
-              </motion.div>
-            </TabsContent>
-
-            <TabsContent value="ap" className="mt-0">
-              <motion.div 
-                variants={staggerContainer}
-                initial="initial"
-                whileInView="animate"
-                viewport={{ once: true }}
-                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"
-              >
-                <motion.div variants={scaleIn}>
-                  <Link to="/contest/apcalc">
-                    <Card className="p-4 cursor-pointer border-violet-300 bg-gradient-to-br from-violet-50 to-violet-100 dark:from-violet-950 dark:to-violet-900 dark:border-violet-700 shadow-sm hover:shadow-lg hover:scale-105 transition-all duration-300">
-                      <h4 className="font-semibold text-violet-900 dark:text-violet-100 text-sm">AP Calculus</h4>
-                    </Card>
-                  </Link>
-                </motion.div>
-                <motion.div variants={scaleIn}>
-                  <Link to="/contest/apphysics">
-                    <Card className="p-4 cursor-pointer border-sky-300 bg-gradient-to-br from-sky-50 to-sky-100 dark:from-sky-950 dark:to-sky-900 dark:border-sky-700 shadow-sm hover:shadow-lg hover:scale-105 transition-all duration-300">
-                      <h4 className="font-semibold text-sky-900 dark:text-sky-100 text-sm">AP Physics</h4>
-                    </Card>
-                  </Link>
-                </motion.div>
-                <motion.div variants={scaleIn}>
-                  <Link to="/contest/apchem">
-                    <Card className="p-4 cursor-pointer border-rose-300 bg-gradient-to-br from-rose-50 to-rose-100 dark:from-rose-950 dark:to-rose-900 dark:border-rose-700 shadow-sm hover:shadow-lg hover:scale-105 transition-all duration-300">
-                      <h4 className="font-semibold text-rose-900 dark:text-rose-100 text-sm">AP Chemistry</h4>
-                    </Card>
-                  </Link>
-                </motion.div>
-                <motion.div variants={scaleIn}>
-                  <Link to="/contest/apbio">
-                    <Card className="p-4 cursor-pointer border-lime-300 bg-gradient-to-br from-lime-50 to-lime-100 dark:from-lime-950 dark:to-lime-900 dark:border-lime-700 shadow-sm hover:shadow-lg hover:scale-105 transition-all duration-300">
-                      <h4 className="font-semibold text-lime-900 dark:text-lime-100 text-sm">AP Biology</h4>
-                    </Card>
-                  </Link>
-                </motion.div>
-              </motion.div>
-            </TabsContent>
+              </TabsContent>
+            ))}
           </Tabs>
         </div>
       </section>
 
       {/* Features Section */}
       <section className="max-w-7xl mx-auto px-6 py-16 md:py-20">
-        <motion.div 
+        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-12">
+          <span className="inline-block text-xs font-bold uppercase tracking-widest text-accent mb-3">Features</span>
+          <h2 className="text-3xl md:text-5xl font-display font-bold mb-4">Built different. <span className="gradient-text">Built for you.</span></h2>
+        </motion.div>
+
+        <motion.div
           variants={staggerContainer}
           initial="initial"
           whileInView="animate"
@@ -501,62 +399,54 @@ const Landing = () => {
           className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12"
         >
           {[
-            { icon: Sparkles, title: "∞ AI-Generated Problems", desc: "Never run out of practice. Our AI generates fresh, unique olympiad-style problems on demand — infinite questions, zero repeats.", color: "from-purple-500 to-pink-500", badge: "NEW" },
-            { icon: BookOpen, title: "50,000+ Practice Problems", desc: "Official problems from AMC, AIME, USAPhO, USABO, USNCO, Science Bowl, Science Bee, plus unlimited AI-generated ones.", color: "from-blue-500 to-purple-500", badge: null },
-            { icon: Trophy, title: "AI Flashcards + Smart Tracking", desc: "Generate custom AI flashcards on any topic, study AP unit notes, and track your progress with adaptive analytics.", color: "from-amber-500 to-orange-500", badge: "HOT" },
-          ].map((feature, i) => (
+            { icon: Sparkles, title: "∞ AI Problems", desc: "Never run out of practice. Our AI generates fresh, unique olympiad-style problems on demand.", grad: "bg-gradient-hero", glow: "268 92% 62%", badge: "NEW" },
+            { icon: BookOpen, title: "50,000+ Problems", desc: "Official problems from AMC, AIME, USAPhO, USABO, USNCO, plus unlimited AI-generated ones.", grad: "bg-gradient-cool", glow: "195 95% 55%", badge: null },
+            { icon: MessageCircle, title: "AI Tutor + Flashcards", desc: "Chat with a Socratic AI tutor. Generate flashcards on any topic. Track progress with adaptive analytics.", grad: "bg-gradient-warm", glow: "320 95% 65%", badge: "HOT" },
+          ].map((feature) => (
             <motion.div key={feature.title} variants={fadeInUp}>
-              <Card className="p-6 bg-card border-border hover:border-primary/50 transition-all duration-300 group h-full relative overflow-hidden">
-                <div className={`absolute inset-0 bg-gradient-to-br ${feature.color} opacity-0 group-hover:opacity-5 transition-opacity duration-300`} />
-                {feature.badge && (
-                  <span className={`absolute top-3 right-3 text-xs font-bold px-2 py-0.5 rounded-full bg-gradient-to-r ${feature.color} text-white shadow`}>{feature.badge}</span>
-                )}
-                <motion.div 
-                  className={`w-12 h-12 rounded-xl bg-gradient-to-br ${feature.color} flex items-center justify-center mb-4 shadow-lg`}
-                  whileHover={{ scale: 1.1, rotate: 5 }}
-                >
-                  <feature.icon className="w-6 h-6 text-white" />
-                </motion.div>
-                <h3 className="text-lg font-bold text-foreground mb-2 group-hover:text-primary transition-colors">{feature.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{feature.desc}</p>
-              </Card>
+              <TiltCard className="h-full" glowColor={feature.glow}>
+                <Card className="p-7 glass border-border/40 rounded-3xl h-full relative overflow-hidden">
+                  {feature.badge && (
+                    <span className="absolute top-4 right-4 text-[10px] font-bold px-2.5 py-1 rounded-full bg-gradient-hero text-white shadow-medium">{feature.badge}</span>
+                  )}
+                  <motion.div
+                    className={`w-14 h-14 rounded-2xl ${feature.grad} flex items-center justify-center mb-5 shadow-medium`}
+                    whileHover={{ scale: 1.1, rotate: 5 }}
+                  >
+                    <feature.icon className="w-7 h-7 text-white" />
+                  </motion.div>
+                  <h3 className="text-xl font-display font-bold mb-2">{feature.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{feature.desc}</p>
+                </Card>
+              </TiltCard>
             </motion.div>
           ))}
         </motion.div>
 
-        <motion.h3 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-xl font-bold text-foreground mb-6 text-center"
-        >
-          Premium Tools <span className="text-primary">(All Free)</span>
+        <motion.h3 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-2xl font-display font-bold mb-6 text-center">
+          Premium Tools <span className="gradient-text">(All Free)</span>
         </motion.h3>
-        
-        <motion.div 
+
+        <motion.div
           variants={staggerContainer}
           initial="initial"
           whileInView="animate"
           viewport={{ once: true }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+          className="grid grid-cols-2 lg:grid-cols-4 gap-4"
         >
           {[
-            { icon: FileText, title: "Formula Reference", desc: "Essential formulas for every olympiad", color: "from-blue-500 to-purple-500" },
-            { icon: Calendar, title: "Study Planner", desc: "AI-powered personalized study schedule", color: "from-green-500 to-teal-500" },
-            { icon: Layers, title: "Flashcards", desc: "Spaced repetition learning system", color: "from-orange-500 to-red-500" },
-            { icon: BarChart3, title: "Analytics", desc: "Detailed performance insights", color: "from-pink-500 to-purple-500" },
+            { icon: FileText, title: "Formulas", desc: "Reference for every olympiad", grad: "bg-gradient-cool" },
+            { icon: Calendar, title: "Study Plan", desc: "AI-personalized schedule", grad: "bg-gradient-hero" },
+            { icon: Layers, title: "Flashcards", desc: "Spaced repetition learning", grad: "bg-gradient-warm" },
+            { icon: BarChart3, title: "Analytics", desc: "Track your every win", grad: "bg-gradient-accent" },
           ].map((tool) => (
             <motion.div key={tool.title} variants={fadeInUp}>
               <Link to="/auth" className="group block h-full">
-                <Card className="p-5 bg-card border-border hover:border-primary/50 transition-all duration-300 h-full relative overflow-hidden">
-                  <div className={`absolute inset-0 bg-gradient-to-br ${tool.color} opacity-0 group-hover:opacity-5 transition-opacity duration-300`} />
-                  <motion.div 
-                    className={`w-10 h-10 rounded-lg bg-gradient-to-br ${tool.color} flex items-center justify-center mb-3 shadow-md`}
-                    whileHover={{ scale: 1.1 }}
-                  >
+                <Card className="p-5 glass border-border/40 rounded-2xl h-full bouncy-hover hover:border-primary/40 transition-all">
+                  <motion.div className={`w-11 h-11 rounded-xl ${tool.grad} flex items-center justify-center mb-3 shadow-soft`} whileHover={{ scale: 1.1, rotate: 8 }}>
                     <tool.icon className="w-5 h-5 text-white" />
                   </motion.div>
-                  <h4 className="font-semibold text-foreground mb-1 group-hover:text-primary transition-colors">{tool.title}</h4>
+                  <h4 className="font-display font-bold text-base text-foreground mb-1">{tool.title}</h4>
                   <p className="text-xs text-muted-foreground">{tool.desc}</p>
                 </Card>
               </Link>
@@ -566,19 +456,15 @@ const Landing = () => {
       </section>
 
       {/* Testimonials */}
-      <section className="bg-muted/30 py-16 md:py-20">
-        <div className="max-w-7xl mx-auto px-6">
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
-            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-3">Loved by Students</h2>
-            <p className="text-muted-foreground">Join thousands of successful olympiad competitors</p>
+      <section className="relative py-16 md:py-20">
+        <div className="absolute inset-0 bg-gradient-subtle opacity-60" />
+        <div className="max-w-7xl mx-auto px-6 relative">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-12">
+            <span className="inline-block text-xs font-bold uppercase tracking-widest text-primary mb-3">Loved by students</span>
+            <h2 className="text-3xl md:text-4xl font-display font-bold">Don't just take our word.</h2>
           </motion.div>
-          
-          <motion.div 
+
+          <motion.div
             variants={staggerContainer}
             initial="initial"
             whileInView="animate"
@@ -586,21 +472,24 @@ const Landing = () => {
             className="grid grid-cols-1 md:grid-cols-3 gap-6"
           >
             {[
-              { quote: "OlympiadOS helped me qualify for AIME in just 3 months of practice!", name: "Alex K.", role: "AMC 10 Qualifier", stars: 5 },
-              { quote: "The AI tutor explains concepts better than any textbook I've used.", name: "Sarah M.", role: "USABO Semifinalist", stars: 5 },
-              { quote: "Finally, a free platform that doesn't compromise on quality!", name: "James L.", role: "Science Bowl Captain", stars: 5 },
-            ].map((testimonial, i) => (
+              { quote: "OlympiadOS helped me qualify for AIME in just 3 months of practice!", name: "Alex K.", role: "AMC 10 Qualifier", grad: "bg-gradient-cool" },
+              { quote: "The AI tutor explains concepts better than any textbook I've used.", name: "Sarah M.", role: "USABO Semifinalist", grad: "bg-gradient-hero" },
+              { quote: "Finally, a free platform that doesn't compromise on quality!", name: "James L.", role: "Science Bowl Captain", grad: "bg-gradient-warm" },
+            ].map((t, i) => (
               <motion.div key={i} variants={fadeInUp}>
-                <Card className="p-6 bg-card border-border h-full">
+                <Card className="p-7 glass border-border/40 rounded-3xl h-full bouncy-hover">
                   <div className="flex gap-1 mb-4">
-                    {[...Array(testimonial.stars)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-primary text-primary" />
-                    ))}
+                    {[...Array(5)].map((_, i) => (<Star key={i} className="w-4 h-4 fill-warning text-warning" />))}
                   </div>
-                  <p className="text-foreground mb-4 italic">"{testimonial.quote}"</p>
-                  <div>
-                    <p className="font-semibold text-foreground">{testimonial.name}</p>
-                    <p className="text-sm text-muted-foreground">{testimonial.role}</p>
+                  <p className="text-foreground mb-5 leading-relaxed">"{t.quote}"</p>
+                  <div className="flex items-center gap-3">
+                    <div className={`w-10 h-10 rounded-full ${t.grad} flex items-center justify-center text-white font-bold shadow-soft`}>
+                      {t.name[0]}
+                    </div>
+                    <div>
+                      <p className="font-semibold text-foreground">{t.name}</p>
+                      <p className="text-xs text-muted-foreground">{t.role}</p>
+                    </div>
                   </div>
                 </Card>
               </motion.div>
@@ -611,35 +500,36 @@ const Landing = () => {
 
       {/* CTA Section */}
       <section className="max-w-7xl mx-auto px-6 py-16 md:py-24">
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          className="relative rounded-3xl bg-gradient-to-r from-primary to-primary-glow p-12 md:p-16 text-center overflow-hidden"
+          className="relative rounded-[2.5rem] bg-gradient-hero p-12 md:p-20 text-center overflow-hidden shadow-pop noise"
         >
-          <motion.div 
-            className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4xIj48cGF0aCBkPSJNMzYgMzRjMC0yIDItNCAyLTRzLTItMi00LTJjLTIgMC00IDItNCAyczIgNCA0IDRjMiAwIDQtMiA0LTJzLTIgMi0yIDR6Ii8+PC9nPjwvZz48L3N2Zz4=')] opacity-30"
-            animate={{ backgroundPosition: ["0% 0%", "100% 100%"] }}
-            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+          <motion.div
+            className="absolute -top-20 -left-20 w-80 h-80 bg-white/20 rounded-full blur-3xl"
+            animate={{ x: [0, 60, 0], y: [0, 40, 0] }}
+            transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+          />
+          <motion.div
+            className="absolute -bottom-20 -right-20 w-80 h-80 bg-white/20 rounded-full blur-3xl"
+            animate={{ x: [0, -60, 0], y: [0, -40, 0] }}
+            transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
           />
           <div className="relative">
-            <motion.h2 
-              className="text-3xl md:text-4xl font-bold text-primary-foreground mb-4"
+            <motion.h2
+              className="text-4xl md:text-6xl font-display font-bold text-white mb-5 leading-tight"
               animate={{ scale: [1, 1.02, 1] }}
-              transition={{ duration: 3, repeat: Infinity }}
+              transition={{ duration: 4, repeat: Infinity }}
             >
-              Ready to Master Your Olympiad?
+              Ready to dominate <br className="hidden md:block" />your olympiad?
             </motion.h2>
-            <p className="text-primary-foreground/90 mb-8 max-w-2xl mx-auto text-lg">
+            <p className="text-white/90 mb-8 max-w-2xl mx-auto text-lg md:text-xl">
               Join {(stats.total_users || 48700).toLocaleString()}+ students already practicing on OlympiadOS. 100% free, forever.
             </p>
             <Link to="/auth">
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="inline-block"
-              >
-                <Button size="lg" variant="secondary" className="bg-white text-primary hover:bg-white/90 rounded-xl px-8 h-12 text-base font-semibold shadow-xl">
+              <motion.div whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.95 }} className="inline-block">
+                <Button size="lg" variant="secondary" className="bg-white text-primary hover:bg-white/95 rounded-2xl px-10 h-14 text-base font-bold shadow-xl">
                   Start Learning Now
                   <ArrowRight className="ml-2 w-5 h-5" />
                 </Button>
@@ -650,12 +540,14 @@ const Landing = () => {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-border bg-muted/30 py-12">
+      <footer className="border-t border-border/40 glass py-12 relative">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-            <div className="flex items-center gap-2">
-              <Trophy className="w-6 h-6 text-primary" />
-              <span className="font-bold text-foreground">OlympiadOS</span>
+            <div className="flex items-center gap-2.5">
+              <div className="w-8 h-8 rounded-lg bg-gradient-hero flex items-center justify-center">
+                <Trophy className="w-4 h-4 text-white" />
+              </div>
+              <span className="font-display font-bold gradient-text-rainbow">OlympiadOS</span>
             </div>
             <div className="flex gap-6 text-sm text-muted-foreground">
               <Link to="/about" className="hover:text-foreground transition-colors">About</Link>
