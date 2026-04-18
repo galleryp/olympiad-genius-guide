@@ -155,16 +155,18 @@ const Dashboard = () => {
           </div>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
             <h1 className="text-4xl md:text-6xl font-display font-bold mb-3 text-white leading-[1.05] flex flex-wrap items-center gap-3">
-              {userName ? `Hey ${userName} 👋` : "Welcome back 👋"}
+              <span className="text-shimmer">{userName ? `Hey ${userName}` : "Welcome back"}</span>
               <motion.span
-                animate={{ rotate: [0, 12, -12, 0] }}
-                transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
+                animate={{ rotate: [0, 14, -14, 0], scale: [1, 1.15, 1] }}
+                transition={{ duration: 2, repeat: Infinity, repeatDelay: 2.5 }}
                 className="inline-block"
               >
                 <Sparkles className="w-8 h-8" />
               </motion.span>
             </h1>
-            <p className="text-lg text-white/90">Ready to crush some problems today?</p>
+            <p className="text-lg text-white/90 font-mono text-sm md:text-base tracking-wide">
+              {`> Ready to crush some problems today?`}
+            </p>
           </motion.div>
 
           {/* Quick Links */}

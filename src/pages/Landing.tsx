@@ -12,6 +12,7 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import SlotCounter from "@/components/SlotCounter";
 import GradientMesh from "@/components/landing/GradientMesh";
 import TiltCard from "@/components/TiltCard";
+import AnimatedText from "@/components/AnimatedText";
 import { motion, useScroll, useTransform } from "framer-motion";
 
 // Lazy-load heavy 3D scene so initial paint is fast
@@ -167,15 +168,21 @@ const Landing = () => {
             </motion.span>
           </motion.div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="text-5xl md:text-6xl lg:text-7xl font-display font-bold mb-6 leading-[1.05] tracking-tight"
-          >
-            <span className="text-foreground">Make olympiads </span>
-            <span className="gradient-text-rainbow inline-block">ridiculously fun.</span>
-          </motion.h1>
+          <h1 className="text-5xl md:text-6xl lg:text-7xl font-display font-bold mb-6 leading-[1.05] tracking-tight">
+            <AnimatedText
+              text="Make olympiads"
+              as="span"
+              className="text-shimmer block"
+              stagger={0.04}
+            />
+            <AnimatedText
+              text="ridiculously fun."
+              as="span"
+              className="gradient-text-aurora block"
+              stagger={0.04}
+              delay={0.4}
+            />
+          </h1>
 
           <motion.p
             initial={{ opacity: 0, y: 20 }}
