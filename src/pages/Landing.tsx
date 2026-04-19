@@ -198,7 +198,7 @@ const Landing = () => {
             </Link>
             <Link to="/reviews">
               <motion.div whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.95 }}>
-                <Button size="lg" variant="outline" className="rounded-2xl px-8 h-14 text-base font-semibold border-2 hover:bg-card backdrop-blur">
+                <Button size="lg" variant="outline" className="rounded-2xl px-8 h-14 text-base font-semibold border-2 bg-card hover:bg-secondary">
                   See Reviews
                   <ArrowRight className="ml-2 w-5 h-5" />
                 </Button>
