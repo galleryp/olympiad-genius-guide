@@ -160,13 +160,13 @@ const Landing = () => {
             <AnimatedText
               text="Make olympiads"
               as="span"
-              className="text-shimmer block"
+              className="inline-block text-primary"
               stagger={0.04}
             />
             <AnimatedText
               text="ridiculously fun."
               as="span"
-              className="gradient-text-aurora block"
+              className="gradient-text-aurora block text-secondary-foreground"
               stagger={0.04}
               delay={0.4}
             />
