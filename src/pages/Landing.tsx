@@ -6,7 +6,7 @@ import {
   Trophy, BookOpen, Sparkles, ArrowRight, FileText, Calendar, Layers, BarChart3,
   Star, Zap, Shield, Globe, ChevronRight, Brain, Target, Rocket, MessageCircle,
 } from "lucide-react";
-import { lazy, Suspense, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import SlotCounter from "@/components/SlotCounter";
@@ -14,9 +14,6 @@ import GradientMesh from "@/components/landing/GradientMesh";
 import TiltCard from "@/components/TiltCard";
 import AnimatedText from "@/components/AnimatedText";
 import { motion, useScroll, useTransform } from "framer-motion";
-
-// Lazy-load heavy 3D scene so initial paint is fast
-const FloatingShapes = lazy(() => import("@/components/three/FloatingShapes"));
 
 const fadeInUp = {
   initial: { opacity: 0, y: 30 },
@@ -134,17 +131,8 @@ const Landing = () => {
         </div>
       </motion.nav>
 
-      {/* Hero with 3D shapes */}
+      {/* Hero */}
       <header className="relative max-w-7xl mx-auto px-6 pt-12 pb-20 md:pt-20 md:pb-28">
-        {/* 3D scene floats behind content on the right */}
-        <div className="absolute inset-0 pointer-events-none hidden md:block">
-          <Suspense fallback={null}>
-            <div className="absolute right-0 top-0 w-[60%] h-[120%] opacity-90">
-              <FloatingShapes className="w-full h-full" />
-            </div>
-          </Suspense>
-        </div>
-
         <motion.div
           className="relative max-w-3xl"
           style={{ opacity: heroOpacity, scale: heroScale }}
@@ -256,7 +244,7 @@ const Landing = () => {
           ].map((stat) => (
             <motion.div key={stat.label} variants={fadeInUp}>
               <div className="glass rounded-2xl p-4 text-center border border-border/40 hover:border-primary/40 transition-all bouncy-hover h-full">
-                <div className="text-2xl md:text-3xl font-display font-bold gradient-text mb-1">
+                <div className="text-2xl md:text-3xl font-display font-bold text-foreground mb-1">
                   {stat.value === "slot" && stat.numericTarget ? <SlotCounter target={stat.numericTarget} /> : stat.value}
                 </div>
                 <div className="text-[10px] md:text-xs text-muted-foreground uppercase tracking-wider font-medium">{stat.label}</div>
