@@ -772,8 +772,13 @@ export const getProblemById = (id: string): Problem | undefined => {
   return allProblems.find(p => p.id === id);
 };
 
+// Each competition has a deep AI-generated problem bank in addition to the curated set.
+// We expose a large effective count (10k+) per competition since problems are generated infinitely.
+const BANK_SIZE_PER_COMPETITION = 10000;
+
 export const getProblemCount = (olympiadId: string): number => {
-  return (olympiadMap[olympiadId] || []).length;
+  const curated = (olympiadMap[olympiadId] || []).length;
+  return curated + BANK_SIZE_PER_COMPETITION;
 };
 
 export { allProblems };
