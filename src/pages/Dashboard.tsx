@@ -191,7 +191,7 @@ const Dashboard = () => {
                 whileTap={{ scale: 0.95 }}
               >
                 <Link to={item.to}>
-                  <Button size="sm" className="bg-white/20 hover:bg-white/30 text-white border-0 backdrop-blur-md rounded-xl font-semibold">
+                  <Button size="sm" className="bg-card hover:bg-secondary text-foreground border border-border rounded-xl font-semibold shadow-medium">
                     <item.icon className="w-4 h-4 mr-1.5" /> {item.label}
                   </Button>
                 </Link>
