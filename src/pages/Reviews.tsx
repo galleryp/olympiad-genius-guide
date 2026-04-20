@@ -97,7 +97,7 @@ const Reviews = () => {
       <motion.nav 
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        className="border-b border-border/50 bg-background/80 backdrop-blur-xl sticky top-0 z-50"
+        className="border-b border-border/50 bg-background sticky top-0 z-50"
       >
         <div className="max-w-7xl mx-auto px-6 py-3 flex justify-between items-center">
           <Link to="/" className="flex items-center gap-2">
@@ -177,7 +177,7 @@ const Reviews = () => {
               whileHover={{ y: -5, scale: 1.02 }}
               transition={{ duration: 0.3 }}
             >
-              <Card className="p-6 bg-card/80 backdrop-blur-sm border-border/50 hover:border-primary/50 transition-all h-full">
+              <Card className="p-6 bg-card border-border/50 hover:border-primary/50 transition-all h-full">
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex">
                     {[...Array(review.rating)].map((_, i) => (
