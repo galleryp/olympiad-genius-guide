@@ -101,10 +101,10 @@ const Landing = () => {
               <span className="text-xl font-display font-bold gradient-text-rainbow">OlympiadOS</span>
             </motion.div>
             <div className="hidden md:flex items-center gap-6">
-              {["Lessons", "Practice", "Reviews", "About Us"].map((item) => (
+              {["Lessons", "Practice", "About Us"].map((item) => (
                 <motion.div key={item} whileHover={{ y: -2 }}>
                   <Link
-                    to={item === "Reviews" ? "/reviews" : item === "About Us" ? "/about" : "/auth"}
+                    to={item === "About Us" ? "/about" : "/auth"}
                     className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors relative group"
                   >
                     {item}
@@ -196,10 +196,10 @@ const Landing = () => {
                 </Button>
               </motion.div>
             </Link>
-            <Link to="/reviews">
+            <Link to="/about">
               <motion.div whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.95 }}>
                 <Button size="lg" variant="outline" className="rounded-2xl px-8 h-14 text-base font-semibold border-2 bg-card hover:bg-secondary">
-                  See Reviews
+                  Learn More
                   <ArrowRight className="ml-2 w-5 h-5" />
                 </Button>
               </motion.div>
@@ -450,49 +450,6 @@ const Landing = () => {
         </motion.div>
       </section>
 
-      {/* Testimonials */}
-      <section className="relative py-16 md:py-20">
-        <div className="absolute inset-0 bg-gradient-subtle opacity-60" />
-        <div className="max-w-7xl mx-auto px-6 relative">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-12">
-            <span className="inline-block text-xs font-bold uppercase tracking-widest text-primary mb-3">Loved by students</span>
-            <h2 className="text-3xl md:text-4xl font-display font-bold">Don't just take our word.</h2>
-          </motion.div>
-
-          <motion.div
-            variants={staggerContainer}
-            initial="initial"
-            whileInView="animate"
-            viewport={{ once: true }}
-            className="grid grid-cols-1 md:grid-cols-3 gap-6"
-          >
-            {[
-              { quote: "OlympiadOS helped me qualify for AIME in just 3 months of practice!", name: "Alex K.", role: "AMC 10 Qualifier", grad: "bg-gradient-cool" },
-              { quote: "The AI tutor explains concepts better than any textbook I've used.", name: "Sarah M.", role: "USABO Semifinalist", grad: "bg-gradient-hero" },
-              { quote: "Finally, a free platform that doesn't compromise on quality!", name: "James L.", role: "Science Bowl Captain", grad: "bg-gradient-warm" },
-            ].map((t, i) => (
-              <motion.div key={i} variants={fadeInUp}>
-                <Card className="p-7 glass border-border/40 rounded-3xl h-full bouncy-hover">
-                  <div className="flex gap-1 mb-4">
-                    {[...Array(5)].map((_, i) => (<Star key={i} className="w-4 h-4 fill-warning text-warning" />))}
-                  </div>
-                  <p className="text-foreground mb-5 leading-relaxed">"{t.quote}"</p>
-                  <div className="flex items-center gap-3">
-                    <div className={`w-10 h-10 rounded-full ${t.grad} flex items-center justify-center text-white font-bold shadow-soft`}>
-                      {t.name[0]}
-                    </div>
-                    <div>
-                      <p className="font-semibold text-foreground">{t.name}</p>
-                      <p className="text-xs text-muted-foreground">{t.role}</p>
-                    </div>
-                  </div>
-                </Card>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
       {/* CTA Section */}
       <section className="max-w-7xl mx-auto px-6 py-16 md:py-24">
         <motion.div
@@ -546,7 +503,6 @@ const Landing = () => {
             </div>
             <div className="flex gap-6 text-sm text-muted-foreground">
               <Link to="/about" className="hover:text-foreground transition-colors">About</Link>
-              <Link to="/reviews" className="hover:text-foreground transition-colors">Reviews</Link>
               <a href="mailto:gowripaliwal@gmail.com" className="hover:text-foreground transition-colors">Contact</a>
             </div>
             <p className="text-sm text-muted-foreground">© 2025 OlympiadOS. Free for everyone.</p>
