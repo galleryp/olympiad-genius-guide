@@ -503,7 +503,6 @@ const Landing = () => {
             </div>
             <div className="flex gap-6 text-sm text-muted-foreground">
               <Link to="/about" className="hover:text-foreground transition-colors">About</Link>
-              <Link to="/reviews" className="hover:text-foreground transition-colors">Reviews</Link>
               <a href="mailto:gowripaliwal@gmail.com" className="hover:text-foreground transition-colors">Contact</a>
             </div>
             <p className="text-sm text-muted-foreground">© 2025 OlympiadOS. Free for everyone.</p>
