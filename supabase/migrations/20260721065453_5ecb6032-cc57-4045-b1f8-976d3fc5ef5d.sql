@@ -1,0 +1,1 @@
+SELECT cron.unschedule('increment-global-stats');
