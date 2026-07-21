@@ -10,7 +10,7 @@ import Dashboard from "./pages/Dashboard";
 import ProblemList from "./pages/ProblemList";
 import ProblemDetail from "./pages/ProblemDetail";
 import NotFound from "./pages/NotFound";
-import AboutUs from "./pages/AboutUs";
+
 import Reviews from "./pages/Reviews";
 import ContestSetup from "./pages/ContestSetup";
 import FormulaSheet from "./pages/FormulaSheet";
