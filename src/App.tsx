@@ -30,7 +30,7 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="/auth" element={<Auth />} />
-          <Route path="/about" element={<AboutUs />} />
+          
           <Route path="/reviews" element={<Reviews />} />
           <Route path="/contest/:olympiadId" element={<ContestSetup />} />
           <Route
