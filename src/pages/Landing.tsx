@@ -101,10 +101,10 @@ const Landing = () => {
               <span className="text-xl font-display font-bold gradient-text-rainbow">OlympiadOS</span>
             </motion.div>
             <div className="hidden md:flex items-center gap-6">
-              {["Lessons", "Practice", "About Us"].map((item) => (
+              {["Lessons", "Practice"].map((item) => (
                 <motion.div key={item} whileHover={{ y: -2 }}>
                   <Link
-                    to={item === "About Us" ? "/about" : "/auth"}
+                    to="/auth"
                     className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors relative group"
                   >
                     {item}
