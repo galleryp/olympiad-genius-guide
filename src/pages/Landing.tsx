@@ -101,10 +101,10 @@ const Landing = () => {
               <span className="text-xl font-display font-bold gradient-text-rainbow">OlympiadOS</span>
             </motion.div>
             <div className="hidden md:flex items-center gap-6">
-              {["Lessons", "Practice", "About Us"].map((item) => (
+              {["Lessons", "Practice"].map((item) => (
                 <motion.div key={item} whileHover={{ y: -2 }}>
                   <Link
-                    to={item === "About Us" ? "/about" : "/auth"}
+                    to="/auth"
                     className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors relative group"
                   >
                     {item}
@@ -196,7 +196,7 @@ const Landing = () => {
                 </Button>
               </motion.div>
             </Link>
-            <Link to="/about">
+            <Link to="/auth">
               <motion.div whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.95 }}>
                 <Button size="lg" variant="outline" className="rounded-2xl px-8 h-14 text-base font-semibold border-2 bg-card hover:bg-secondary">
                   Learn More
@@ -502,7 +502,7 @@ const Landing = () => {
               <span className="font-display font-bold gradient-text-rainbow">OlympiadOS</span>
             </div>
             <div className="flex gap-6 text-sm text-muted-foreground">
-              <Link to="/about" className="hover:text-foreground transition-colors">About</Link>
+              <a href="mailto:gowripaliwal@gmail.com" className="hover:text-foreground transition-colors">Email</a>
               <a href="mailto:gowripaliwal@gmail.com" className="hover:text-foreground transition-colors">Contact</a>
             </div>
             <p className="text-sm text-muted-foreground">© 2025 OlympiadOS. Free for everyone.</p>
