@@ -58,6 +58,10 @@ const Landing = () => {
         Skip to content
       </a>
 
+      <p className="bg-[hsl(222_54%_14%)] px-4 py-2 text-center text-sm font-medium text-white">
+        Mobile app coming January 2027
+      </p>
+
       <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4 sm:px-6">
           <Link to="/" aria-label="OlympiadOS home">

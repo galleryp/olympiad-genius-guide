@@ -9,12 +9,27 @@ const olympiadContext: Record<string, string> = {
   amc8: "AMC 8 (American Mathematics Competition, 8th grade level). Problems involve arithmetic, fractions, percents, basic geometry, probability, and logic. Use 5 choices labeled A–E.",
   amc10: "AMC 10 (High school mathematics). Problems cover algebra, geometry, number theory, and combinatorics. Use 5 choices labeled A–E.",
   amc12: "AMC 12 (Advanced high school math). Includes precalculus, complex numbers, and olympiad techniques. Use 5 choices labeled A–E.",
-  aime: "AIME (American Invitational Mathematics Examination). Very difficult olympiad math. Answer is an integer 000–999. Provide ONLY the single integer answer.",
+  aime: "AIME (American Invitational Mathematics Examination). Very difficult olympiad math. The answer is always an integer from 0 to 999. Offer it among 5 integer choices labeled A–E.",
   uspho: "USAPhO (USA Physics Olympiad). Rigorous physics covering mechanics, E&M, thermodynamics, waves, and modern physics. Use 5 choices labeled A–E.",
   sciencebowl: "Science Bowl Physics/Science. Fast-paced toss-up style. Use 4 choices labeled W, X, Y, Z. Start problem with 'SUBJECT — Multiple Choice.'",
   sciencebee: "Science Bee. Broad science questions across all disciplines. Use 5 choices labeled A–E.",
   usabo: "USABO (USA Biology Olympiad). Advanced biology: cell biology, genetics, evolution, ecology, physiology. Use 5 choices labeled A–E.",
   usnco: "USNCO (USA National Chemistry Olympiad). Advanced chemistry: stoichiometry, thermodynamics, kinetics, equilibrium, organic. Use 5 choices labeled A–E.",
+};
+
+// What each difficulty label means for each contest, anchored to where the
+// problem would sit on the real paper. Without this the model drifts toward
+// textbook exercises.
+const difficultyCalibration: Record<string, string> = {
+  amc8: "Easy = like questions 8-12 of a real AMC 8. Medium = questions 13-17. Hard = questions 18-22. Very Hard = questions 23-25. Never write one-step arithmetic.",
+  amc10: "Easy = like questions 6-10 of a real AMC 10. Medium = questions 11-16. Hard = questions 17-21. Very Hard = questions 22-25.",
+  amc12: "Easy = like questions 6-10 of a real AMC 12. Medium = questions 11-16. Hard = questions 17-21. Very Hard = questions 22-25.",
+  aime: "Easy = like questions 1-3 of a real AIME. Medium = questions 4-7. Hard = questions 8-11. Very Hard = questions 12-15. Even Easy needs a real idea and several steps.",
+  uspho: "Easy = a mid-paper F=ma exam question. Medium = a late F=ma question. Hard and Very Hard = a single part of a USAPhO free-response problem, needing two or more principles combined (for example energy with rotation, or orbits with conservation laws). Give answers symbolically where natural.",
+  usabo: "Match the USABO Open and Semifinal exams: questions that need data interpretation, experimental reasoning or applying a mechanism to a new case. Never ask for a bare definition. Hard and Very Hard should combine two topics (for example genetics with molecular biology).",
+  usnco: "Easy and Medium = USNCO Local Section exam level. Hard and Very Hard = National Exam Part I level. Every problem needs a multi-step calculation or a comparison that requires understanding, not recall.",
+  sciencebowl: "Match high school National Science Bowl regional and national toss-ups. Easy = early-round regional. Hard and Very Hard = national rounds. Not middle school level.",
+  sciencebee: "Match International Science Bee varsity questions from later rounds. Ask for specific mechanisms, named laws, structures or quantities, not general-knowledge facts.",
 };
 
 serve(async (req) => {
@@ -32,7 +47,7 @@ serve(async (req) => {
     const isScienceBowl = olympiadId === 'sciencebowl';
 
     const choicesGuide = isAIME
-      ? 'The answer must be a 3-digit integer (000–999). The "choices" array should contain exactly ONE element: the answer string itself (e.g. "038").'
+      ? 'The answer must be an integer from 0 to 999. Use exactly 5 integer choices labeled A, B, C, D, E in the choices array. The four wrong choices must be the results of plausible mistakes, not random numbers. "answer" is the letter of the correct choice.'
       : isScienceBowl
       ? 'Use exactly 4 choices labeled W, X, Y, Z in the choices array (e.g. "W) Newton", "X) Joule", ...).'
       : 'Use exactly 5 choices labeled A, B, C, D, E in the choices array (e.g. "A) value", "B) value", ...).';
@@ -52,13 +67,16 @@ LaTeX formatting rules (CRITICAL — always follow these):
 Generate ${count} completely UNIQUE, ORIGINAL, HIGH-QUALITY problem(s).
 Topic focus: ${topic && topic !== 'all' ? `"${topic}"` : 'any relevant topic for this competition'}.
 Difficulty: ${difficulty || 'Medium'}.
+Difficulty calibration: ${difficultyCalibration[olympiadId] || 'Match the real difficulty of this exam. Do not write textbook warm-up exercises.'}
 
 ${choicesGuide}
 
 ${latexGuide}
 
 Requirements for EACH problem:
-1. Mathematically/scientifically 100% ACCURATE and fully worked out.
+1. Mathematically/scientifically 100% ACCURATE and fully worked out. Before answering, solve the problem a second way or check the result numerically, and confirm the choice marked correct matches.
+1a. The problem must genuinely sit at the calibrated difficulty: it should take a well-prepared student the same time and number of ideas as the real questions named above. Problems solvable by a single formula substitution are not acceptable above Easy.
+1b. Wrong choices must come from specific, common mistakes. Place the correct answer at a varied position; do not default to A.
 2. Do NOT copy past competition problems — fresh, original only.
 3. HINTS must be truly PROGRESSIVE (not repetitions):
    - Hint 1: Conceptual nudge — identify the core idea/formula to use.

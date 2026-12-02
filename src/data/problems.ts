@@ -14,730 +14,796 @@ export interface Problem {
   conceptTags?: string[];
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// Curated problem bank
+//
+// Every problem here is original, written to match the level of the real
+// contest. Difficulty labels are relative to that contest: "Easy" on the AIME
+// is still an AIME problem. Each answer has been checked independently of the
+// written solution; keep it that way when adding more.
+//
+// `answer` is the letter of the correct choice (A-E), including on the AIME,
+// where the five choices are integers.
+// ─────────────────────────────────────────────────────────────────────────────
+
+type Difficulty = Problem["difficulty"];
+
+const SOURCE = "Original, contest style";
+
+const make = (
+  olympiadId: string,
+  number: number,
+  difficulty: Difficulty,
+  topic: string,
+  problem: string,
+  choices: string[],
+  answer: string,
+  hints: string[],
+  solution: string,
+  conceptTags: string[],
+): Problem => ({
+  id: `${olympiadId}-2026-${number}`,
+  olympiadId,
+  year: 2026,
+  number,
+  difficulty,
+  topic,
+  problem,
+  choices,
+  answer,
+  hints,
+  solution,
+  source: SOURCE,
+  conceptTags,
+});
+
 // ─────────────────────────────────────────────
 // AMC 8 / AMC 10 / AMC 12 / AIME  (Math)
 // ─────────────────────────────────────────────
 const mathProblems: Problem[] = [
-  {
-    id: "amc8-2024-1",
-    olympiadId: "amc8", year: 2024, number: 1,
-    difficulty: "Easy", topic: "Arithmetic",
-    problem: "What is the value of $100 - 99 + 98 - 97 + \\cdots + 2 - 1$?",
-    choices: ["50", "49", "51", "100", "0"],
-    answer: "A",
-    hints: [
-      "Pair consecutive terms: $(100-99) + (98-97) + \\cdots$",
-      "Each pair equals $1$, and there are 50 such pairs.",
-      "Count the pairs: from 100 down to 1, that is 50 pairs of $+1$."
+  // ── AMC 8 ──
+  make(
+    "amc8", 1, "Easy", "Geometry",
+    "A rectangle is cut into four smaller rectangles by one horizontal and one vertical line. The top-left piece has area $6$, the top-right piece has area $15$, and the bottom-left piece has area $10$. What is the area of the bottom-right piece?",
+    ["$19$", "$21$", "$25$", "$30$", "$31$"],
+    "C",
+    [
+      "The two top pieces share a height, so their areas are in the same ratio as their widths.",
+      "The two left pieces share a width, so the bottom row is $\\tfrac{10}{6}$ as tall as the top row.",
+      "Scale the top-right area by the same factor: $15 \\cdot \\tfrac{10}{6}$.",
     ],
-    solution: "Group into pairs: $(100-99)+(98-97)+\\cdots+(2-1) = 1+1+\\cdots+1$ (50 times) $= \\boxed{50}$.",
-    conceptTags: ["arithmetic", "pairing"]
-  },
-  {
-    id: "amc8-2024-2",
-    olympiadId: "amc8", year: 2024, number: 2,
-    difficulty: "Easy", topic: "Fractions",
-    problem: "What is $\\dfrac{1}{2} + \\dfrac{1}{3} + \\dfrac{1}{6}$?",
-    choices: ["1", "$\\frac{2}{3}$", "$\\frac{5}{6}$", "$\\frac{3}{4}$", "$\\frac{7}{6}$"],
-    answer: "A",
-    hints: [
-      "Find a common denominator for the three fractions.",
-      "The LCD of 2, 3, and 6 is 6.",
-      "$\\frac{3}{6}+\\frac{2}{6}+\\frac{1}{6} = \\frac{6}{6}$."
+    "Pieces in the same row share a height and pieces in the same column share a width, so the areas satisfy $\\dfrac{6}{15} = \\dfrac{10}{x}$. Then $x = \\dfrac{15 \\cdot 10}{6} = \\boxed{25}$.",
+    ["geometry", "area", "ratios"],
+  ),
+  make(
+    "amc8", 2, "Medium", "Number Theory",
+    "How many positive integers less than $1000$ are divisible by $6$ but not by $9$?",
+    ["$55$", "$110$", "$111$", "$147$", "$166$"],
+    "C",
+    [
+      "Count the multiples of $6$ first, then remove the ones that are also multiples of $9$.",
+      "A number divisible by both $6$ and $9$ is divisible by their least common multiple, $18$.",
+      "There are $166$ multiples of $6$ and $55$ multiples of $18$ below $1000$.",
     ],
-    solution: "$\\frac{3}{6}+\\frac{2}{6}+\\frac{1}{6}=\\frac{6}{6}=\\boxed{1}$.",
-    conceptTags: ["fractions", "lcd"]
-  },
-  {
-    id: "amc8-2024-3",
-    olympiadId: "amc8", year: 2024, number: 3,
-    difficulty: "Easy", topic: "Geometry",
-    problem: "A square has perimeter 24. What is its area?",
-    choices: ["36", "24", "48", "16", "144"],
-    answer: "A",
-    hints: [
-      "A square has 4 equal sides.",
-      "If perimeter is 24, each side is $24/4 = 6$.",
-      "Area $= s^2 = 6^2 = 36$."
+    "There are $\\lfloor 999/6 \\rfloor = 166$ multiples of $6$. Those also divisible by $9$ are the multiples of $\\operatorname{lcm}(6,9)=18$, and there are $\\lfloor 999/18 \\rfloor = 55$ of them. The count is $166 - 55 = \\boxed{111}$.",
+    ["number-theory", "divisibility", "lcm"],
+  ),
+  make(
+    "amc8", 3, "Medium", "Rates",
+    "A train moving at a constant speed takes $20$ seconds to pass a signal pole and $50$ seconds to cross a bridge that is $600$ meters long, from the moment the front enters to the moment the back leaves. How long is the train, in meters?",
+    ["$240$", "$300$", "$400$", "$450$", "$600$"],
+    "C",
+    [
+      "Passing a pole means traveling one train length. Crossing the bridge means traveling the bridge plus one train length.",
+      "The extra $30$ seconds is exactly the time needed to cover the $600$ meter bridge.",
+      "The speed is $600/30 = 20$ m/s. Multiply by the $20$ seconds it takes to pass the pole.",
     ],
-    solution: "Side $= 24/4 = 6$. Area $= 6^2 = \\boxed{36}$.",
-    conceptTags: ["geometry", "squares"]
-  },
-  {
-    id: "amc8-2024-4",
-    olympiadId: "amc8", year: 2024, number: 4,
-    difficulty: "Medium", topic: "Number Theory",
-    problem: "How many positive integers less than 100 are divisible by both 4 and 6?",
-    choices: ["8", "16", "4", "12", "6"],
-    answer: "A",
-    hints: [
-      "Being divisible by both 4 and 6 means divisible by $\\text{lcm}(4,6)$.",
-      "$\\text{lcm}(4,6) = 12$.",
-      "Count multiples of 12 less than 100: $12, 24, 36, \\ldots, 96$."
+    "Let the train have length $L$ and speed $v$. Then $L = 20v$ and $L + 600 = 50v$. Subtracting gives $600 = 30v$, so $v = 20$ m/s and $L = 20 \\cdot 20 = \\boxed{400}$ meters.",
+    ["rates", "distance-speed-time"],
+  ),
+  make(
+    "amc8", 4, "Hard", "Counting",
+    "How many four-digit positive integers have digits whose product is $12$?",
+    ["$24$", "$30$", "$36$", "$48$", "$60$"],
+    "C",
+    [
+      "No digit can be $0$. List the sets of four digits from $1$ to $9$ that multiply to $12$.",
+      "The possible digit sets are $\\{1,1,2,6\\}$, $\\{1,1,3,4\\}$ and $\\{1,2,2,3\\}$.",
+      "Each set has one repeated digit, so each can be arranged in $\\tfrac{4!}{2!} = 12$ ways.",
     ],
-    solution: "$\\text{lcm}(4,6)=12$. Multiples of 12 less than 100: $\\lfloor 99/12 \\rfloor = \\boxed{8}$.",
-    conceptTags: ["lcm", "divisibility"]
-  },
-  {
-    id: "amc8-2024-5",
-    olympiadId: "amc8", year: 2024, number: 5,
-    difficulty: "Medium", topic: "Combinatorics",
-    problem: "In how many ways can you choose 2 students from a group of 5 to form a committee?",
-    choices: ["10", "20", "5", "15", "25"],
-    answer: "A",
-    hints: [
-      "Order doesn't matter when choosing a committee.",
-      "Use combinations: $\\binom{5}{2}$.",
-      "$\\binom{5}{2} = \\frac{5!}{2! \\cdot 3!} = 10$."
+    "Since $12 = 2^2 \\cdot 3$, the digit sets are $\\{1,1,2,6\\}$, $\\{1,1,3,4\\}$ and $\\{1,2,2,3\\}$. Each has exactly one repeated digit, giving $\\dfrac{4!}{2!} = 12$ arrangements each, for a total of $3 \\cdot 12 = \\boxed{36}$.",
+    ["counting", "permutations", "casework"],
+  ),
+  make(
+    "amc8", 5, "Hard", "Probability",
+    "Two fair six-sided dice are rolled. What is the probability that the product of the two numbers shown is a multiple of $6$?",
+    ["$\\dfrac{1}{3}$", "$\\dfrac{5}{12}$", "$\\dfrac{4}{9}$", "$\\dfrac{1}{2}$", "$\\dfrac{7}{12}$"],
+    "B",
+    [
+      "The product needs a factor of $2$ and a factor of $3$. Count the outcomes that fail instead.",
+      "The product is odd in $9$ outcomes and is not a multiple of $3$ in $16$ outcomes. Some outcomes fail both ways.",
+      "By inclusion-exclusion, $9 + 16 - 4 = 21$ outcomes fail, so $15$ succeed.",
     ],
-    solution: "$\\binom{5}{2} = \\frac{5 \\cdot 4}{2} = \\boxed{10}$.",
-    conceptTags: ["combinatorics", "combinations"]
-  },
-  {
-    id: "amc10-2024-1",
-    olympiadId: "amc10", year: 2024, number: 1,
-    difficulty: "Easy", topic: "Algebra",
-    problem: "If $2x + 3 = 11$, what is the value of $4x + 6$?",
-    choices: ["22", "8", "19", "16", "11"],
-    answer: "A",
-    hints: [
-      "Notice that $4x+6 = 2(2x+3)$.",
-      "You don't need to solve for $x$ directly.",
-      "$2(2x+3) = 2 \\cdot 11 = 22$."
+    "Count the failures among the $36$ outcomes. No factor of $2$: both dice odd, $3 \\cdot 3 = 9$ outcomes. No factor of $3$: neither die shows $3$ or $6$, $4 \\cdot 4 = 16$ outcomes. Both failures at once: both dice in $\\{1,5\\}$, $4$ outcomes. So $9 + 16 - 4 = 21$ outcomes fail and $36 - 21 = 15$ succeed. The probability is $\\dfrac{15}{36} = \\boxed{\\dfrac{5}{12}}$.",
+    ["probability", "inclusion-exclusion"],
+  ),
+  make(
+    "amc8", 6, "Very Hard", "Geometry",
+    "In rectangle $ABCD$, $AB = 8$ and $BC = 6$. Point $E$ lies on diagonal $\\overline{AC}$ so that $\\overline{BE} \\perp \\overline{AC}$. What is $BE$?",
+    ["$\\dfrac{18}{5}$", "$4$", "$\\dfrac{24}{5}$", "$5$", "$\\dfrac{32}{5}$"],
+    "C",
+    [
+      "$BE$ is the altitude from $B$ to the hypotenuse of right triangle $ABC$.",
+      "Find $AC$ with the Pythagorean theorem, then write the area of triangle $ABC$ in two ways.",
+      "$\\tfrac12 \\cdot 8 \\cdot 6 = \\tfrac12 \\cdot 10 \\cdot BE$.",
     ],
-    solution: "$4x+6 = 2(2x+3) = 2(11) = \\boxed{22}$.",
-    conceptTags: ["algebra", "substitution"]
-  },
-  {
-    id: "amc10-2024-2",
-    olympiadId: "amc10", year: 2024, number: 2,
-    difficulty: "Medium", topic: "Geometry",
-    problem: "The area of a circle is $49\\pi$. What is its circumference?",
-    choices: ["$14\\pi$", "$7\\pi$", "$49\\pi$", "$28\\pi$", "$98\\pi$"],
-    answer: "A",
-    hints: [
-      "Use $A = \\pi r^2$ to find the radius.",
-      "$\\pi r^2 = 49\\pi \\Rightarrow r = 7$.",
-      "Circumference $= 2\\pi r = 14\\pi$."
+    "Triangle $ABC$ has a right angle at $B$, so $AC = \\sqrt{8^2 + 6^2} = 10$. Its area is $\\tfrac12 \\cdot 8 \\cdot 6 = 24$, and also $\\tfrac12 \\cdot AC \\cdot BE = 5 \\cdot BE$. Therefore $BE = \\boxed{\\dfrac{24}{5}}$.",
+    ["geometry", "right-triangles", "area"],
+  ),
+
+  // ── AMC 10 ──
+  make(
+    "amc10", 1, "Easy", "Algebra",
+    "Real numbers $x$ and $y$ satisfy $x + y = 7$ and $x^3 + y^3 = 133$. What is $xy$?",
+    ["$6$", "$8$", "$10$", "$12$", "$14$"],
+    "C",
+    [
+      "Express $x^3 + y^3$ using only $x + y$ and $xy$.",
+      "$x^3 + y^3 = (x+y)^3 - 3xy(x+y)$.",
+      "$133 = 343 - 21xy$.",
     ],
-    solution: "$r = 7$. Circumference $= 2\\pi(7) = \\boxed{14\\pi}$.",
-    conceptTags: ["geometry", "circles"]
-  },
-  {
-    id: "amc10-2024-3",
-    olympiadId: "amc10", year: 2024, number: 3,
-    difficulty: "Medium", topic: "Number Theory",
-    problem: "What is the sum of all positive divisors of 36?",
-    choices: ["91", "55", "72", "81", "100"],
-    answer: "A",
-    hints: [
-      "First, find the prime factorization: $36 = 2^2 \\cdot 3^2$.",
-      "Use the sum-of-divisors formula: $\\sigma(p^a) = \\frac{p^{a+1}-1}{p-1}$.",
-      "$\\sigma(36) = \\sigma(2^2) \\cdot \\sigma(3^2) = 7 \\cdot 13 = 91$."
+    "Using $x^3 + y^3 = (x+y)^3 - 3xy(x+y)$, we get $133 = 343 - 21xy$, so $21xy = 210$ and $xy = \\boxed{10}$. (Indeed $x$ and $y$ are $2$ and $5$.)",
+    ["algebra", "symmetric-sums"],
+  ),
+  make(
+    "amc10", 2, "Medium", "Number Theory",
+    "How many positive divisors of $12!$ are perfect squares?",
+    ["$18$", "$24$", "$30$", "$36$", "$72$"],
+    "D",
+    [
+      "Start with the prime factorization of $12!$.",
+      "$12! = 2^{10} \\cdot 3^{5} \\cdot 5^{2} \\cdot 7 \\cdot 11$. A square divisor uses an even exponent on every prime.",
+      "Count the even exponents available for each prime and multiply: $6 \\cdot 3 \\cdot 2 \\cdot 1 \\cdot 1$.",
     ],
-    solution: "$36 = 2^2 \\cdot 3^2$. $\\sigma(36) = (1+2+4)(1+3+9) = 7 \\cdot 13 = \\boxed{91}$.",
-    conceptTags: ["number-theory", "divisors"]
-  },
-  {
-    id: "amc10-2024-4",
-    olympiadId: "amc10", year: 2024, number: 4,
-    difficulty: "Hard", topic: "Probability",
-    problem: "A bag has 3 red and 4 blue marbles. If you pick 2 marbles at random, what is the probability both are the same color?",
-    choices: ["$\\frac{3}{7}$", "$\\frac{4}{7}$", "$\\frac{2}{7}$", "$\\frac{1}{2}$", "$\\frac{5}{7}$"],
-    answer: "A",
-    hints: [
-      "Total ways to pick 2 from 7: $\\binom{7}{2} = 21$.",
-      "Both red: $\\binom{3}{2} = 3$. Both blue: $\\binom{4}{2} = 6$.",
-      "P(same color) $= (3+6)/21 = 9/21 = 3/7$."
+    "Counting factors of each prime gives $12! = 2^{10} \\cdot 3^{5} \\cdot 5^{2} \\cdot 7 \\cdot 11$. A square divisor has even exponents: $2$ may have exponent $0,2,\\dots,10$ ($6$ choices), $3$ may have $0,2,4$ ($3$ choices), $5$ may have $0,2$ ($2$ choices), and $7$ and $11$ must have exponent $0$. The count is $6 \\cdot 3 \\cdot 2 = \\boxed{36}$.",
+    ["number-theory", "divisors", "factorials"],
+  ),
+  make(
+    "amc10", 3, "Medium", "Number Theory",
+    "What is the remainder when $7^{2026}$ is divided by $100$?",
+    ["$1$", "$7$", "$43$", "$49$", "$51$"],
+    "D",
+    [
+      "Look for a small power of $7$ that leaves remainder $1$ when divided by $100$.",
+      "$7^4 = 2401$.",
+      "Since $2026 = 4 \\cdot 506 + 2$, the answer is the last two digits of $7^2$.",
     ],
-    solution: "$P = \\frac{\\binom{3}{2}+\\binom{4}{2}}{\\binom{7}{2}} = \\frac{3+6}{21} = \\frac{9}{21} = \\boxed{\\frac{3}{7}}$.",
-    conceptTags: ["probability", "combinations"]
-  },
-  {
-    id: "amc10-2024-5",
-    olympiadId: "amc10", year: 2024, number: 5,
-    difficulty: "Hard", topic: "Algebra",
-    problem: "For how many real values of $k$ does $x^2 + kx + 9 = 0$ have exactly one real solution?",
-    choices: ["2", "1", "0", "4", "infinitely many"],
-    answer: "A",
-    hints: [
-      "Exactly one real solution means the discriminant equals zero.",
-      "$\\Delta = k^2 - 4(1)(9) = 0$.",
-      "$k^2 = 36 \\Rightarrow k = \\pm 6$, so 2 values."
+    "Because $7^4 = 2401 \\equiv 1 \\pmod{100}$ and $2026 = 4 \\cdot 506 + 2$, we have $7^{2026} = (7^4)^{506} \\cdot 7^2 \\equiv 49 \\pmod{100}$. The remainder is $\\boxed{49}$.",
+    ["number-theory", "modular-arithmetic"],
+  ),
+  make(
+    "amc10", 4, "Hard", "Geometry",
+    "A circle of radius $5$ has a chord $\\overline{AB}$ of length $8$. Point $C$ is on the major arc $AB$ with $AC = BC$. What is $AC$?",
+    ["$\\sqrt{65}$", "$6\\sqrt{2}$", "$4\\sqrt{5}$", "$9$", "$4\\sqrt{6}$"],
+    "C",
+    [
+      "Since $AC = BC$, point $C$ lies on the perpendicular bisector of $\\overline{AB}$, which passes through the center.",
+      "The center is $\\sqrt{5^2 - 4^2} = 3$ from the chord, so $C$ is $5 + 3 = 8$ from the midpoint of $\\overline{AB}$.",
+      "Use the right triangle with legs $4$ and $8$.",
     ],
-    solution: "$\\Delta = k^2 - 36 = 0 \\Rightarrow k = \\pm 6$. There are $\\boxed{2}$ values.",
-    conceptTags: ["algebra", "discriminant", "quadratics"]
-  },
-  {
-    id: "amc12-2024-1",
-    olympiadId: "amc12", year: 2024, number: 1,
-    difficulty: "Medium", topic: "Polynomials",
-    problem: "The polynomial $p(x) = x^3 - 6x^2 + 11x - 6$ has three positive integer roots. What is their product?",
-    choices: ["6", "11", "3", "9", "12"],
-    answer: "A",
-    hints: [
-      "By Vieta's formulas, the product of the roots equals $-(-6)/1 = 6$.",
-      "Verify: the roots are 1, 2, 3, which multiply to 6.",
-      "Alternatively, factor: $(x-1)(x-2)(x-3)$."
+    "Let $M$ be the midpoint of $\\overline{AB}$ and $O$ the center. Then $OM = \\sqrt{25 - 16} = 3$. Point $C$ is on line $OM$ on the far side of the center, so $CM = 5 + 3 = 8$. In right triangle $AMC$, $AC = \\sqrt{4^2 + 8^2} = \\sqrt{80} = \\boxed{4\\sqrt{5}}$.",
+    ["geometry", "circles", "chords"],
+  ),
+  make(
+    "amc10", 5, "Hard", "Probability",
+    "A fair coin is flipped $8$ times. What is the probability that no two consecutive flips are both heads?",
+    ["$\\dfrac{21}{128}$", "$\\dfrac{55}{256}$", "$\\dfrac{17}{64}$", "$\\dfrac{89}{256}$", "$\\dfrac{3}{8}$"],
+    "B",
+    [
+      "Let $a_n$ be the number of length-$n$ sequences of H and T with no two heads in a row.",
+      "A valid sequence ends in T (preceded by any valid sequence of length $n-1$) or in TH (preceded by any valid sequence of length $n-2$), so $a_n = a_{n-1} + a_{n-2}$.",
+      "With $a_1 = 2$ and $a_2 = 3$, the values run $2, 3, 5, 8, 13, 21, 34, 55$.",
     ],
-    solution: "By Vieta's, product of roots $= \\frac{-(-6)}{1} = \\boxed{6}$. (Roots are 1, 2, 3.)",
-    conceptTags: ["polynomials", "vieta"]
-  },
-  {
-    id: "amc12-2024-2",
-    olympiadId: "amc12", year: 2024, number: 2,
-    difficulty: "Hard", topic: "Complex Numbers",
-    problem: "What is $|1 + i|^{10}$, where $i = \\sqrt{-1}$?",
-    choices: ["32", "16", "$10\\sqrt{2}$", "$2^5$", "64"],
-    answer: "A",
-    hints: [
-      "Compute the modulus: $|1+i| = \\sqrt{1^2+1^2} = \\sqrt{2}$.",
-      "Use the property $|z^n| = |z|^n$.",
-      "$|1+i|^{10} = (\\sqrt{2})^{10} = 2^5 = 32$."
+    "Let $a_n$ count valid sequences of length $n$. Splitting on the last flip gives $a_n = a_{n-1} + a_{n-2}$ with $a_1 = 2$, $a_2 = 3$, so $a_8 = 55$. There are $2^8 = 256$ equally likely sequences, so the probability is $\\boxed{\\dfrac{55}{256}}$.",
+    ["probability", "recursion", "fibonacci"],
+  ),
+  make(
+    "amc10", 6, "Very Hard", "Number Theory",
+    "How many ordered pairs $(m, n)$ of positive integers satisfy $\\dfrac{1}{m} + \\dfrac{1}{n} = \\dfrac{1}{12}$?",
+    ["$8$", "$9$", "$12$", "$15$", "$16$"],
+    "D",
+    [
+      "Clear denominators and move everything to one side.",
+      "$mn - 12m - 12n = 0$ becomes $(m - 12)(n - 12) = 144$ after adding $144$ to both sides.",
+      "Both factors must be positive, so count the positive divisors of $144 = 2^4 \\cdot 3^2$.",
     ],
-    solution: "$|1+i|^{10} = (\\sqrt{2})^{10} = 2^{10/2} = 2^5 = \\boxed{32}$.",
-    conceptTags: ["complex-numbers", "modulus"]
-  },
-  {
-    id: "amc12-2024-3",
-    olympiadId: "amc12", year: 2024, number: 3,
-    difficulty: "Hard", topic: "Combinatorics",
-    problem: "How many 4-letter strings using the letters A, B, C (with repetition allowed) contain at least one A?",
-    choices: ["65", "81", "48", "56", "72"],
-    answer: "A",
-    hints: [
-      "Use complementary counting: total minus strings with no A.",
-      "Total 4-letter strings: $3^4 = 81$.",
-      "Strings with no A (only B, C): $2^4 = 16$. Answer: $81-16=65$."
+    "Multiplying by $12mn$ gives $12n + 12m = mn$, so $(m-12)(n-12) = 144$. If both factors were negative they would each be greater than $-12$, making their product less than $144$, so both are positive. Each positive divisor $d$ of $144$ gives one pair $(12 + d,\\ 12 + 144/d)$. Since $144 = 2^4 \\cdot 3^2$ has $5 \\cdot 3 = 15$ divisors, there are $\\boxed{15}$ pairs.",
+    ["number-theory", "diophantine", "factoring"],
+  ),
+
+  // ── AMC 12 ──
+  make(
+    "amc12", 1, "Easy", "Polynomials",
+    "The polynomial $x^3 - 9x^2 + 23x - 15$ has roots $r$, $s$ and $t$. What is $(r+s)(s+t)(t+r)$?",
+    ["$120$", "$144$", "$168$", "$192$", "$207$"],
+    "D",
+    [
+      "By Vieta's formulas, $r + s + t = 9$.",
+      "So $r + s = 9 - t$, and similarly for the other two factors.",
+      "$(9-r)(9-s)(9-t)$ is the polynomial evaluated at $x = 9$.",
     ],
-    solution: "Total $= 3^4 = 81$. No A: $2^4 = 16$. At least one A: $81-16 = \\boxed{65}$.",
-    conceptTags: ["combinatorics", "complementary-counting"]
-  },
-  {
-    id: "amc12-2024-4",
-    olympiadId: "amc12", year: 2024, number: 4,
-    difficulty: "Very Hard", topic: "Number Theory",
-    problem: "What is the remainder when $2^{100}$ is divided by 7?",
-    choices: ["2", "1", "4", "0", "6"],
-    answer: "A",
-    hints: [
-      "Find the pattern of powers of 2 mod 7: $2^1=2, 2^2=4, 2^3=1 \\pmod 7$.",
-      "The order of 2 mod 7 is 3.",
-      "$100 = 3 \\cdot 33 + 1$, so $2^{100} \\equiv 2^1 = 2 \\pmod 7$."
+    "Since $r+s+t = 9$, the product equals $(9-t)(9-r)(9-s) = P(9)$, where $P(x) = (x-r)(x-s)(x-t)$ is the given polynomial. Then $P(9) = 729 - 729 + 207 - 15 = \\boxed{192}$.",
+    ["polynomials", "vieta"],
+  ),
+  make(
+    "amc12", 2, "Medium", "Sequences",
+    "A sequence is defined by $a_1 = 1$ and $a_{n+1} = \\dfrac{a_n}{1 + 3a_n}$ for $n \\ge 1$. What is $a_{100}$?",
+    ["$\\dfrac{1}{100}$", "$\\dfrac{1}{297}$", "$\\dfrac{1}{298}$", "$\\dfrac{1}{300}$", "$\\dfrac{1}{301}$"],
+    "C",
+    [
+      "Take the reciprocal of both sides of the recurrence.",
+      "$\\dfrac{1}{a_{n+1}} = \\dfrac{1}{a_n} + 3$, so the reciprocals form an arithmetic sequence.",
+      "$\\dfrac{1}{a_{100}} = 1 + 3 \\cdot 99$.",
     ],
-    solution: "$2^3 = 8 \\equiv 1 \\pmod 7$. $100 = 3(33)+1 \\Rightarrow 2^{100} \\equiv 2^1 = \\boxed{2} \\pmod 7$.",
-    conceptTags: ["modular-arithmetic", "number-theory"]
-  },
-  {
-    id: "aime-2024-1",
-    olympiadId: "aime", year: 2024, number: 1,
-    difficulty: "Hard", topic: "Number Theory",
-    problem: "Find the sum of all positive integers $n$ such that $n^2 - 19n + 99$ is a perfect square.",
-    choices: ["38"],
-    answer: "38",
-    hints: [
-      "Let $n^2 - 19n + 99 = k^2$ for non-negative integer $k$.",
-      "Rewrite as $(n - 19/2)^2 - (19/2)^2 + 99 = k^2$, or analyze directly.",
-      "Try values near $n \\approx 9$ or $10$; also check $n = 1$ and $n = 18$."
+    "Taking reciprocals, $\\dfrac{1}{a_{n+1}} = \\dfrac{1 + 3a_n}{a_n} = \\dfrac{1}{a_n} + 3$. So $\\dfrac{1}{a_n}$ is arithmetic with first term $1$ and common difference $3$, giving $\\dfrac{1}{a_{100}} = 1 + 3 \\cdot 99 = 298$ and $a_{100} = \\boxed{\\dfrac{1}{298}}$.",
+    ["sequences", "recurrences"],
+  ),
+  make(
+    "amc12", 3, "Medium", "Logarithms",
+    "Real numbers $a > b > 1$ satisfy $\\log_a b + \\log_b a = \\dfrac{10}{3}$ and $ab = 256$. What is $a + b$?",
+    ["$34$", "$40$", "$68$", "$80$", "$130$"],
+    "C",
+    [
+      "Let $t = \\log_a b$. Then $\\log_b a = \\dfrac{1}{t}$.",
+      "$t + \\dfrac1t = \\dfrac{10}{3}$ gives $t = 3$ or $t = \\dfrac13$. Because $b < a$, take $t = \\dfrac13$, so $b = a^{1/3}$.",
+      "Then $ab = a^{4/3} = 2^8$.",
     ],
-    solution: "Setting $n^2-19n+99=k^2$: for $n=1$: $81=9^2$✓; $n=9$: $9=3^2$✓; $n=10$: $9=3^2$✓; $n=18$: $81=9^2$✓. Sum $= 1+9+10+18 = \\boxed{38}$.",
-    conceptTags: ["number-theory", "perfect-squares"]
-  },
-  {
-    id: "aime-2024-2",
-    olympiadId: "aime", year: 2024, number: 2,
-    difficulty: "Hard", topic: "Combinatorics",
-    problem: "In how many ways can 8 people be divided into two groups of 4 (where the groups are unlabeled)?",
-    choices: ["35"],
-    answer: "35",
-    hints: [
-      "First choose 4 people for one group: $\\binom{8}{4}$ ways.",
-      "But since the two groups are interchangeable, divide by 2.",
-      "$\\binom{8}{4}/2 = 70/2 = 35$."
+    "Let $t = \\log_a b$, so $t + \\tfrac1t = \\tfrac{10}{3}$ and $3t^2 - 10t + 3 = 0$, giving $t = 3$ or $t = \\tfrac13$. Since $1 < b < a$ we need $0 < t < 1$, so $b = a^{1/3}$. Then $ab = a^{4/3} = 256 = 2^8$, so $a = 2^6 = 64$ and $b = 4$. Thus $a + b = \\boxed{68}$.",
+    ["logarithms", "algebra"],
+  ),
+  make(
+    "amc12", 4, "Hard", "Trigonometry",
+    "If $\\sin x + \\cos x = \\dfrac12$, what is $\\sin^3 x + \\cos^3 x$?",
+    ["$\\dfrac{1}{8}$", "$\\dfrac{5}{16}$", "$\\dfrac{1}{2}$", "$\\dfrac{11}{16}$", "$\\dfrac{13}{16}$"],
+    "D",
+    [
+      "Square the given equation to find $\\sin x \\cos x$.",
+      "$1 + 2\\sin x\\cos x = \\dfrac14$, so $\\sin x \\cos x = -\\dfrac38$.",
+      "Factor the sum of cubes: $(\\sin x + \\cos x)(1 - \\sin x\\cos x)$.",
     ],
-    solution: "$\\binom{8}{4}/2 = 70/2 = \\boxed{35}$.",
-    conceptTags: ["combinatorics", "combinations"]
-  },
-  {
-    id: "aime-2024-3",
-    olympiadId: "aime", year: 2024, number: 3,
-    difficulty: "Very Hard", topic: "Geometry",
-    problem: "A right triangle has legs of length 3 and 4. Find the radius of the inscribed circle.",
-    choices: ["1"],
-    answer: "1",
-    hints: [
-      "For a right triangle: $r = (a + b - c)/2$ where $c$ is the hypotenuse.",
-      "Hypotenuse $c = \\sqrt{3^2+4^2} = 5$.",
-      "$r = (3+4-5)/2 = 2/2 = 1$."
+    "Squaring gives $1 + 2\\sin x\\cos x = \\tfrac14$, so $\\sin x\\cos x = -\\tfrac38$. Then $\\sin^3 x + \\cos^3 x = (\\sin x + \\cos x)(\\sin^2 x - \\sin x\\cos x + \\cos^2 x) = \\tfrac12\\left(1 + \\tfrac38\\right) = \\boxed{\\dfrac{11}{16}}$.",
+    ["trigonometry", "identities"],
+  ),
+  make(
+    "amc12", 5, "Hard", "Probability",
+    "Three real numbers are chosen independently and uniformly at random from the interval $[0, 1]$. What is the probability that the largest of the three is more than twice the smallest?",
+    ["$\\dfrac{1}{2}$", "$\\dfrac{5}{8}$", "$\\dfrac{2}{3}$", "$\\dfrac{3}{4}$", "$\\dfrac{7}{8}$"],
+    "D",
+    [
+      "Find the probability of the complement: all three numbers lie in $[m, 2m]$, where $m$ is the smallest.",
+      "Condition on which number is smallest and on its value $m$. The other two must land in an interval of length $m$ if $m \\le \\tfrac12$, or $1 - m$ if $m > \\tfrac12$.",
+      "The complement is $3\\displaystyle\\int_0^{1/2} m^2\\,dm + 3\\int_{1/2}^{1} (1-m)^2\\,dm$.",
     ],
-    solution: "For a right triangle with legs $a,b$ and hypotenuse $c$: $r = (a+b-c)/2 = (3+4-5)/2 = \\boxed{1}$.",
-    conceptTags: ["geometry", "incircle"]
-  },
+    "Compute the complement. Any of the three numbers can be the smallest; say it equals $m$. The other two must lie in $[m, \\min(2m, 1)]$, which has length $m$ for $m \\le \\tfrac12$ and $1-m$ otherwise. So the complement has probability $3\\int_0^{1/2} m^2\\,dm + 3\\int_{1/2}^1 (1-m)^2\\,dm = 3\\cdot\\tfrac{1}{24} + 3\\cdot\\tfrac{1}{24} = \\tfrac14$. The requested probability is $1 - \\tfrac14 = \\boxed{\\dfrac34}$.",
+    ["probability", "geometric-probability", "integration"],
+  ),
+  make(
+    "amc12", 6, "Very Hard", "Geometry",
+    "A triangle has side lengths $13$, $14$ and $15$. What is the distance between its incenter and its circumcenter?",
+    ["$\\dfrac{\\sqrt{65}}{8}$", "$1$", "$\\dfrac{9}{8}$", "$\\dfrac{\\sqrt{65}}{4}$", "$\\dfrac{65}{32}$"],
+    "A",
+    [
+      "Euler's formula relates the two centers: $OI^2 = R(R - 2r)$.",
+      "The area is $84$ by Heron's formula. Use $r = \\dfrac{K}{s}$ and $R = \\dfrac{abc}{4K}$.",
+      "$r = 4$ and $R = \\dfrac{65}{8}$.",
+    ],
+    "The semiperimeter is $s = 21$ and Heron's formula gives area $K = \\sqrt{21 \\cdot 8 \\cdot 7 \\cdot 6} = 84$. So $r = \\dfrac{K}{s} = 4$ and $R = \\dfrac{13 \\cdot 14 \\cdot 15}{4 \\cdot 84} = \\dfrac{65}{8}$. Euler's formula gives $OI^2 = R(R - 2r) = \\dfrac{65}{8}\\cdot\\dfrac{1}{8} = \\dfrac{65}{64}$, so $OI = \\boxed{\\dfrac{\\sqrt{65}}{8}}$.",
+    ["geometry", "triangle-centers", "euler-formula"],
+  ),
+
+  // ── AIME ──
+  make(
+    "aime", 1, "Easy", "Number Theory",
+    "Find the remainder when $1 \\cdot 1! + 2 \\cdot 2! + 3 \\cdot 3! + \\cdots + 50 \\cdot 50!$ is divided by $1000$.",
+    ["$0$", "$1$", "$499$", "$999$", "$720$"],
+    "D",
+    [
+      "Rewrite each term so the sum telescopes.",
+      "$k \\cdot k! = (k+1)! - k!$.",
+      "The sum equals $51! - 1$, and $51!$ is divisible by $1000$.",
+    ],
+    "Since $k \\cdot k! = (k+1)! - k!$, the sum telescopes to $51! - 1! = 51! - 1$. Because $51!$ contains at least three factors of $2$ and three factors of $5$, it is divisible by $1000$. The remainder is $1000 - 1 = \\boxed{999}$.",
+    ["number-theory", "telescoping", "factorials"],
+  ),
+  make(
+    "aime", 2, "Medium", "Number Theory",
+    "How many of the integers from $1$ to $1000$, inclusive, can be written as the difference of the squares of two nonnegative integers?",
+    ["$500$", "$625$", "$749$", "$750$", "$751$"],
+    "D",
+    [
+      "Write $a^2 - b^2 = (a-b)(a+b)$ and notice the two factors have the same parity.",
+      "Every odd number $2k+1 = (k+1)^2 - k^2$ works, and every multiple of $4$ works: $4k = (k+1)^2 - (k-1)^2$.",
+      "Numbers that are $2$ more than a multiple of $4$ never work. Count them.",
+    ],
+    "The factors $a-b$ and $a+b$ have the same parity, so $a^2-b^2$ is either odd or a multiple of $4$. Both kinds are achievable: $2k+1 = (k+1)^2 - k^2$ and $4k = (k+1)^2 - (k-1)^2$. So exactly the numbers congruent to $2 \\pmod 4$ fail. There are $250$ of those from $1$ to $1000$, leaving $1000 - 250 = \\boxed{750}$.",
+    ["number-theory", "difference-of-squares", "parity"],
+  ),
+  make(
+    "aime", 3, "Medium", "Geometry",
+    "In triangle $ABC$, $AB = 13$, $BC = 14$ and $CA = 15$. Let $I$ be the incenter. Find $BI^2$.",
+    ["$40$", "$45$", "$52$", "$61$", "$65$"],
+    "C",
+    [
+      "Drop a perpendicular from $I$ to side $\\overline{BC}$. Its length is the inradius.",
+      "The tangent length from $B$ to the incircle is $s - CA$, where $s$ is the semiperimeter.",
+      "With $s = 21$ and area $84$: tangent length $6$ and inradius $4$.",
+    ],
+    "The semiperimeter is $s = 21$ and the area is $84$, so the inradius is $r = \\tfrac{84}{21} = 4$. The incircle touches $\\overline{BC}$ at a point $T$ with $BT = s - CA = 21 - 15 = 6$. Triangle $BTI$ has a right angle at $T$, so $BI^2 = 6^2 + 4^2 = \\boxed{52}$.",
+    ["geometry", "incircle", "tangent-lengths"],
+  ),
+  make(
+    "aime", 4, "Hard", "Probability",
+    "A token starts at $0$ on the number line. On each move a fair coin is flipped, and the token moves forward $1$ on heads or $2$ on tails. The probability that the token lands exactly on $8$ at some point is $\\dfrac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m + n$.",
+    ["$171$", "$256$", "$341$", "$427$", "$683$"],
+    "D",
+    [
+      "Let $p_k$ be the probability that the token ever lands on $k$. Think about where it was just before reaching $k$.",
+      "$p_k = \\tfrac12 p_{k-1} + \\tfrac12 p_{k-2}$ with $p_0 = 1$ and $p_1 = \\tfrac12$.",
+      "The values run $1, \\tfrac12, \\tfrac34, \\tfrac58, \\tfrac{11}{16}, \\tfrac{21}{32}, \\tfrac{43}{64}, \\tfrac{85}{128}, \\dots$",
+    ],
+    "Let $p_k$ be the probability of landing on $k$. The token reaches $k$ from $k-1$ by a head or from $k-2$ by a tail, so $p_k = \\tfrac12 p_{k-1} + \\tfrac12 p_{k-2}$ with $p_0 = 1$, $p_1 = \\tfrac12$. Computing forward: $\\tfrac34, \\tfrac58, \\tfrac{11}{16}, \\tfrac{21}{32}, \\tfrac{43}{64}, \\tfrac{85}{128}, \\tfrac{171}{256}$. So $p_8 = \\dfrac{171}{256}$, which is in lowest terms, and $m + n = \\boxed{427}$.",
+    ["probability", "recursion"],
+  ),
+  make(
+    "aime", 5, "Hard", "Combinatorics",
+    "Find the number of nonempty subsets of $\\{1, 2, 3, \\dots, 12\\}$ that contain no two consecutive integers.",
+    ["$143$", "$232$", "$233$", "$376$", "$377$"],
+    "D",
+    [
+      "Let $s_n$ be the number of subsets of $\\{1,\\dots,n\\}$, including the empty set, with no two consecutive elements.",
+      "Either $n$ is left out ($s_{n-1}$ ways) or $n$ is included and $n-1$ is left out ($s_{n-2}$ ways).",
+      "With $s_1 = 2$ and $s_2 = 3$, find $s_{12}$ and subtract the empty set.",
+    ],
+    "Let $s_n$ count such subsets of $\\{1,\\dots,n\\}$ including the empty set. Then $s_n = s_{n-1} + s_{n-2}$ with $s_1 = 2$, $s_2 = 3$, giving $2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377$. So $s_{12} = 377$, and removing the empty set leaves $\\boxed{376}$.",
+    ["combinatorics", "recursion", "fibonacci"],
+  ),
+  make(
+    "aime", 6, "Very Hard", "Number Theory",
+    "Find the number of ordered triples $(a, b, c)$ of positive integers such that $\\operatorname{lcm}(a, b, c) = 72$.",
+    ["$343$", "$481$", "$703$", "$729$", "$1728$"],
+    "C",
+    [
+      "Since $72 = 2^3 \\cdot 3^2$, handle each prime separately and multiply the counts.",
+      "For the prime $2$: each of $a, b, c$ has an exponent from $0$ to $3$, and the largest of the three must be exactly $3$.",
+      "Triples of exponents with maximum exactly $e$: $(e+1)^3 - e^3$.",
+    ],
+    "Write $72 = 2^3 \\cdot 3^2$. For the prime $2$, the exponents in $a, b, c$ each lie in $\\{0,1,2,3\\}$ with maximum exactly $3$: $4^3 - 3^3 = 37$ ways. For the prime $3$, the exponents lie in $\\{0,1,2\\}$ with maximum exactly $2$: $3^3 - 2^3 = 19$ ways. The choices are independent, so there are $37 \\cdot 19 = \\boxed{703}$ triples.",
+    ["number-theory", "lcm", "counting"],
+  ),
 ];
 
 // ─────────────────────────────────────────────
 // USAPhO  (Physics)
 // ─────────────────────────────────────────────
 const physicsProblems: Problem[] = [
-  {
-    id: "uspho-2024-1",
-    olympiadId: "uspho", year: 2024, number: 1,
-    difficulty: "Easy", topic: "Mechanics",
-    problem: "A block of mass $m = 2\\text{ kg}$ is pushed along a frictionless surface by a net force $F = 10\\text{ N}$. What is its acceleration?",
-    choices: ["$5\\text{ m/s}^2$", "$20\\text{ m/s}^2$", "$0.2\\text{ m/s}^2$", "$12\\text{ m/s}^2$", "$8\\text{ m/s}^2$"],
-    answer: "A",
-    hints: [
-      "Apply Newton's second law: $F = ma$.",
-      "Solve for $a = F/m$.",
-      "$a = 10\\text{ N} / 2\\text{ kg} = 5\\text{ m/s}^2$."
+  make(
+    "uspho", 1, "Easy", "Kinematics",
+    "A ball is thrown from the edge of a cliff $25\\text{ m}$ above level ground with speed $20\\text{ m/s}$ at $30^\\circ$ above the horizontal. Ignoring air resistance and taking $g = 10\\text{ m/s}^2$, how long is the ball in the air?",
+    ["$2.0\\text{ s}$", "$2.4\\text{ s}$", "$3.0\\text{ s}$", "$3.4\\text{ s}$", "$4.5\\text{ s}$"],
+    "D",
+    [
+      "Only the vertical motion sets the flight time.",
+      "The initial vertical velocity is $20\\sin 30^\\circ = 10\\text{ m/s}$ and the vertical displacement is $-25\\text{ m}$.",
+      "Solve $-25 = 10t - 5t^2$ for the positive root.",
     ],
-    solution: "$a = F/m = 10/2 = \\boxed{5\\text{ m/s}^2}$.",
-    conceptTags: ["mechanics", "newton's-laws"]
-  },
-  {
-    id: "uspho-2024-2",
-    olympiadId: "uspho", year: 2024, number: 2,
-    difficulty: "Easy", topic: "Energy",
-    problem: "A $5\\text{ kg}$ ball falls from rest through a height of $20\\text{ m}$ (ignore air resistance, $g = 10\\text{ m/s}^2$). What is its speed just before hitting the ground?",
-    choices: ["$20\\text{ m/s}$", "$10\\text{ m/s}$", "$200\\text{ m/s}$", "$2\\text{ m/s}$", "$14.1\\text{ m/s}$"],
-    answer: "A",
-    hints: [
-      "Use conservation of energy: $mgh = \\frac{1}{2}mv^2$.",
-      "Mass cancels: $v = \\sqrt{2gh}$.",
-      "$v = \\sqrt{2(10)(20)} = \\sqrt{400} = 20\\text{ m/s}$."
+    "Take up as positive. With $v_{0y} = 20\\sin30^\\circ = 10\\text{ m/s}$: $-25 = 10t - 5t^2$, so $t^2 - 2t - 5 = 0$ and $t = 1 + \\sqrt{6} \\approx \\boxed{3.4\\text{ s}}$.",
+    ["kinematics", "projectile-motion"],
+  ),
+  make(
+    "uspho", 2, "Medium", "Rotational Dynamics",
+    "Blocks of mass $3\\text{ kg}$ and $1\\text{ kg}$ hang from the ends of a light string that passes over a pulley. The pulley is a uniform disk of mass $4\\text{ kg}$ that turns on a frictionless axle, and the string does not slip on it. What is the magnitude of the blocks' acceleration?",
+    ["$\\dfrac{g}{6}$", "$\\dfrac{g}{4}$", "$\\dfrac{g}{3}$", "$\\dfrac{g}{2}$", "$\\dfrac{2g}{3}$"],
+    "C",
+    [
+      "Because the pulley has mass, the tension is different on the two sides of the string.",
+      "Write Newton's second law for each block and $\\tau = I\\alpha$ for the pulley, with $I = \\tfrac12 MR^2$ and $a = \\alpha R$.",
+      "The pulley acts like an extra mass of $\\tfrac12 M$: $a = \\dfrac{(m_1 - m_2)g}{m_1 + m_2 + \\tfrac12 M}$.",
     ],
-    solution: "$v = \\sqrt{2gh} = \\sqrt{2(10)(20)} = \\boxed{20\\text{ m/s}}$.",
-    conceptTags: ["energy", "kinematics"]
-  },
-  {
-    id: "uspho-2024-3",
-    olympiadId: "uspho", year: 2024, number: 3,
-    difficulty: "Medium", topic: "Electricity",
-    problem: "Three resistors of $2\\,\\Omega$, $3\\,\\Omega$, and $6\\,\\Omega$ are connected in parallel. What is the equivalent resistance?",
-    choices: ["$1\\,\\Omega$", "$11\\,\\Omega$", "$\\frac{1}{11}\\,\\Omega$", "$3\\,\\Omega$", "$2\\,\\Omega$"],
-    answer: "A",
-    hints: [
-      "For parallel resistors: $\\frac{1}{R_{eq}} = \\frac{1}{R_1}+\\frac{1}{R_2}+\\frac{1}{R_3}$.",
-      "$\\frac{1}{R_{eq}} = \\frac{1}{2}+\\frac{1}{3}+\\frac{1}{6} = \\frac{3+2+1}{6} = 1$.",
-      "$R_{eq} = 1\\,\\Omega$."
+    "Let $T_1$ and $T_2$ be the tensions on the heavy and light sides. Then $3g - T_1 = 3a$, $T_2 - g = a$, and for the pulley $(T_1 - T_2)R = \\tfrac12 (4)R^2 \\cdot \\tfrac{a}{R}$, so $T_1 - T_2 = 2a$. Adding the three equations: $2g = (3 + 1 + 2)a$, giving $a = \\boxed{\\dfrac{g}{3}}$.",
+    ["rotation", "atwood-machine", "moment-of-inertia"],
+  ),
+  make(
+    "uspho", 3, "Medium", "Momentum and Energy",
+    "A block of mass $m$ is released from rest at height $h$ on a frictionless ramp. At the bottom it collides with and sticks to a block of mass $2m$ at rest. The combined blocks then slide onto a rough horizontal surface with coefficient of kinetic friction $\\mu$. How far do they slide on the rough surface before stopping?",
+    ["$\\dfrac{h}{9\\mu}$", "$\\dfrac{h}{3\\mu}$", "$\\dfrac{2h}{9\\mu}$", "$\\dfrac{h}{\\mu}$", "$\\dfrac{h}{27\\mu}$"],
+    "A",
+    [
+      "There are three stages. Decide what is conserved in each: energy on the ramp, momentum in the collision, and neither on the rough surface.",
+      "The first block arrives with speed $\\sqrt{2gh}$. After the perfectly inelastic collision the speed is one third of that.",
+      "Friction decelerates the pair at $\\mu g$. Use $v^2 = 2\\mu g d$.",
     ],
-    solution: "$\\frac{1}{R_{eq}} = \\frac{1}{2}+\\frac{1}{3}+\\frac{1}{6} = 1$, so $R_{eq} = \\boxed{1\\,\\Omega}$.",
-    conceptTags: ["electricity", "circuits"]
-  },
-  {
-    id: "uspho-2024-4",
-    olympiadId: "uspho", year: 2024, number: 4,
-    difficulty: "Medium", topic: "Waves",
-    problem: "A sound wave in air has frequency $440\\text{ Hz}$. If the speed of sound is $340\\text{ m/s}$, what is the wavelength?",
-    choices: ["$\\approx 0.773\\text{ m}$", "$149600\\text{ m}$", "$1\\text{ m}$", "$0.5\\text{ m}$", "$880\\text{ m}$"],
-    answer: "A",
-    hints: [
-      "Use the wave equation: $v = f\\lambda$.",
-      "Solve for $\\lambda = v/f$.",
-      "$\\lambda = 340/440 \\approx 0.773\\text{ m}$."
+    "At the bottom of the ramp $v = \\sqrt{2gh}$. Momentum conservation in the collision gives $mv = 3m v'$, so $v' = \\tfrac{v}{3}$. On the rough surface the deceleration is $\\mu g$, so $d = \\dfrac{v'^2}{2\\mu g} = \\dfrac{2gh/9}{2\\mu g} = \\boxed{\\dfrac{h}{9\\mu}}$.",
+    ["momentum", "energy", "inelastic-collisions", "friction"],
+  ),
+  make(
+    "uspho", 4, "Hard", "Rolling Motion",
+    "A uniform solid sphere is released from rest on a plane inclined at angle $\\theta$ to the horizontal. What is the minimum coefficient of static friction for which the sphere rolls without slipping?",
+    ["$\\dfrac{2}{7}\\tan\\theta$", "$\\dfrac{2}{5}\\tan\\theta$", "$\\dfrac{1}{3}\\tan\\theta$", "$\\dfrac{5}{7}\\tan\\theta$", "$\\tan\\theta$"],
+    "A",
+    [
+      "Friction provides the only torque about the center of the sphere.",
+      "Use $mg\\sin\\theta - f = ma$ and $fR = \\tfrac25 mR^2 \\cdot \\tfrac{a}{R}$ to find $a$ and $f$.",
+      "$a = \\tfrac57 g\\sin\\theta$ and $f = \\tfrac27 mg\\sin\\theta$. Compare $f$ with $\\mu N$.",
     ],
-    solution: "$\\lambda = v/f = 340/440 \\approx \\boxed{0.773\\text{ m}}$.",
-    conceptTags: ["waves", "sound"]
-  },
-  {
-    id: "uspho-2024-5",
-    olympiadId: "uspho", year: 2024, number: 5,
-    difficulty: "Hard", topic: "Thermodynamics",
-    problem: "An ideal gas undergoes an isothermal compression at $T = 300\\text{ K}$. Its volume is reduced from $4\\text{ L}$ to $1\\text{ L}$. By what factor does its pressure change?",
-    choices: ["4", "1/4", "3", "1/3", "$\\sqrt{4}$"],
-    answer: "A",
-    hints: [
-      "Isothermal means constant temperature.",
-      "By ideal gas law: $P_1V_1 = P_2V_2$.",
-      "$P_2/P_1 = V_1/V_2 = 4/1 = 4$."
+    "Along the incline, $mg\\sin\\theta - f = ma$. About the center, $fR = I\\alpha = \\tfrac25 mR^2 \\cdot \\tfrac{a}{R}$, so $f = \\tfrac25 ma$. Substituting gives $a = \\tfrac57 g\\sin\\theta$ and $f = \\tfrac27 mg\\sin\\theta$. Rolling without slipping requires $f \\le \\mu mg\\cos\\theta$, so $\\mu \\ge \\boxed{\\dfrac27\\tan\\theta}$.",
+    ["rolling", "static-friction", "moment-of-inertia"],
+  ),
+  make(
+    "uspho", 5, "Hard", "Gravitation",
+    "A satellite moves in a circular orbit of radius $R$ around a planet. A brief engine burn increases its speed by a factor of $\\sqrt{1.5}$ without changing its direction of motion. What is the satellite's greatest distance from the center of the planet in its new orbit?",
+    ["$1.5R$", "$2R$", "$2.5R$", "$3R$", "$4R$"],
+    "D",
+    [
+      "The burn point becomes the closest point of a new elliptical orbit.",
+      "Use the vis-viva equation $v^2 = GM\\left(\\dfrac{2}{r} - \\dfrac{1}{a}\\right)$ at $r = R$ to find the semi-major axis $a$.",
+      "After the burn $v^2 = 1.5\\,\\dfrac{GM}{R}$, which gives $a = 2R$.",
     ],
-    solution: "Isothermal: $P_1V_1=P_2V_2 \\Rightarrow P_2/P_1 = V_1/V_2 = 4/1 = \\boxed{4}$.",
-    conceptTags: ["thermodynamics", "ideal-gas"]
-  },
-  {
-    id: "uspho-2024-6",
-    olympiadId: "uspho", year: 2024, number: 6,
-    difficulty: "Hard", topic: "Modern Physics",
-    problem: "A photon has energy $E = 3.1\\text{ eV}$. Using $hc = 1240\\text{ eV·nm}$, what is its wavelength?",
-    choices: ["$400\\text{ nm}$", "$310\\text{ nm}$", "$620\\text{ nm}$", "$1240\\text{ nm}$", "$200\\text{ nm}$"],
-    answer: "A",
-    hints: [
-      "Use $E = hc/\\lambda$, so $\\lambda = hc/E$.",
-      "$\\lambda = 1240\\text{ eV·nm} / 3.1\\text{ eV}$.",
-      "$\\lambda = 400\\text{ nm}$ (blue/violet visible light)."
+    "Before the burn, $v_0^2 = \\dfrac{GM}{R}$. After it, $v^2 = 1.5\\,\\dfrac{GM}{R}$. Vis-viva at $r = R$: $\\dfrac{1.5}{R} = \\dfrac{2}{R} - \\dfrac{1}{a}$, so $a = 2R$. The burn point is periapsis at distance $R$, and periapsis plus apoapsis equals $2a = 4R$. The greatest distance is $4R - R = \\boxed{3R}$.",
+    ["gravitation", "orbits", "vis-viva"],
+  ),
+  make(
+    "uspho", 6, "Very Hard", "Oscillations",
+    "A uniform thin rod of length $L$ is pivoted about a horizontal axis perpendicular to the rod at a point $\\dfrac{L}{4}$ from its center. What is the period of small oscillations?",
+    ["$2\\pi\\sqrt{\\dfrac{L}{3g}}$", "$2\\pi\\sqrt{\\dfrac{7L}{12g}}$", "$2\\pi\\sqrt{\\dfrac{2L}{3g}}$", "$2\\pi\\sqrt{\\dfrac{L}{4g}}$", "$2\\pi\\sqrt{\\dfrac{7L}{48g}}$"],
+    "B",
+    [
+      "This is a physical pendulum: $T = 2\\pi\\sqrt{\\dfrac{I}{mgd}}$, where $d$ is the distance from the pivot to the center of mass.",
+      "Use the parallel-axis theorem with $d = \\dfrac{L}{4}$.",
+      "$I = \\dfrac{mL^2}{12} + \\dfrac{mL^2}{16} = \\dfrac{7mL^2}{48}$.",
     ],
-    solution: "$\\lambda = \\frac{hc}{E} = \\frac{1240}{3.1} = \\boxed{400\\text{ nm}}$.",
-    conceptTags: ["modern-physics", "photons"]
-  },
-  {
-    id: "uspho-2024-7",
-    olympiadId: "uspho", year: 2024, number: 7,
-    difficulty: "Very Hard", topic: "Mechanics",
-    problem: "A uniform rod of length $L$ and mass $M$ is pivoted at one end and released from horizontal. What is the angular acceleration at the moment of release?",
-    choices: ["$\\dfrac{3g}{2L}$", "$\\dfrac{g}{L}$", "$\\dfrac{g}{2L}$", "$\\dfrac{2g}{L}$", "$\\dfrac{g}{3L}$"],
-    answer: "A",
-    hints: [
-      "The torque about the pivot is $\\tau = Mg \\cdot (L/2)$ (weight acts at center).",
-      "Moment of inertia of a rod about end: $I = ML^2/3$.",
-      "$\\alpha = \\tau/I = \\frac{MgL/2}{ML^2/3} = \\frac{3g}{2L}$."
-    ],
-    solution: "$\\tau = Mg(L/2)$, $I = ML^2/3$. $\\alpha = \\tau/I = \\frac{MgL/2}{ML^2/3} = \\boxed{\\dfrac{3g}{2L}}$.",
-    conceptTags: ["rotational-mechanics", "torque"]
-  },
+    "By the parallel-axis theorem, $I = \\dfrac{mL^2}{12} + m\\left(\\dfrac{L}{4}\\right)^2 = \\dfrac{7mL^2}{48}$. For a physical pendulum, $T = 2\\pi\\sqrt{\\dfrac{I}{mgd}} = 2\\pi\\sqrt{\\dfrac{7mL^2/48}{mgL/4}} = \\boxed{2\\pi\\sqrt{\\dfrac{7L}{12g}}}$.",
+    ["oscillations", "physical-pendulum", "parallel-axis"],
+  ),
 ];
 
 // ─────────────────────────────────────────────
 // USABO  (Biology)
 // ─────────────────────────────────────────────
 const biologyProblems: Problem[] = [
-  {
-    id: "usabo-2024-1",
-    olympiadId: "usabo", year: 2024, number: 1,
-    difficulty: "Easy", topic: "Cell Biology",
-    problem: "Which organelle is responsible for synthesizing proteins in eukaryotic cells?",
-    choices: ["Ribosome", "Mitochondria", "Golgi apparatus", "Lysosome", "Vacuole"],
-    answer: "A",
-    hints: [
-      "This organelle reads mRNA and assembles amino acids.",
-      "It can be found both free in the cytoplasm and attached to the ER.",
-      "Protein synthesis = translation = ribosome."
+  make(
+    "usabo", 1, "Easy", "Enzyme Kinetics",
+    "A purely competitive inhibitor is added to an enzyme-catalyzed reaction. Compared with the uninhibited reaction, how do the apparent $K_m$ and $V_{max}$ change?",
+    [
+      "$K_m$ increases; $V_{max}$ is unchanged",
+      "$K_m$ is unchanged; $V_{max}$ decreases",
+      "$K_m$ decreases; $V_{max}$ decreases",
+      "$K_m$ increases; $V_{max}$ decreases",
+      "$K_m$ decreases; $V_{max}$ is unchanged",
     ],
-    solution: "Ribosomes carry out translation, assembling proteins from mRNA. Answer: $\\boxed{\\text{Ribosome}}$.",
-    conceptTags: ["cell-biology", "organelles", "translation"]
-  },
-  {
-    id: "usabo-2024-2",
-    olympiadId: "usabo", year: 2024, number: 2,
-    difficulty: "Easy", topic: "Genetics",
-    problem: "A heterozygous (Aa) organism self-fertilizes. What fraction of offspring will be homozygous dominant (AA)?",
-    choices: ["$\\frac{1}{4}$", "$\\frac{1}{2}$", "$\\frac{3}{4}$", "0", "1"],
-    answer: "A",
-    hints: [
-      "Set up a Punnett square for Aa × Aa.",
-      "Possible offspring: AA, Aa, Aa, aa.",
-      "AA appears once out of 4 combinations."
+    "A",
+    [
+      "A competitive inhibitor binds the active site, so it competes directly with substrate.",
+      "Ask what happens at very high substrate concentration.",
+      "Enough substrate outcompetes the inhibitor, so the maximum rate is still reachable, but more substrate is needed to reach half of it.",
     ],
-    solution: "Punnett square: AA : Aa : aa = 1:2:1. Fraction AA $= \\boxed{1/4}$.",
-    conceptTags: ["genetics", "mendelian", "punnett-square"]
-  },
-  {
-    id: "usabo-2024-3",
-    olympiadId: "usabo", year: 2024, number: 3,
-    difficulty: "Medium", topic: "Ecology",
-    problem: "A population of 500 deer grows at $r = 0.10$ per year with carrying capacity $K = 2000$. According to the logistic model, what is $dN/dt$ right now?",
-    choices: ["$37.5$", "$50$", "$100$", "$500$", "$25$"],
-    answer: "A",
-    hints: [
-      "Logistic growth: $\\frac{dN}{dt} = rN\\left(1 - \\frac{N}{K}\\right)$.",
-      "Plug in $r=0.1$, $N=500$, $K=2000$.",
-      "$\\frac{dN}{dt} = 0.1(500)(1-500/2000) = 50(0.75) = 37.5$."
+    "A competitive inhibitor binds only the free enzyme at the active site. Raising the substrate concentration displaces it, so $V_{max}$ is unchanged. Because more substrate is needed to reach half of $V_{max}$, the apparent $K_m$ increases. On a Lineweaver-Burk plot the lines cross on the $y$-axis.",
+    ["enzymes", "inhibition", "michaelis-menten"],
+  ),
+  make(
+    "usabo", 2, "Medium", "Genetics",
+    "A plant heterozygous for two linked genes ($AB/ab$) is test-crossed to an $ab/ab$ plant. The offspring are $410$ $AB$, $390$ $ab$, $105$ $Ab$ and $95$ $aB$. What is the map distance between the two genes?",
+    ["$10$ cM", "$20$ cM", "$25$ cM", "$40$ cM", "$80$ cM"],
+    "B",
+    [
+      "In a test cross, each offspring phenotype reveals the gamete it received from the heterozygous parent.",
+      "The two rare classes are the recombinants.",
+      "Map distance in cM equals the percentage of offspring that are recombinant.",
     ],
-    solution: "$\\frac{dN}{dt} = 0.1(500)(1-\\frac{500}{2000}) = 50 \\times 0.75 = \\boxed{37.5}\\text{ deer/year}$.",
-    conceptTags: ["ecology", "logistic-growth"]
-  },
-  {
-    id: "usabo-2024-4",
-    olympiadId: "usabo", year: 2024, number: 4,
-    difficulty: "Medium", topic: "Biochemistry",
-    problem: "When $[S] = K_m$ in Michaelis-Menten kinetics, what fraction of $V_{\\max}$ is achieved?",
-    choices: ["50%", "25%", "75%", "100%", "33%"],
-    answer: "A",
-    hints: [
-      "Recall the Michaelis-Menten equation: $v = \\frac{V_{\\max}[S]}{K_m + [S]}$.",
-      "Substitute $[S] = K_m$.",
-      "$v = \\frac{V_{\\max} K_m}{K_m + K_m} = \\frac{V_{\\max}}{2} = 50\\%\\,V_{\\max}$."
+    "The parental classes are $AB$ and $ab$ ($800$ offspring). The recombinant classes are $Ab$ and $aB$: $105 + 95 = 200$ out of $1000$. The recombination frequency is $20\\%$, so the genes are $\\boxed{20\\text{ cM}}$ apart.",
+    ["genetics", "linkage", "recombination"],
+  ),
+  make(
+    "usabo", 3, "Medium", "Population Genetics",
+    "An autosomal recessive disorder affects $1$ in $2500$ newborns in a population in Hardy-Weinberg equilibrium. Approximately what fraction of the population are carriers?",
+    ["$1$ in $1250$", "$1$ in $625$", "$1$ in $100$", "$1$ in $50$", "$1$ in $25$"],
+    "E",
+    [
+      "Affected individuals are homozygous recessive, with frequency $q^2$.",
+      "$q = \\sqrt{1/2500} = 0.02$, so $p = 0.98$.",
+      "Carriers have frequency $2pq$.",
     ],
-    solution: "$v = \\frac{V_{\\max}K_m}{2K_m} = \\frac{V_{\\max}}{2}$. This is $\\boxed{50\\%}$ of $V_{\\max}$.",
-    conceptTags: ["biochemistry", "enzyme-kinetics"]
-  },
-  {
-    id: "usabo-2024-5",
-    olympiadId: "usabo", year: 2024, number: 5,
-    difficulty: "Hard", topic: "Evolution",
-    problem: "In a Hardy-Weinberg population, the frequency of a recessive allele $q = 0.3$. What is the expected frequency of heterozygotes?",
-    choices: ["0.42", "0.09", "0.49", "0.30", "0.21"],
-    answer: "A",
-    hints: [
-      "Under HWE, $p + q = 1$, so $p = 0.7$.",
-      "Frequency of heterozygotes $= 2pq$.",
-      "$2(0.7)(0.3) = 0.42$."
+    "$q^2 = \\tfrac{1}{2500}$ gives $q = 0.02$ and $p = 0.98$. The carrier frequency is $2pq = 2(0.98)(0.02) = 0.0392$, about $\\boxed{1 \\text{ in } 25}$.",
+    ["population-genetics", "hardy-weinberg"],
+  ),
+  make(
+    "usabo", 4, "Hard", "Cell Respiration",
+    "Isolated, actively respiring mitochondria are treated with 2,4-dinitrophenol (DNP), which carries protons across the inner mitochondrial membrane. Which change is observed immediately?",
+    [
+      "Oxygen consumption decreases and ATP synthesis decreases",
+      "Oxygen consumption increases and ATP synthesis decreases",
+      "Oxygen consumption increases and ATP synthesis increases",
+      "Oxygen consumption is unchanged and ATP synthesis decreases",
+      "Oxygen consumption decreases and ATP synthesis increases",
     ],
-    solution: "$p = 1-q = 0.7$. Freq(Aa) $= 2pq = 2(0.7)(0.3) = \\boxed{0.42}$.",
-    conceptTags: ["evolution", "hardy-weinberg"]
-  },
-  {
-    id: "usabo-2024-6",
-    olympiadId: "usabo", year: 2024, number: 6,
-    difficulty: "Hard", topic: "Cell Biology",
-    problem: "During which phase of the cell cycle does DNA replication occur?",
-    choices: ["S phase", "G1 phase", "G2 phase", "M phase", "G0 phase"],
-    answer: "A",
-    hints: [
-      "The cell cycle consists of interphase (G1, S, G2) and mitosis (M phase).",
-      "S stands for Synthesis.",
-      "DNA synthesis (replication) happens in S phase."
+    "B",
+    [
+      "DNP is an uncoupler: it lets protons leak back into the matrix without passing through ATP synthase.",
+      "With the proton gradient collapsing, what happens to the back-pressure on the electron transport chain?",
+      "Electron transport speeds up, so more oxygen is reduced, but the energy is released as heat instead of being used to make ATP.",
     ],
-    solution: "DNA replication takes place during the $\\boxed{\\text{S (Synthesis) phase}}$ of interphase.",
-    conceptTags: ["cell-biology", "cell-cycle"]
-  },
+    "DNP dissipates the proton-motive force. ATP synthase loses its driving force, so ATP synthesis falls. The electron transport chain no longer pumps against a steep gradient, so electron flow accelerates and oxygen consumption rises, with the energy released as heat.",
+    ["cell-respiration", "chemiosmosis", "uncouplers"],
+  ),
+  make(
+    "usabo", 5, "Hard", "Physiology",
+    "Red blood cells stored for several weeks lose most of their 2,3-bisphosphoglycerate (2,3-BPG). Immediately after a large transfusion of such blood, how does the hemoglobin in the transfused cells behave compared with normal?",
+    [
+      "Lower oxygen affinity; the dissociation curve shifts right; more oxygen is unloaded in tissues",
+      "Higher oxygen affinity; the dissociation curve shifts left; less oxygen is unloaded in tissues",
+      "Higher oxygen affinity; the dissociation curve shifts right; more oxygen is unloaded in tissues",
+      "Lower oxygen affinity; the dissociation curve shifts left; less oxygen is unloaded in tissues",
+      "Oxygen affinity is unchanged, but total oxygen-carrying capacity falls",
+    ],
+    "B",
+    [
+      "2,3-BPG binds deoxyhemoglobin and stabilizes the low-affinity T state.",
+      "Without it, hemoglobin favors the high-affinity R state.",
+      "Higher affinity moves the curve left, and hemoglobin holds on to oxygen at tissue $P_{O_2}$.",
+    ],
+    "2,3-BPG binds in the central cavity of deoxyhemoglobin and stabilizes the T state, lowering oxygen affinity. When it is depleted, affinity rises and the dissociation curve shifts left ($P_{50}$ falls). Loading in the lungs is fine, but less oxygen is released at tissue oxygen pressures until the cells regenerate 2,3-BPG.",
+    ["physiology", "hemoglobin", "oxygen-transport"],
+  ),
+  make(
+    "usabo", 6, "Very Hard", "Gene Regulation",
+    "An E. coli partial diploid has the chromosomal genotype $I^- P^+ O^+ Z^+$ and carries a plasmid with $I^+ P^+ O^c Z^-$. Here $I^-$ makes no functional repressor, $O^c$ is an operator that cannot bind repressor, and $Z^-$ makes no functional $\\beta$-galactosidase. How is functional $\\beta$-galactosidase expressed?",
+    [
+      "Never expressed",
+      "Expressed only when lactose is present",
+      "Expressed only when lactose is absent",
+      "Expressed whether or not lactose is present",
+      "Expressed at half the normal level whether or not lactose is present",
+    ],
+    "B",
+    [
+      "Decide which elements act in trans (a diffusible product) and which act in cis (only on the DNA they are part of).",
+      "The repressor made from the plasmid's $I^+$ diffuses and can bind the chromosome's normal operator.",
+      "The $O^c$ operator only affects the plasmid's own $Z$ gene, which is nonfunctional.",
+    ],
+    "The only functional $Z$ gene is on the chromosome, next to a wild-type operator $O^+$. The plasmid's $I^+$ supplies repressor in trans, which binds that operator without lactose and is released when lactose (as allolactose) is present. The plasmid's $O^c$ acts only in cis, on a $Z^-$ gene that makes no working enzyme. So functional enzyme is inducible: made $\\boxed{\\text{only when lactose is present}}$.",
+    ["gene-regulation", "lac-operon", "cis-trans"],
+  ),
 ];
 
 // ─────────────────────────────────────────────
 // USNCO  (Chemistry)
 // ─────────────────────────────────────────────
 const chemistryProblems: Problem[] = [
-  {
-    id: "usnco-2024-1",
-    olympiadId: "usnco", year: 2024, number: 1,
-    difficulty: "Easy", topic: "Stoichiometry",
-    problem: "How many grams of $\\text{CO}_2$ are produced when $2\\text{ mol}$ of methane ($\\text{CH}_4$) undergoes complete combustion? ($M_{\\text{CO}_2} = 44\\text{ g/mol}$)",
-    choices: ["88 g", "44 g", "22 g", "176 g", "16 g"],
-    answer: "A",
-    hints: [
-      "Balanced equation: $\\text{CH}_4 + 2\\text{O}_2 \\rightarrow \\text{CO}_2 + 2\\text{H}_2\\text{O}$.",
-      "1 mol $\\text{CH}_4$ produces 1 mol $\\text{CO}_2$, so 2 mol $\\text{CH}_4$ → 2 mol $\\text{CO}_2$.",
-      "Mass $= 2\\text{ mol} \\times 44\\text{ g/mol} = 88\\text{ g}$."
+  make(
+    "usnco", 1, "Easy", "Stoichiometry",
+    "When $25.0\\text{ mL}$ of $0.200\\text{ M AgNO}_3$ is mixed with $15.0\\text{ mL}$ of $0.150\\text{ M CaCl}_2$, what mass of $\\text{AgCl}$ ($M = 143.3\\text{ g/mol}$) precipitates?",
+    ["$0.322\\text{ g}$", "$0.645\\text{ g}$", "$0.717\\text{ g}$", "$1.29\\text{ g}$", "$1.43\\text{ g}$"],
+    "B",
+    [
+      "Find the moles of $\\text{Ag}^+$ and of $\\text{Cl}^-$. Each formula unit of $\\text{CaCl}_2$ supplies two chloride ions.",
+      "$\\text{Ag}^+$: $5.00\\text{ mmol}$. $\\text{Cl}^-$: $2 \\times 2.25 = 4.50\\text{ mmol}$.",
+      "Chloride is limiting, so $4.50\\text{ mmol}$ of $\\text{AgCl}$ forms.",
     ],
-    solution: "2 mol CH₄ → 2 mol CO₂. Mass $= 2 \\times 44 = \\boxed{88\\text{ g}}$.",
-    conceptTags: ["stoichiometry", "combustion"]
-  },
-  {
-    id: "usnco-2024-2",
-    olympiadId: "usnco", year: 2024, number: 2,
-    difficulty: "Easy", topic: "Acids-Bases",
-    problem: "What is the pH of a $0.001\\text{ M}$ solution of HCl (a strong acid)?",
-    choices: ["3", "1", "11", "7", "−3"],
-    answer: "A",
-    hints: [
-      "HCl is a strong acid — it dissociates completely.",
-      "$[\\text{H}^+] = 0.001\\text{ M} = 10^{-3}\\text{ M}$.",
-      "$\\text{pH} = -\\log(10^{-3}) = 3$."
+    "Moles of $\\text{Ag}^+ = 0.0250 \\times 0.200 = 5.00\\times10^{-3}$. Moles of $\\text{Cl}^- = 2 \\times 0.0150 \\times 0.150 = 4.50\\times10^{-3}$. Chloride is limiting, so $4.50\\times10^{-3}\\text{ mol}$ of $\\text{AgCl}$ forms: $4.50\\times10^{-3} \\times 143.3 = \\boxed{0.645\\text{ g}}$.",
+    ["stoichiometry", "limiting-reagent", "precipitation"],
+  ),
+  make(
+    "usnco", 2, "Medium", "Acids and Bases",
+    "What is the pH of a $0.10\\text{ M}$ solution of $\\text{NH}_4\\text{Cl}$? For $\\text{NH}_3$, $K_b = 1.8\\times10^{-5}$.",
+    ["$2.87$", "$4.74$", "$5.13$", "$7.00$", "$9.26$"],
+    "C",
+    [
+      "$\\text{NH}_4^+$ is the conjugate acid of a weak base, so the solution is acidic.",
+      "$K_a = \\dfrac{K_w}{K_b} = 5.6\\times10^{-10}$.",
+      "$[\\text{H}^+] \\approx \\sqrt{K_a \\cdot 0.10}$.",
     ],
-    solution: "$[\\text{H}^+] = 10^{-3}$, so $\\text{pH} = \\boxed{3}$.",
-    conceptTags: ["acids-bases", "pH"]
-  },
-  {
-    id: "usnco-2024-3",
-    olympiadId: "usnco", year: 2024, number: 3,
-    difficulty: "Medium", topic: "Thermochemistry",
-    problem: "At what temperature does $\\Delta G = 0$ for a reaction with $\\Delta H = -120\\text{ kJ}$ and $\\Delta S = -300\\text{ J/K}$?",
-    choices: ["400 K", "36 K", "0.0025 K", "120 K", "300 K"],
-    answer: "A",
-    hints: [
-      "$\\Delta G = \\Delta H - T\\Delta S$. Set $\\Delta G = 0$.",
-      "$T = \\Delta H / \\Delta S$. Be careful with units!",
-      "$T = (-120{,}000\\text{ J}) / (-300\\text{ J/K}) = 400\\text{ K}$."
+    "$K_a(\\text{NH}_4^+) = \\dfrac{1.0\\times10^{-14}}{1.8\\times10^{-5}} = 5.6\\times10^{-10}$. Then $[\\text{H}^+] = \\sqrt{(5.6\\times10^{-10})(0.10)} = 7.5\\times10^{-6}\\text{ M}$ and $\\text{pH} = \\boxed{5.13}$.",
+    ["acids-bases", "hydrolysis", "weak-acid"],
+  ),
+  make(
+    "usnco", 3, "Medium", "Thermodynamics",
+    "For the decomposition $\\text{CaCO}_3(s) \\rightarrow \\text{CaO}(s) + \\text{CO}_2(g)$, $\\Delta H^\\circ = +178\\text{ kJ/mol}$ and $\\Delta S^\\circ = +161\\text{ J/(mol}\\cdot\\text{K)}$. Assuming these values do not change with temperature, above approximately what temperature is the reaction spontaneous under standard conditions?",
+    ["$298\\text{ K}$", "$904\\text{ K}$", "$1106\\text{ K}$", "$1380\\text{ K}$", "$2870\\text{ K}$"],
+    "C",
+    [
+      "The reaction becomes spontaneous when $\\Delta G^\\circ = \\Delta H^\\circ - T\\Delta S^\\circ$ drops below zero.",
+      "Set $\\Delta G^\\circ = 0$ and solve for $T$.",
+      "Convert units first: $178\\text{ kJ} = 178{,}000\\text{ J}$.",
     ],
-    solution: "$T = \\Delta H/\\Delta S = (-120000)/(-300) = \\boxed{400\\text{ K}}$.",
-    conceptTags: ["thermochemistry", "gibbs-free-energy"]
-  },
-  {
-    id: "usnco-2024-4",
-    olympiadId: "usnco", year: 2024, number: 4,
-    difficulty: "Medium", topic: "Kinetics",
-    problem: "A first-order reaction has rate constant $k = 0.0693\\text{ s}^{-1}$. What is the half-life?",
-    choices: ["10 s", "14.4 s", "0.693 s", "69.3 s", "1 s"],
-    answer: "A",
-    hints: [
-      "For a first-order reaction: $t_{1/2} = \\ln 2 / k$.",
-      "$\\ln 2 \\approx 0.693$.",
-      "$t_{1/2} = 0.693 / 0.0693 = 10\\text{ s}$."
+    "Setting $\\Delta G^\\circ = 0$: $T = \\dfrac{\\Delta H^\\circ}{\\Delta S^\\circ} = \\dfrac{178{,}000\\text{ J/mol}}{161\\text{ J/(mol}\\cdot\\text{K)}} \\approx \\boxed{1106\\text{ K}}$. Above this temperature the $T\\Delta S^\\circ$ term outweighs $\\Delta H^\\circ$.",
+    ["thermodynamics", "gibbs-free-energy"],
+  ),
+  make(
+    "usnco", 4, "Hard", "Kinetics",
+    "A first-order reaction is $75\\%$ complete after $40$ minutes. How long after the start is it $99\\%$ complete?",
+    ["$53\\text{ min}$", "$80\\text{ min}$", "$106\\text{ min}$", "$133\\text{ min}$", "$160\\text{ min}$"],
+    "D",
+    [
+      "$75\\%$ complete means one quarter remains, which is two half-lives.",
+      "The half-life is $20$ minutes.",
+      "$1\\%$ remaining takes $\\log_2 100 \\approx 6.64$ half-lives.",
     ],
-    solution: "$t_{1/2} = 0.693/k = 0.693/0.0693 = \\boxed{10\\text{ s}}$.",
-    conceptTags: ["kinetics", "half-life"]
-  },
-  {
-    id: "usnco-2024-5",
-    olympiadId: "usnco", year: 2024, number: 5,
-    difficulty: "Hard", topic: "Electrochemistry",
-    problem: "The standard cell potential for $\\text{Zn}|\\text{Zn}^{2+}\\|\\text{Cu}^{2+}|\\text{Cu}$ is $+1.10\\text{ V}$. How many electrons are transferred in one formula unit of the reaction?",
-    choices: ["2", "1", "3", "4", "6"],
-    answer: "A",
-    hints: [
-      "Write the half-reactions: $\\text{Zn} \\rightarrow \\text{Zn}^{2+} + 2e^-$ and $\\text{Cu}^{2+} + 2e^- \\rightarrow \\text{Cu}$.",
-      "Each Zn loses 2 electrons; each Cu²⁺ gains 2 electrons.",
-      "$n = 2$ electrons are transferred."
+    "After two half-lives $25\\%$ remains, so $t_{1/2} = 20\\text{ min}$. For $1\\%$ remaining, $\\left(\\tfrac12\\right)^n = 0.01$ gives $n = \\dfrac{\\ln 100}{\\ln 2} = 6.64$ half-lives, or $6.64 \\times 20 \\approx \\boxed{133\\text{ min}}$.",
+    ["kinetics", "first-order", "half-life"],
+  ),
+  make(
+    "usnco", 5, "Hard", "Buffers and Titrations",
+    "A $50.0\\text{ mL}$ sample of $0.100\\text{ M}$ acetic acid ($K_a = 1.8\\times10^{-5}$) is titrated with $0.100\\text{ M NaOH}$. What is the pH after $20.0\\text{ mL}$ of base has been added?",
+    ["$4.14$", "$4.35$", "$4.57$", "$4.74$", "$4.92$"],
+    "C",
+    [
+      "Before the equivalence point the mixture is a buffer of acetic acid and acetate.",
+      "$2.00\\text{ mmol}$ of acetate has formed and $3.00\\text{ mmol}$ of acetic acid remains.",
+      "$\\text{pH} = \\text{p}K_a + \\log\\dfrac{2.00}{3.00}$.",
     ],
-    solution: "Zn → Zn²⁺ + 2e⁻ and Cu²⁺ + 2e⁻ → Cu. So $n = \\boxed{2}$ electrons transferred.",
-    conceptTags: ["electrochemistry", "galvanic-cells"]
-  },
-  {
-    id: "usnco-2024-6",
-    olympiadId: "usnco", year: 2024, number: 6,
-    difficulty: "Very Hard", topic: "Equilibrium",
-    problem: "For the reaction $\\text{N}_2 + 3\\text{H}_2 \\rightleftharpoons 2\\text{NH}_3$, $K_c = 0.50$ at some temperature. At equilibrium, $[\\text{N}_2] = 0.10\\text{ M}$ and $[\\text{H}_2] = 0.20\\text{ M}$. What is $[\\text{NH}_3]$?",
-    choices: ["$\\approx 0.063\\text{ M}$", "$0.10\\text{ M}$", "$0.50\\text{ M}$", "$0.02\\text{ M}$", "$1.0\\text{ M}$"],
-    answer: "A",
-    hints: [
-      "Write the equilibrium expression: $K_c = \\frac{[\\text{NH}_3]^2}{[\\text{N}_2][\\text{H}_2]^3}$.",
-      "Substitute known values: $0.50 = [\\text{NH}_3]^2 / (0.10)(0.20)^3$.",
-      "$(0.10)(0.008) = 0.0008$. $[\\text{NH}_3]^2 = 0.50 \\times 0.0008 = 0.0004$."
+    "Initial acid: $5.00\\text{ mmol}$. Added base: $2.00\\text{ mmol}$, which converts that much acid to acetate, leaving $3.00\\text{ mmol}$ of acid. By Henderson-Hasselbalch, $\\text{pH} = 4.74 + \\log\\dfrac{2.00}{3.00} = 4.74 - 0.18 = \\boxed{4.57}$.",
+    ["buffers", "titration", "henderson-hasselbalch"],
+  ),
+  make(
+    "usnco", 6, "Very Hard", "Solubility Equilibria",
+    "What is the molar solubility of $\\text{Mg(OH)}_2$ ($K_{sp} = 5.6\\times10^{-12}$) in a solution buffered at $\\text{pH} = 10.00$?",
+    [
+      "$5.6\\times10^{-8}\\text{ M}$",
+      "$1.1\\times10^{-4}\\text{ M}$",
+      "$2.8\\times10^{-4}\\text{ M}$",
+      "$5.6\\times10^{-4}\\text{ M}$",
+      "$5.6\\times10^{-2}\\text{ M}$",
     ],
-    solution: "$[\\text{NH}_3]^2 = 0.50(0.10)(0.20)^3 = 4\\times10^{-4}$. $[\\text{NH}_3] = \\sqrt{4\\times10^{-4}} \\approx \\boxed{0.063\\text{ M}}$.",
-    conceptTags: ["equilibrium", "ice-table"]
-  },
+    "D",
+    [
+      "The buffer fixes $[\\text{OH}^-]$, so dissolving $\\text{Mg(OH)}_2$ does not change it.",
+      "At $\\text{pH}\\ 10.00$, $[\\text{OH}^-] = 1.0\\times10^{-4}\\text{ M}$.",
+      "$[\\text{Mg}^{2+}] = \\dfrac{K_{sp}}{[\\text{OH}^-]^2}$.",
+    ],
+    "At $\\text{pH}\\ 10.00$, $\\text{pOH} = 4.00$ and $[\\text{OH}^-] = 1.0\\times10^{-4}\\text{ M}$, held constant by the buffer. Then $[\\text{Mg}^{2+}] = \\dfrac{5.6\\times10^{-12}}{(1.0\\times10^{-4})^2} = \\boxed{5.6\\times10^{-4}\\text{ M}}$. (Using $K_{sp} = 4s^3$ would be wrong here, because the hydroxide does not come only from the solid.)",
+    ["solubility", "ksp", "common-ion"],
+  ),
 ];
 
 // ─────────────────────────────────────────────
-// Science Bowl  (Mixed)
+// Science Bowl
 // ─────────────────────────────────────────────
 const scienceBowlProblems: Problem[] = [
-  {
-    id: "sciencebowl-2024-1",
-    olympiadId: "sciencebowl", year: 2024, number: 1,
-    difficulty: "Easy", topic: "Physics",
-    problem: "PHYSICS — Multiple Choice. What is the SI unit of force?\nW) Watt   X) Newton   Y) Joule   Z) Pascal",
-    choices: ["W) Watt", "X) Newton", "Y) Joule", "Z) Pascal"],
-    answer: "B",
-    hints: [
-      "Force = mass × acceleration.",
-      "SI units: kg × m/s² = N.",
-      "Named after Sir Isaac Newton."
+  make(
+    "sciencebowl", 1, "Easy", "Chemistry",
+    "CHEMISTRY, Multiple Choice. Which of the following molecules is T-shaped?\nW) $\\text{XeF}_4$   X) $\\text{ClF}_3$   Y) $\\text{SF}_4$   Z) $\\text{PCl}_3$",
+    ["W) $\\text{XeF}_4$", "X) $\\text{ClF}_3$", "Y) $\\text{SF}_4$", "Z) $\\text{PCl}_3$"],
+    "B",
+    [
+      "Count the electron domains around each central atom, including lone pairs.",
+      "A T-shape comes from five electron domains with two lone pairs.",
+      "Chlorine in $\\text{ClF}_3$ has three bonding pairs and two lone pairs.",
     ],
-    solution: "The SI unit of force is the **Newton (N)** = kg·m/s². Answer: **X**.",
-    conceptTags: ["physics", "units"]
-  },
-  {
-    id: "sciencebowl-2024-2",
-    olympiadId: "sciencebowl", year: 2024, number: 2,
-    difficulty: "Easy", topic: "Biology",
-    problem: "BIOLOGY — Multiple Choice. Which molecule carries the genetic code from DNA to the ribosome?\nW) tRNA   X) mRNA   Y) rRNA   Z) snRNA",
-    choices: ["W) tRNA", "X) mRNA", "Y) rRNA", "Z) snRNA"],
-    answer: "B",
-    hints: [
-      "The m in mRNA stands for 'messenger'.",
-      "This RNA carries a copy of the DNA code.",
-      "It is read by ribosomes to produce proteins."
+    "$\\text{ClF}_3$ has five electron domains around chlorine: three bonds and two lone pairs. The lone pairs take equatorial positions of the trigonal bipyramid, leaving a T-shape. $\\text{XeF}_4$ is square planar, $\\text{SF}_4$ is a seesaw and $\\text{PCl}_3$ is trigonal pyramidal. Answer: **X**.",
+    ["chemistry", "vsepr", "molecular-geometry"],
+  ),
+  make(
+    "sciencebowl", 2, "Medium", "Biology",
+    "BIOLOGY, Multiple Choice. During DNA replication, which enzyme relieves the supercoiling that builds up ahead of the replication fork?\nW) Helicase   X) Primase   Y) Topoisomerase   Z) DNA ligase",
+    ["W) Helicase", "X) Primase", "Y) Topoisomerase", "Z) DNA ligase"],
+    "C",
+    [
+      "Unwinding the double helix twists the DNA ahead of the fork more tightly.",
+      "The enzyme you want cuts and rejoins DNA strands to release that strain.",
+      "In bacteria the version of this enzyme is called DNA gyrase.",
     ],
-    solution: "**mRNA (messenger RNA)** transcribes the DNA code and delivers it to ribosomes. Answer: **X**.",
-    conceptTags: ["biology", "transcription"]
-  },
-  {
-    id: "sciencebowl-2024-3",
-    olympiadId: "sciencebowl", year: 2024, number: 3,
-    difficulty: "Medium", topic: "Chemistry",
-    problem: "CHEMISTRY — Multiple Choice. What is the oxidation state of sulfur in sulfuric acid ($\\text{H}_2\\text{SO}_4$)?\nW) +4   X) +6   Y) −2   Z) +2",
-    choices: ["W) +4", "X) +6", "Y) −2", "Z) +2"],
-    answer: "B",
-    hints: [
-      "Assign H = +1 (×2 = +2) and O = −2 (×4 = −8).",
-      "Sum of all oxidation states in a neutral molecule = 0.",
-      "$2(+1) + x + 4(-2) = 0 \\Rightarrow x = +6$."
+    "Helicase separates the strands, which overwinds the DNA ahead of the fork. **Topoisomerase** relieves that torsional strain by cutting, swiveling and rejoining the DNA. Primase lays down RNA primers and ligase seals nicks. Answer: **Y**.",
+    ["biology", "dna-replication", "enzymes"],
+  ),
+  make(
+    "sciencebowl", 3, "Medium", "Physics",
+    "PHYSICS, Multiple Choice. A $2.0$ microfarad capacitor charged to $12$ volts is disconnected from its battery and connected in parallel with an uncharged $4.0$ microfarad capacitor. What is the final voltage across the pair?\nW) $3.0$ V   X) $4.0$ V   Y) $6.0$ V   Z) $8.0$ V",
+    ["W) $3.0$ V", "X) $4.0$ V", "Y) $6.0$ V", "Z) $8.0$ V"],
+    "B",
+    [
+      "With the battery removed, total charge is conserved.",
+      "The initial charge is $Q = CV = 24$ microcoulombs.",
+      "In parallel the capacitances add to $6.0$ microfarads.",
     ],
-    solution: "$2(+1) + x + 4(-2)=0 \\Rightarrow x = +6$. Answer: **X**.",
-    conceptTags: ["chemistry", "oxidation-states"]
-  },
-  {
-    id: "sciencebowl-2024-4",
-    olympiadId: "sciencebowl", year: 2024, number: 4,
-    difficulty: "Medium", topic: "Earth Science",
-    problem: "EARTH SCIENCE — Multiple Choice. Which layer of Earth has the highest temperature?\nW) Crust   X) Mantle   Y) Outer Core   Z) Inner Core",
-    choices: ["W) Crust", "X) Mantle", "Y) Outer Core", "Z) Inner Core"],
-    answer: "D",
-    hints: [
-      "Temperature generally increases toward Earth's center.",
-      "The inner core is under immense pressure.",
-      "Inner core temperatures can reach ~5000 K."
+    "The charge $Q = (2.0\\,\\mu\\text{F})(12\\text{ V}) = 24\\,\\mu\\text{C}$ is shared by a combined capacitance of $6.0\\,\\mu\\text{F}$, so $V = \\dfrac{24}{6.0} = 4.0\\text{ V}$. Answer: **X**.",
+    ["physics", "capacitors", "charge-conservation"],
+  ),
+  make(
+    "sciencebowl", 4, "Hard", "Earth and Space",
+    "EARTH AND SPACE, Multiple Choice. The Chandrasekhar limit, about $1.4$ solar masses, is the maximum mass of which type of object?\nW) A main-sequence star   X) A white dwarf   Y) A neutron star   Z) A stellar black hole",
+    ["W) A main-sequence star", "X) A white dwarf", "Y) A neutron star", "Z) A stellar black hole"],
+    "B",
+    [
+      "The limit comes from a balance between gravity and a quantum pressure.",
+      "That pressure is electron degeneracy pressure.",
+      "Exceeding this limit can lead to a Type Ia supernova.",
     ],
-    solution: "The **inner core** is the hottest layer (~5000 K). Answer: **Z**.",
-    conceptTags: ["earth-science", "earth-structure"]
-  },
-  {
-    id: "sciencebowl-2024-5",
-    olympiadId: "sciencebowl", year: 2024, number: 5,
-    difficulty: "Hard", topic: "Physics",
-    problem: "PHYSICS — Multiple Choice. An object moves in a circle of radius 2 m at speed 4 m/s. What is the magnitude of the centripetal acceleration?\nW) $2\\text{ m/s}^2$   X) $4\\text{ m/s}^2$   Y) $8\\text{ m/s}^2$   Z) $16\\text{ m/s}^2$",
-    choices: ["W) $2\\text{ m/s}^2$", "X) $4\\text{ m/s}^2$", "Y) $8\\text{ m/s}^2$", "Z) $16\\text{ m/s}^2$"],
-    answer: "C",
-    hints: [
-      "Centripetal acceleration: $a_c = v^2/r$.",
-      "$a_c = 4^2/2 = 16/2 = 8\\text{ m/s}^2$.",
-      "Choose Y."
+    "A **white dwarf** is held up by electron degeneracy pressure, which cannot support more than about $1.4$ solar masses. The corresponding limit for neutron stars is the Tolman-Oppenheimer-Volkoff limit. Answer: **X**.",
+    ["astronomy", "stellar-evolution", "white-dwarfs"],
+  ),
+  make(
+    "sciencebowl", 5, "Hard", "Math",
+    "MATH, Multiple Choice. What is the sum of the infinite series $\\dfrac12 + \\dfrac24 + \\dfrac38 + \\dfrac4{16} + \\cdots$, whose $n$th term is $\\dfrac{n}{2^n}$?\nW) $1$   X) $\\dfrac32$   Y) $2$   Z) $4$",
+    ["W) $1$", "X) $\\dfrac32$", "Y) $2$", "Z) $4$"],
+    "C",
+    [
+      "Call the sum $S$ and compare it with $\\tfrac12 S$.",
+      "Subtracting shifts every numerator down by one, leaving a plain geometric series.",
+      "$S - \\tfrac12 S = \\tfrac12 + \\tfrac14 + \\tfrac18 + \\cdots = 1$.",
     ],
-    solution: "$a_c = v^2/r = 16/2 = 8\\text{ m/s}^2$. Answer: **Y**.",
-    conceptTags: ["physics", "circular-motion"]
-  },
+    "Let $S = \\sum n/2^n$. Then $\\tfrac12 S = \\sum n/2^{n+1}$, and subtracting term by term gives $\\tfrac12 S = \\tfrac12 + \\tfrac14 + \\tfrac18 + \\cdots = 1$. So $S = 2$. Answer: **Y**.",
+    ["math", "series", "geometric-series"],
+  ),
 ];
 
 // ─────────────────────────────────────────────
-// Science Bee  (Broad Science)
+// Science Bee
 // ─────────────────────────────────────────────
 const scienceBeeProblems: Problem[] = [
-  {
-    id: "sciencebee-2024-1",
-    olympiadId: "sciencebee", year: 2024, number: 1,
-    difficulty: "Easy", topic: "Life Science",
-    problem: "What process allows plants to convert light energy into chemical energy stored as glucose?",
-    choices: ["Photosynthesis", "Cellular respiration", "Fermentation", "Transpiration", "Osmosis"],
-    answer: "A",
-    hints: [
-      "This process occurs in the chloroplasts.",
-      "It requires CO₂, water, and sunlight.",
-      "The overall equation: $6\\text{CO}_2 + 6\\text{H}_2\\text{O} \\xrightarrow{\\text{light}} \\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2$."
+  make(
+    "sciencebee", 1, "Easy", "Earth Science",
+    "The Mohorovičić discontinuity, where seismic waves abruptly speed up, marks the boundary between which two layers of Earth?",
+    ["Inner core and outer core", "Outer core and mantle", "Crust and mantle", "Lithosphere and asthenosphere", "Troposphere and stratosphere"],
+    "C",
+    [
+      "It is often shortened to \"the Moho\".",
+      "It lies only about $5$ to $10$ km below the ocean floor and deeper under continents.",
+      "It separates the thin outer rock layer from the much thicker layer beneath it.",
     ],
-    solution: "**Photosynthesis** converts light energy into chemical energy (glucose). Answer: A.",
-    conceptTags: ["life-science", "photosynthesis"]
-  },
-  {
-    id: "sciencebee-2024-2",
-    olympiadId: "sciencebee", year: 2024, number: 2,
-    difficulty: "Easy", topic: "Physical Science",
-    problem: "What is the atomic number of carbon?",
-    choices: ["6", "12", "4", "8", "14"],
-    answer: "A",
-    hints: [
-      "Atomic number = number of protons.",
-      "Carbon is in Period 2, Group 14 of the periodic table.",
-      "Carbon has 6 protons."
+    "The Moho is the boundary between the **crust and the mantle**. Seismic waves speed up there because mantle rock is denser. The core-mantle boundary is the Gutenberg discontinuity.",
+    ["earth-science", "seismology", "earth-structure"],
+  ),
+  make(
+    "sciencebee", 2, "Medium", "Life Science",
+    "In the first step of the citric acid cycle, acetyl-CoA combines with which four-carbon molecule to form citrate?",
+    ["Pyruvate", "Oxaloacetate", "Succinate", "Malate", "Alpha-ketoglutarate"],
+    "B",
+    [
+      "Acetyl-CoA contributes two carbons and citrate has six.",
+      "This molecule is regenerated at the end of every turn of the cycle.",
+      "It is made from malate in the final step.",
     ],
-    solution: "Carbon has **6 protons**, so its atomic number is $\\boxed{6}$.",
-    conceptTags: ["physical-science", "periodic-table"]
-  },
-  {
-    id: "sciencebee-2024-3",
-    olympiadId: "sciencebee", year: 2024, number: 3,
-    difficulty: "Medium", topic: "Space Science",
-    problem: "What type of galaxy is the Milky Way?",
-    choices: ["Barred spiral", "Elliptical", "Irregular", "Lenticular", "Ring"],
-    answer: "A",
-    hints: [
-      "The Milky Way has spiral arms.",
-      "It also has a bar-shaped structure at its center.",
-      "This makes it a 'barred spiral' galaxy (SBbc type)."
+    "Citrate synthase joins the two-carbon acetyl group to four-carbon **oxaloacetate** to make six-carbon citrate. Oxaloacetate is regenerated from malate at the end of each turn.",
+    ["life-science", "citric-acid-cycle", "metabolism"],
+  ),
+  make(
+    "sciencebee", 3, "Medium", "Chemistry",
+    "Which of these third-period elements has the highest first ionization energy?",
+    ["Sodium", "Magnesium", "Aluminum", "Silicon", "Phosphorus"],
+    "E",
+    [
+      "First ionization energy generally rises from left to right across a period.",
+      "There are small dips, such as from magnesium to aluminum, but the overall trend still holds across this list.",
+      "The element farthest right here also has a stable half-filled $3p$ subshell.",
     ],
-    solution: "The Milky Way is a **barred spiral galaxy** (Type SBbc). Answer: A.",
-    conceptTags: ["space-science", "galaxies"]
-  },
-  {
-    id: "sciencebee-2024-4",
-    olympiadId: "sciencebee", year: 2024, number: 4,
-    difficulty: "Medium", topic: "Environmental Science",
-    problem: "The depletion of the ozone layer is primarily caused by which class of chemicals?",
-    choices: ["Chlorofluorocarbons (CFCs)", "Carbon dioxide", "Methane", "Nitrogen oxides", "Sulfur dioxide"],
-    answer: "A",
-    hints: [
-      "These chemicals were used in refrigerators and aerosols.",
-      "They release chlorine atoms in the stratosphere.",
-      "Chlorine catalytically destroys ozone molecules."
+    "Ionization energy generally increases across a period as nuclear charge grows. Of the five, **phosphorus** is farthest right and has a half-filled $3p$ subshell, giving it the highest value, about $1012\\text{ kJ/mol}$.",
+    ["chemistry", "periodic-trends", "ionization-energy"],
+  ),
+  make(
+    "sciencebee", 4, "Hard", "Physics",
+    "Which particles carry the weak nuclear force, the interaction responsible for beta decay?",
+    ["Gluons", "Photons", "W and Z bosons", "Gravitons", "Higgs bosons"],
+    "C",
+    [
+      "Each fundamental force has its own carrier particles.",
+      "Unlike photons and gluons, these carriers are very massive, which is why the force has such a short range.",
+      "There are three of them: two charged and one neutral.",
     ],
-    solution: "**CFCs (Chlorofluorocarbons)** release Cl atoms that catalytically destroy ozone. Answer: A.",
-    conceptTags: ["environmental-science", "ozone-depletion"]
-  },
-  {
-    id: "sciencebee-2024-5",
-    olympiadId: "sciencebee", year: 2024, number: 5,
-    difficulty: "Hard", topic: "General Science",
-    problem: "If a radioactive isotope has a half-life of 10 years, what fraction of the original sample remains after 30 years?",
-    choices: ["$\\frac{1}{8}$", "$\\frac{1}{3}$", "$\\frac{1}{4}$", "$\\frac{1}{16}$", "$\\frac{1}{6}$"],
-    answer: "A",
-    hints: [
-      "Number of half-lives in 30 years: $30/10 = 3$.",
-      "After each half-life, half remains.",
-      "After 3 half-lives: $(1/2)^3 = 1/8$."
+    "The weak force is carried by the **W⁺, W⁻ and Z bosons**. Their large masses make the force extremely short-ranged. Gluons carry the strong force and photons carry electromagnetism.",
+    ["physics", "particle-physics", "fundamental-forces"],
+  ),
+  make(
+    "sciencebee", 5, "Hard", "Astronomy",
+    "In the core of a massive star, fusion stops releasing energy once the core has been converted mostly to which element, leading to core collapse?",
+    ["Carbon", "Oxygen", "Silicon", "Iron", "Uranium"],
+    "D",
+    [
+      "Fusion releases energy only while the products are more tightly bound than the reactants.",
+      "Binding energy per nucleon peaks near mass number $56$.",
+      "Silicon burning is the last stage, and this element is what it produces.",
     ],
-    solution: "3 half-lives: $(\\frac{1}{2})^3 = \\boxed{\\frac{1}{8}}$ remains. Answer: A.",
-    conceptTags: ["general-science", "radioactive-decay"]
-  },
+    "Binding energy per nucleon peaks around **iron** and nickel. Fusing iron absorbs energy instead of releasing it, so the core loses its pressure support and collapses, triggering a core-collapse supernova.",
+    ["astronomy", "stellar-evolution", "nucleosynthesis"],
+  ),
 ];
 
 // ─────────────────────────────────────────────
