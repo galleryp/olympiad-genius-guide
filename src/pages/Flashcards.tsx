@@ -1,4 +1,5 @@
 import { useState } from "react";
+import AppHeader from "@/components/AppHeader";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -160,7 +161,7 @@ const Flashcards = () => {
     setCurrentIndex(0);
     setIsFlipped(false);
     setShowHint(false);
-    toast({ title: "Cards shuffled! 🔀" });
+    toast({ title: "Cards shuffled!" });
   };
 
   const resetScore = () => {
@@ -188,7 +189,7 @@ const Flashcards = () => {
       setNewCardBack("");
       setNewCardHint("");
       setDialogOpen(false);
-      toast({ title: "Card added! ✨" });
+      toast({ title: "Card added!" });
     }
   };
 
@@ -222,7 +223,7 @@ const Flashcards = () => {
       if (error) throw error;
       if (data.cards?.length > 0) {
         setGeneratedPreview(data.cards);
-        toast({ title: `${data.cards.length} AI flashcards generated! ✨`, description: "Review them below and add to your deck." });
+        toast({ title: `${data.cards.length} AI flashcards generated!`, description: "Review them below and add to your deck." });
       }
     } catch (err: any) {
       const msg = err?.message || "";
@@ -242,7 +243,7 @@ const Flashcards = () => {
     setCards(prev => [...prev, ...generatedPreview]);
     setGeneratedPreview([]);
     setAiTopic("");
-    toast({ title: `${generatedPreview.length} cards added to your deck! 🎉` });
+    toast({ title: `${generatedPreview.length} cards added to your deck!` });
     setActiveTab("flashcards");
   };
 
@@ -269,13 +270,9 @@ const Flashcards = () => {
         </div>
       )}
 
-      <nav className="border-b border-border bg-background sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-6 py-3 flex justify-between items-center">
-          <Link to="/dashboard" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
-            <ArrowLeft className="w-5 h-5" />
-            <Trophy className="w-6 h-6 text-primary" />
-            <span className="text-lg font-bold text-foreground">OlympiadOS</span>
-          </Link>
+      <AppHeader />
+      <div>
+        <div className="max-w-7xl mx-auto px-6 pt-4 flex justify-end items-center min-h-0">
           <div className="flex items-center gap-3">
             {dueReviewCount > 0 && (
               <Badge variant="destructive" className="gap-1 animate-pulse">
@@ -320,7 +317,7 @@ const Flashcards = () => {
             </Dialog>
           </div>
         </div>
-      </nav>
+      </div>
 
       <div className="max-w-4xl mx-auto px-6 py-8">
         <div className="mb-6">
@@ -527,7 +524,7 @@ const Flashcards = () => {
               <Card className="p-12 text-center">
                 <Star className="w-16 h-16 text-yellow-500 mx-auto mb-4 animate-bounce" />
                 <h3 className="text-xl font-bold text-foreground mb-2">
-                  {masteredCards.length > 0 ? "All Cards Mastered! 🎉" : "No Cards Found"}
+                  {masteredCards.length > 0 ? "All Cards Mastered!" : "No Cards Found"}
                 </h3>
                 <p className="text-muted-foreground mb-4">
                   {masteredCards.length > 0 ? `You've mastered all ${selectedCategory === "All" ? "" : selectedCategory + " "}flashcards!` : "Try a different category or add cards."}

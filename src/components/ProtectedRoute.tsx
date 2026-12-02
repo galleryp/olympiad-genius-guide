@@ -1,49 +1,55 @@
 import { useEffect, useState } from "react";
 import { Navigate } from "react-router-dom";
+import { Loader2 } from "lucide-react";
+import type { User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
-import { User } from "@supabase/supabase-js";
+import { needsOnboarding } from "@/lib/profile";
 
 interface ProtectedRouteProps {
   children: React.ReactNode;
 }
 
+type Gate = "checking" | "signed-out" | "onboarding" | "ready";
+
 const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
-  const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [gate, setGate] = useState<Gate>("checking");
 
   useEffect(() => {
-    // Check current session
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setUser(session?.user ?? null);
-      setLoading(false);
+    let active = true;
+
+    const evaluate = async (user: User | null) => {
+      if (!user) {
+        if (active) setGate("signed-out");
+        return;
+      }
+      const pending = await needsOnboarding(user.id);
+      if (active) setGate(pending ? "onboarding" : "ready");
+    };
+
+    supabase.auth.getSession().then(({ data: { session } }) => evaluate(session?.user ?? null));
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === "SIGNED_OUT") setGate("signed-out");
+      // Deferred: the auth client must not be called again from inside its own callback.
+      else if (event === "SIGNED_IN") window.setTimeout(() => evaluate(session?.user ?? null), 0);
     });
 
-    // Listen for auth changes
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      (_event, session) => {
-        setUser(session?.user ?? null);
-        setLoading(false);
-      }
-    );
-
-    return () => subscription.unsubscribe();
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+    };
   }, []);
 
-  if (loading) {
+  if (gate === "checking") {
     return (
-      <div className="min-h-screen bg-gradient-subtle flex items-center justify-center">
-        <div className="text-center">
-          <div className="w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-muted-foreground">Loading...</p>
-        </div>
+      <div className="flex min-h-screen items-center justify-center bg-background" role="status">
+        <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+        <span className="sr-only">Loading</span>
       </div>
     );
   }
-
-  if (!user) {
-    return <Navigate to="/auth" replace />;
-  }
-
+  if (gate === "signed-out") return <Navigate to="/auth" replace />;
+  if (gate === "onboarding") return <Navigate to="/welcome" replace />;
   return <>{children}</>;
 };
 

@@ -187,7 +187,7 @@ const PracticeSession = ({ problems, olympiadId, olympiadName, mode = "practice"
       if (error) throw error;
       if (data.problems?.length > 0) {
         setAllProblems((prev) => [...prev, ...data.problems]);
-        toast({ title: `+${data.problems.length} fresh AI problems ✨`, description: "Loaded into your queue." });
+        toast({ title: `+${data.problems.length} fresh AI problems`, description: "Loaded into your queue." });
       }
     } catch (error: any) {
       const msg = error?.message || "";
@@ -212,7 +212,7 @@ const PracticeSession = ({ problems, olympiadId, olympiadName, mode = "practice"
       if (error) throw error;
       if (data.problems?.length > 0) {
         setAllProblems((prev) => [...prev, ...data.problems]);
-        toast({ title: `${data.problems.length} AI problems ready 🤖`, description: "Infinite practice unlocked." });
+        toast({ title: `${data.problems.length} AI problems ready`, description: "Infinite practice unlocked." });
       }
     } catch {
       toast({ title: "Error", description: "Failed to generate problems.", variant: "destructive" });
@@ -235,12 +235,12 @@ const PracticeSession = ({ problems, olympiadId, olympiadName, mode = "practice"
     } else {
       const score = Math.round((correctAnswers / filteredProblems.length) * 100);
       if (isReviewMode) {
-        toast({ title: "Review complete 🎊", description: `Reviewed ${wrongAnswers.length} problems` });
+        toast({ title: "Review complete", description: `Reviewed ${wrongAnswers.length} problems` });
         navigate("/dashboard");
       } else if (wrongAnswers.length > 0 && mode === "timed") {
-        toast({ title: "Session complete 🎊", description: `${correctAnswers}/${filteredProblems.length} (${score}%). Review wrong?` });
+        toast({ title: "Session complete", description: `${correctAnswers}/${filteredProblems.length} (${score}%). Review wrong?` });
       } else {
-        toast({ title: "Session complete 🎊", description: `${correctAnswers}/${filteredProblems.length} (${score}%)` });
+        toast({ title: "Session complete", description: `${correctAnswers}/${filteredProblems.length} (${score}%)` });
         navigate("/dashboard");
       }
     }
@@ -453,7 +453,7 @@ const PracticeSession = ({ problems, olympiadId, olympiadName, mode = "practice"
           <div className="flex items-center gap-2 md:gap-4 shrink-0">
             {mode === "timed" && !isReviewMode && (
               <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg glass border border-border/40">
-                <Timer className={cn("w-3.5 h-3.5", timeRemaining < 60 ? "text-destructive animate-pulse" : "text-accent")} />
+                <Timer className={cn("w-3.5 h-3.5", timeRemaining < 60 ? "text-destructive animate-pulse" : "text-primary")} />
                 <span className={cn("text-sm font-mono font-semibold", timeRemaining < 60 && "text-destructive")}>
                   {formatTime(timeRemaining)}
                 </span>
@@ -537,7 +537,7 @@ const PracticeSession = ({ problems, olympiadId, olympiadName, mode = "practice"
               <Card className="relative gradient-border p-6 md:p-8 rounded-2xl overflow-hidden">
                 <div className="flex items-center gap-2 mb-5 flex-wrap">
                   <Badge className="bg-gradient-violet text-white border-0 shadow-soft">{currentProblem.difficulty}</Badge>
-                  <Badge variant="outline" className="border-accent/40 text-accent">{currentProblem.topic}</Badge>
+                  <Badge variant="outline" className="border-accent/40 text-primary">{currentProblem.topic}</Badge>
                   <Badge variant="secondary" className="font-mono text-xs">{currentProblem.year} #{currentProblem.number}</Badge>
                   {currentProblem.source && (
                     <Badge variant="outline" className="border-muted text-muted-foreground text-xs">{currentProblem.source}</Badge>
@@ -624,7 +624,7 @@ const PracticeSession = ({ problems, olympiadId, olympiadName, mode = "practice"
                       onClick={() => setAiOpen((p) => !p)}
                       variant="outline"
                       size="sm"
-                      className="rounded-xl border-accent/40 text-accent hover:bg-accent/10"
+                      className="rounded-xl border-accent/40 text-primary hover:bg-accent/10"
                     >
                       <MessageSquare className="w-4 h-4 mr-1.5" />
                       Ask AI
@@ -739,7 +739,7 @@ const PracticeSession = ({ problems, olympiadId, olympiadName, mode = "practice"
                   onClick={generateSimilarProblem}
                   disabled={isGeneratingProblem}
                   variant="outline"
-                  className="w-full rounded-xl border-accent/40 text-accent hover:bg-accent/10"
+                  className="w-full rounded-xl border-accent/40 text-primary hover:bg-accent/10"
                   size="lg"
                 >
                   {isGeneratingProblem ? (
@@ -779,7 +779,7 @@ const PracticeSession = ({ problems, olympiadId, olympiadName, mode = "practice"
                 <div className="flex-1 overflow-y-auto p-4 space-y-3">
                   {aiChat.length === 0 && (
                     <div className="text-center py-8">
-                      <Sparkles className="w-8 h-8 mx-auto mb-2 text-accent opacity-50" />
+                      <Sparkles className="w-8 h-8 mx-auto mb-2 text-primary opacity-50" />
                       <p className="text-xs text-muted-foreground">Ask anything about this problem.<br />I'll guide you, not solve it.</p>
                     </div>
                   )}

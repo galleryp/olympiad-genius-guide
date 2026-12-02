@@ -78,24 +78,39 @@ export type Database = {
       }
       profiles: {
         Row: {
+          country: string | null
           created_at: string
           email: string
           full_name: string | null
+          gender: string | null
           id: string
+          learning_goals: string[]
+          onboarded_at: string | null
+          preferred_language: string | null
           updated_at: string
         }
         Insert: {
+          country?: string | null
           created_at?: string
           email: string
           full_name?: string | null
+          gender?: string | null
           id: string
+          learning_goals?: string[]
+          onboarded_at?: string | null
+          preferred_language?: string | null
           updated_at?: string
         }
         Update: {
+          country?: string | null
           created_at?: string
           email?: string
           full_name?: string | null
+          gender?: string | null
           id?: string
+          learning_goals?: string[]
+          onboarded_at?: string | null
+          preferred_language?: string | null
           updated_at?: string
         }
         Relationships: []

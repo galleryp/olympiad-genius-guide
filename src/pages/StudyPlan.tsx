@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import AppHeader from "@/components/AppHeader";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -39,15 +40,15 @@ const StudyPlan = () => {
   const [streak, setStreak] = useState(0);
 
   const olympiads = [
-    { id: "amc8", name: "AMC 8", color: "bg-blue-500", icon: "📐" },
-    { id: "amc10", name: "AMC 10", color: "bg-indigo-500", icon: "📊" },
-    { id: "amc12", name: "AMC 12", color: "bg-purple-500", icon: "📈" },
-    { id: "aime", name: "AIME", color: "bg-pink-500", icon: "🧮" },
-    { id: "uspho", name: "USAPhO", color: "bg-orange-500", icon: "⚛️" },
-    { id: "usabo", name: "USABO", color: "bg-green-500", icon: "🧬" },
-    { id: "usnco", name: "USNCO", color: "bg-cyan-500", icon: "🧪" },
-    { id: "sciencebowl", name: "Science Bowl", color: "bg-yellow-500", icon: "🔬" },
-    { id: "sciencebee", name: "Science Bee", color: "bg-red-500", icon: "🐝" },
+    { id: "amc8", name: "AMC 8", color: "bg-blue-500" },
+    { id: "amc10", name: "AMC 10", color: "bg-indigo-500" },
+    { id: "amc12", name: "AMC 12", color: "bg-purple-500" },
+    { id: "aime", name: "AIME", color: "bg-pink-500" },
+    { id: "uspho", name: "USAPhO", color: "bg-orange-500" },
+    { id: "usabo", name: "USABO", color: "bg-green-500" },
+    { id: "usnco", name: "USNCO", color: "bg-cyan-500" },
+    { id: "sciencebowl", name: "Science Bowl", color: "bg-yellow-500" },
+    { id: "sciencebee", name: "Science Bee", color: "bg-red-500" },
   ];
 
   // Load saved state from localStorage
@@ -87,7 +88,7 @@ const StudyPlan = () => {
         const hours = now.getHours();
         // Remind at 9 AM and 6 PM
         if ((hours === 9 || hours === 18) && now.getMinutes() === 0) {
-          toast.info("📚 Time to study! Don't break your streak!", {
+          toast.info("Time to study! Don't break your streak!", {
             description: `You have ${dailyGoal} problems to complete today.`,
             duration: 10000,
           });
@@ -136,14 +137,14 @@ const StudyPlan = () => {
 
     setPlan(newPlan);
     setCompletedTasks([]);
-    toast.success("Study plan generated! 🎉");
+    toast.success("Study plan generated!");
   };
 
   const startStudying = () => {
     setIsStudying(true);
     setCurrentWeek(1);
     setStreak(1);
-    toast.success("Let's start your study journey! 🚀", {
+    toast.success("Let's start your study journey!", {
       description: "Stay consistent and track your progress.",
     });
   };
@@ -157,7 +158,7 @@ const StudyPlan = () => {
     setCompletedTasks(newCompleted);
     
     if (!completedTasks.includes(taskId)) {
-      toast.success("Task completed! Great job! 🎉");
+      toast.success("Task completed! Great job!");
     }
   };
 
@@ -188,7 +189,7 @@ const StudyPlan = () => {
   const toggleReminders = () => {
     setRemindersEnabled(!remindersEnabled);
     if (!remindersEnabled) {
-      toast.success("Daily reminders enabled! 🔔", {
+      toast.success("Daily reminders enabled!", {
         description: "You'll get reminders at 9 AM and 6 PM.",
       });
     } else {
@@ -198,13 +199,9 @@ const StudyPlan = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <nav className="border-b border-border bg-background sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-6 py-3 flex justify-between items-center">
-          <Link to="/dashboard" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
-            <ArrowLeft className="w-5 h-5" />
-            <Trophy className="w-6 h-6 text-primary" />
-            <span className="text-lg font-bold text-foreground">OlympiadOS</span>
-          </Link>
+      <AppHeader />
+      <div>
+        <div className="max-w-7xl mx-auto px-6 pt-4 flex justify-end items-center min-h-0">
           {isStudying && (
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-2">
@@ -221,7 +218,7 @@ const StudyPlan = () => {
             </div>
           )}
         </div>
-      </nav>
+      </div>
 
       <div className="max-w-7xl mx-auto px-6 py-8">
         <div className="mb-8 animate-fade-in">
@@ -249,7 +246,7 @@ const StudyPlan = () => {
                           : "border-border hover:border-primary/50"
                       }`}
                     >
-                      <span className="mr-1">{olympiad.icon}</span> {olympiad.name}
+                      {olympiad.name}
                     </button>
                   ))}
                 </div>

@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import AppHeader from "@/components/AppHeader";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -176,27 +177,19 @@ const Analytics = () => {
   }));
 
   const getLevel = (total: number) => {
-    if (total >= 500) return { name: "Grandmaster", icon: "👑", color: "text-yellow-500" };
-    if (total >= 200) return { name: "Master", icon: "🏆", color: "text-purple-500" };
-    if (total >= 100) return { name: "Expert", icon: "⭐", color: "text-blue-500" };
-    if (total >= 50) return { name: "Advanced", icon: "🔥", color: "text-orange-500" };
-    if (total >= 20) return { name: "Intermediate", icon: "📚", color: "text-green-500" };
-    return { name: "Beginner", icon: "🌱", color: "text-gray-500" };
+    if (total >= 500) return { name: "Grandmaster", color: "text-yellow-500" };
+    if (total >= 200) return { name: "Master", color: "text-purple-500" };
+    if (total >= 100) return { name: "Expert", color: "text-blue-500" };
+    if (total >= 50) return { name: "Advanced", color: "text-orange-500" };
+    if (total >= 20) return { name: "Intermediate", color: "text-green-500" };
+    return { name: "Beginner", color: "text-gray-500" };
   };
 
   const level = getLevel(stats.total);
 
   return (
     <div className="min-h-screen bg-background">
-      <nav className="border-b border-border bg-background sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-6 py-3 flex justify-between items-center">
-          <Link to="/dashboard" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
-            <ArrowLeft className="w-5 h-5" />
-            <Trophy className="w-6 h-6 text-primary" />
-            <span className="text-lg font-bold text-foreground">OlympiadOS</span>
-          </Link>
-        </div>
-      </nav>
+      <AppHeader />
 
       <div className="max-w-7xl mx-auto px-6 py-8">
         <div className="mb-8 animate-fade-in">
@@ -216,7 +209,7 @@ const Analytics = () => {
             <div className="grid grid-cols-2 md:grid-cols-6 gap-4 mb-8">
               <Card className="p-4 col-span-2 bg-gradient-to-br from-primary/10 to-accent/10 border-primary/20 animate-fade-in hover:scale-105 transition-transform">
                 <div className="flex items-center gap-4">
-                  <div className="text-4xl">{level.icon}</div>
+                  
                   <div>
                     <p className={`text-xl font-bold ${level.color}`}>{level.name}</p>
                     <p className="text-sm text-muted-foreground">{stats.total} problems solved</p>

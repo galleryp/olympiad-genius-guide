@@ -1,4 +1,5 @@
 import { useState } from "react";
+import AppHeader from "@/components/AppHeader";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -180,15 +181,7 @@ const FormulaSheet = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <nav className="border-b border-border bg-background sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-6 py-3 flex justify-between items-center">
-          <Link to="/dashboard" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
-            <ArrowLeft className="w-5 h-5" />
-            <Trophy className="w-6 h-6 text-primary" />
-            <span className="text-lg font-bold text-foreground">OlympiadOS</span>
-          </Link>
-        </div>
-      </nav>
+      <AppHeader />
 
       <div className="max-w-7xl mx-auto px-6 py-8">
         <div className="mb-8 animate-fade-in">

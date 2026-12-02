@@ -92,7 +92,7 @@ const ProblemDetail = () => {
           <Button
             onClick={() => setShowSolution(!showSolution)}
             variant="outline"
-            className="border-accent text-accent hover:bg-accent hover:text-accent-foreground"
+            className="border-accent text-primary hover:bg-accent hover:text-accent-foreground"
           >
             <Eye className="w-4 h-4 mr-2" />
             {showSolution ? "Hide Solution" : "Show Solution"}
@@ -125,7 +125,7 @@ const ProblemDetail = () => {
         {showSolution && (
           <Card className="p-6 bg-accent/5 border-accent shadow-soft">
             <h3 className="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
-              <Eye className="w-5 h-5 text-accent" />
+              <Eye className="w-5 h-5 text-primary" />
               Solution
             </h3>
             <pre className="text-foreground whitespace-pre-wrap font-sans">{problem.solution}</pre>
@@ -136,7 +136,7 @@ const ProblemDetail = () => {
         {chatOpen && (
           <Card className="p-6 shadow-medium bg-card">
             <h3 className="text-lg font-bold text-foreground mb-4 flex items-center gap-2">
-              <MessageCircle className="w-5 h-5 text-accent" />
+              <MessageCircle className="w-5 h-5 text-primary" />
               AI Helper Chat
             </h3>
             <div className="space-y-3">
